@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { MusicIcon, PlayIcon } from '../components/Icons.jsx'
+import ReadAloud from '../components/ReadAloud.jsx'
 import TitleBar from '../components/TitleBar.jsx'
 import { isWebLink } from '../lib/links.js'
 import { loadData } from '../lib/storage.js'
@@ -10,6 +11,13 @@ export default function Music() {
   return (
     <>
       <TitleBar theme="music" icon={<MusicIcon />} title="Music" />
+      <ReadAloud
+        text={
+          songs.length === 0
+            ? 'There are no songs yet. Ask your family to add one.'
+            : `Choose a song to play. ${songs.map((song) => `${song.title}.`).join(' ')}`
+        }
+      />
 
       {songs.length === 0 ? (
         <p className="card">There are no songs yet. Ask your family to add one.</p>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { CalendarIcon, RoutineIcon, TickIcon } from '../components/Icons.jsx'
+import ReadAloud from '../components/ReadAloud.jsx'
 import TitleBar from '../components/TitleBar.jsx'
 import { formatTime, getClockTime, getDayKey, sortByTime } from '../lib/dates.js'
 import { getDoneTimes, loadData, saveData } from '../lib/storage.js'
@@ -32,6 +33,7 @@ export default function MyDay() {
   return (
     <>
       <TitleBar theme="day" icon={<CalendarIcon />} title="My Day" />
+      <ReadAloud text={getDayText(routines, doneTimes)} />
 
       {routines.length === 0 && (
         <p className="card">Nothing is planned for today. Enjoy your day.</p>
@@ -50,6 +52,15 @@ export default function MyDay() {
       </ul>
     </>
   )
+}
+
+function getDayText(routines, doneTimes) {
+  if (routines.length === 0) return 'Nothing is planned for today. Enjoy your day.'
+  const lines = routines.map(({ id, time, title }) => {
+    const doneText = doneTimes[id] ? ` Done at ${formatTime(doneTimes[id])}.` : ''
+    return `${formatTime(time)}, ${title}.${doneText}`
+  })
+  return `This is your day. ${lines.join(' ')}`
 }
 
 function RoutineCard({ routine, doneTime, onDone, onUndo }) {

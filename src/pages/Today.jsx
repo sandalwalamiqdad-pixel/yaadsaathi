@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CalendarIcon, FamilyIcon, MusicIcon, PhoneIcon } from '../components/Icons.jsx'
+import ReadAloud from '../components/ReadAloud.jsx'
 import { getLongDate, getPartOfDay, getWeekday } from '../lib/dates.js'
 import { useNow } from '../lib/useNow.js'
 import { usePageTitle } from '../lib/usePageTitle.js'
@@ -37,6 +38,10 @@ export default function Today() {
           I need help
         </Link>
       </nav>
+
+      <ReadAloud
+        text={`Today is ${getWeekday(now)}, ${getLongDate(now)}. It is ${getPartOfDay(now)}.`}
+      />
     </>
   )
 }

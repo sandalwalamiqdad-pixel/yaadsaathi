@@ -1,13 +1,19 @@
+import { useState } from 'react'
 import { FamilyIcon } from '../components/Icons.jsx'
+import QuestionHelper from '../components/QuestionHelper.jsx'
+import ReadAloud from '../components/ReadAloud.jsx'
 import TitleBar from '../components/TitleBar.jsx'
 import { loadData } from '../lib/storage.js'
 
 export default function MyFamily() {
-  const { family } = loadData()
+  const [data] = useState(loadData)
+  const { family } = data
+  const familyText = family.map(({ name, relation, note }) => `${name}. ${relation}. ${note || ''}.`)
 
   return (
     <>
       <TitleBar theme="family" icon={<FamilyIcon />} title="My Family" />
+      <ReadAloud text={family.length > 0 ? `This is your family. ${familyText.join(' ')}` : 'Your family will be shown here soon.'} />
 
       {family.length === 0 && (
         <p className="card">Your family will be shown here soon.</p>
@@ -29,6 +35,8 @@ export default function MyFamily() {
           </li>
         ))}
       </ul>
+
+      <QuestionHelper data={data} />
     </>
   )
 }

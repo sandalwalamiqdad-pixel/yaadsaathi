@@ -76,6 +76,22 @@ export function HeartIcon() {
   )
 }
 
+export function SpeakerIcon() {
+  return (
+    <Icon>
+      <path d="M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+    </Icon>
+  )
+}
+
+export function StopIcon() {
+  return (
+    <Icon>
+      <rect x="5" y="5" width="14" height="14" rx="2" />
+    </Icon>
+  )
+}
+
 function FoodIcon() {
   return (
     <Icon>

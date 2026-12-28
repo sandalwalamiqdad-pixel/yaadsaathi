@@ -163,6 +163,11 @@
 
 .title-bar-icon .icon { width: 32px; height: 32px; }
 
+.read-aloud {
+  gap: 10px;
+  justify-self: start;
+}
+
 /* Today */
 .hero {
   border-radius: var(--radius-card);
@@ -327,6 +332,22 @@
   font-weight: 600;
 }
 
+.question-form,
+.examples {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.answer {
+  margin: 16px 0;
+  padding: 16px 20px;
+  border-radius: var(--radius-control);
+  background: var(--primary-soft);
+  font-size: 24px;
+  font-weight: 600;
+}
+
 /* Music */
 .song {
   display: flex;
@@ -415,6 +436,8 @@
   display: grid;
   gap: 16px;
 }
+
+.lost-actions .read-aloud { justify-self: stretch; }
 
 /* For caregivers */
 .caregiver-sections {
@@ -534,7 +557,9 @@
 @media (min-width: 700px) {
   .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .tile { font-size: 26px; }
-  .lost-actions { grid-template-columns: 1fr 1fr; }
+  .lost-actions { grid-template-columns: repeat(3, auto); }
+  .question-form { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .examples { grid-template-columns: repeat(2, auto); justify-content: start; }
   .summary { grid-template-columns: 1fr 1fr; }
 
   .routine { grid-template-columns: 60px minmax(0, 1fr) auto; }
