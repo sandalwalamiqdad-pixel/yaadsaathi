@@ -1,0 +1,34 @@
+import { FamilyIcon } from '../components/Icons.jsx'
+import TitleBar from '../components/TitleBar.jsx'
+import { loadData } from '../lib/storage.js'
+
+export default function MyFamily() {
+  const { family } = loadData()
+
+  return (
+    <>
+      <TitleBar theme="family" icon={<FamilyIcon />} title="My Family" />
+
+      {family.length === 0 && (
+        <p className="card">Your family will be shown here soon.</p>
+      )}
+
+      <ul className="list list-two-columns">
+        {family.map((member) => (
+          <li key={member.id} className="card member">
+            {member.photo ? (
+              <img className="portrait" src={member.photo} alt={`Drawing of ${member.name}`} />
+            ) : (
+              <span className="portrait" aria-hidden="true">{member.name.charAt(0)}</span>
+            )}
+            <div>
+              <h2>{member.name}</h2>
+              <p className="member-relation">{member.relation}</p>
+              <p>{member.note}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </>
+  )
+}
