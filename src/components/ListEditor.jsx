@@ -1,0 +1,119 @@
+import { useRef, useState } from 'react'
+import ConfirmBox from './ConfirmBox.jsx'
+import ItemForm from './ItemForm.jsx'
+
+// Shows one list with Add, Edit and Delete. "onChange" receives the new list
+// and returns the message to show, for example "Saved."
+export default function ListEditor({ section, items, onChange }) {
+  // What is open now: null, { action: 'add' }, or { action: 'edit' or 'delete', id }
+  const [open, setOpen] = useState(null)
+  const [message, setMessage] = useState('')
+  const headingRef = useRef(null)
+
+  function openPart(part) {
+    setMessage('')
+    setOpen(part)
+  }
+
+  // The button that was used is gone now, so keyboard focus goes to the heading.
+  function close() {
+    setOpen(null)
+    headingRef.current.focus()
+  }
+
+  function change(newItems, doneMessage) {
+    setMessage(onChange(newItems, doneMessage))
+    close()
+  }
+
+  function addItem(values) {
+    change([...items, { id: `${section.key}-${Date.now()}`, ...values }], 'Saved.')
+  }
+
+  function editItem(id, values) {
+    change(items.map((item) => (item.id === id ? { ...item, ...values } : item)), 'Saved.')
+  }
+
+  function deleteItem(id) {
+    change(items.filter((item) => item.id !== id), 'Deleted.')
+  }
+
+  function renderItem(item) {
+    const name = section.getName(item)
+
+    if (open?.id === item.id && open.action === 'edit') {
+      return (
+        <ItemForm
+          title={`Edit ${name}`}
+          fields={section.fields}
+          item={item}
+          onSave={(values) => editItem(item.id, values)}
+          onCancel={close}
+        />
+      )
+    }
+
+    if (open?.id === item.id && open.action === 'delete') {
+      return (
+        <ConfirmBox
+          question={`Delete ${name}?`}
+          yesLabel="Delete"
+          onYes={() => deleteItem(item.id)}
+          onNo={close}
+        />
+      )
+    }
+
+    return (
+      <div className="editor-row">
+        <div className="editor-text">
+          <p className="editor-name">{name}</p>
+          <p className="small-text">{section.getDetail(item)}</p>
+        </div>
+        <div className="small-buttons">
+          <button
+            type="button"
+            className="button button-outline"
+            aria-label={`Edit ${name}`}
+            onClick={() => openPart({ action: 'edit', id: item.id })}
+          >
+            Edit
+          </button>
+          <button
+            type="button"
+            className="button button-outline"
+            aria-label={`Delete ${name}`}
+            onClick={() => openPart({ action: 'delete', id: item.id })}
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    )
+  }
+
+  return (
+    <section className="card">
+      <h2 ref={headingRef} tabIndex={-1}>{section.title}</h2>
+      {section.note && <p className="small-text">{section.note}</p>}
+      <p className="save-message" role="status">{message}</p>
+
+      {items.length === 0 && <p>{section.emptyText}</p>}
+      <ul className="editor-list">
+        {items.map((item) => (
+          <li key={item.id}>{renderItem(item)}</li>
+        ))}
+      </ul>
+
+      {open?.action === 'add' ? (
+        <ItemForm title={section.addLabel} fields={section.fields} onSave={addItem} onCancel={close} />
+      ) : (
+        <div className="small-buttons">
+          <button type="button" className="button" onClick={() => openPart({ action: 'add' })}>
+            {section.addLabel}
+          </button>
+        </div>
+      )}
+    </section>
+  )
+}

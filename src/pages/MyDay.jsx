@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { CalendarIcon, RoutineIcon, TickIcon } from '../components/Icons.jsx'
 import TitleBar from '../components/TitleBar.jsx'
-import { formatTime, getClockTime, getDayKey } from '../lib/dates.js'
+import { formatTime, getClockTime, getDayKey, sortByTime } from '../lib/dates.js'
 import { getDoneTimes, loadData, saveData } from '../lib/storage.js'
 import { useNow } from '../lib/useNow.js'
 
@@ -9,7 +9,7 @@ export default function MyDay() {
   const now = useNow()
   const [data, setData] = useState(loadData)
 
-  const routines = [...data.routines].sort((a, b) => a.time.localeCompare(b.time))
+  const routines = sortByTime(data.routines)
   // This is empty again as soon as the day changes.
   const doneTimes = getDoneTimes(data.done, getDayKey(now))
 

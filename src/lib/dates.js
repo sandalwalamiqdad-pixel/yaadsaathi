@@ -36,3 +36,7 @@ export function getClockTime(date) {
   const minutes = String(date.getMinutes()).padStart(2, '0')
   return `${hours}:${minutes}`
 }
+
+export function sortByTime(routines) {
+  return [...routines].sort((a, b) => a.time.localeCompare(b.time))
+}

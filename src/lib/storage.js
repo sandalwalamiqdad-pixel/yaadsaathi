@@ -15,14 +15,20 @@ export function loadData() {
 }
 
 // Saves only the parts that changed, for example saveData({ songs: newSongs }).
+// Returns false if the browser could not save.
 export function saveData(changes) {
-  const data = { ...loadData(), ...changes }
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...loadData(), ...changes }))
+    return true
   } catch {
     // Storage is blocked or full. The page still works until it is closed.
+    return false
   }
-  return data
+}
+
+// Forgets every change and goes back to the demo data.
+export function resetData() {
+  return saveData(demoData)
 }
 
 // "done" belongs to one day. On any other day nothing is done yet.

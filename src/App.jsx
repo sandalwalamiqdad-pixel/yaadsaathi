@@ -8,6 +8,7 @@ import Music from './pages/Music.jsx'
 import MyDay from './pages/MyDay.jsx'
 import MyFamily from './pages/MyFamily.jsx'
 import NotFound from './pages/NotFound.jsx'
+import Support from './pages/Support.jsx'
 import Today from './pages/Today.jsx'
 
 export default function App() {
@@ -22,6 +23,7 @@ export default function App() {
           <Route path="/help" element={<Help />} />
           <Route path="/lost" element={<LostCard />} />
           <Route path="/caregiver" element={<Caregiver />} />
+          <Route path="/support" element={<Support />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
