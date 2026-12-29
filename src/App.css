@@ -157,7 +157,11 @@
   line-height: 1.25;
   text-align: center;
   text-decoration: none;
+  gap: 12px;
 }
+
+/* Shows that a tap was felt. */
+.button:active, .tile:active, .song:active { filter: brightness(0.92); }
 
 .button-outline {
   border-color: var(--primary);
@@ -178,7 +182,7 @@
 .button-large.button-outline { min-height: 72px; }
 
 .card {
-  padding: 20px 24px;
+  padding: 20px;
   border-radius: var(--radius-card);
 }
 
@@ -193,42 +197,34 @@
 .list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
+  gap: 14px;
 }
 
+/* The page name and "Read aloud" share one row. With large text the button moves below. */
 .title-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
-  min-height: 80px;
-  padding: 12px 16px;
-  border-radius: var(--radius-card);
-  color: var(--bar-color);
-  background:
-    url(/images/forget-me-not.svg) right -22px bottom -22px / 58px 58px no-repeat,
-    linear-gradient(to right, var(--bar-from), var(--bar-to));
+  justify-content: space-between;
+  gap: 10px 12px;
 }
 
-.title-bar-day { --bar-color: var(--primary); --bar-from: #D6E6F8; --bar-to: #F6FAFE; }
-.title-bar-family { --bar-color: var(--family); --bar-from: #D6E6F8; --bar-to: #F6FAFE; }
-.title-bar-music { --bar-color: var(--music); --bar-from: #D3EAF4; --bar-to: #F5FBFD; }
-.title-bar-help {
-  --bar-color: var(--emergency);
-  background: linear-gradient(to right, #FAD9D5, #FEF3F2);
-}
+.title-bar h1 { color: var(--primary); overflow-wrap: normal; }
+.title-bar .read-aloud { min-height: 52px; padding: 6px 16px; }
 
-.title-bar-icon {
+/* A picture on a pale square, used in many cards */
+.card-icon {
   display: grid;
   place-items: center;
   flex: none;
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border-radius: 18px;
-  color: #FFFFFF;
-  background: var(--bar-color);
+  color: var(--primary);
+  background: var(--primary-soft);
 }
 
-.title-bar-icon .icon { width: 28px; height: 28px; }
+.card-icon .icon { width: 30px; height: 30px; }
 
 .read-aloud {
   gap: 10px;
@@ -244,7 +240,7 @@
   border-radius: var(--radius-card);
 }
 
-.hero img { justify-self: center; width: 100%; max-width: 270px; height: auto; }
+.hero img { justify-self: center; width: 100%; max-width: 230px; height: auto; }
 
 .hero-intro { display: block; font-size: 21px; font-weight: 400; letter-spacing: 0; }
 
@@ -273,21 +269,12 @@
 .next-title { font-size: 26px; font-weight: 700; line-height: 1.2; }
 .next-card .button { grid-column: 1 / -1; font-size: 23px; }
 
-.next-icon {
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 20px;
-  color: var(--primary);
-  background: var(--primary-soft);
-}
-
-.next-icon .icon { width: 32px; height: 32px; }
-
-.next-card-done { background: var(--success-bg); }
+.next-card-done,
+.routine-done { border-color: #A3D3B4; background: var(--success-bg); }
 .next-card-done h2 { color: var(--success); }
-.next-card-done .next-icon { color: #FFFFFF; background: var(--success); }
+.next-card-done .card-icon,
+.routine-done .card-icon,
+.summary-done .card-icon { color: #FFFFFF; background: var(--success); }
 
 .tiles {
   display: grid;
@@ -315,105 +302,55 @@
 /* Help is the only solid tile, so it is easy to find. */
 .tile-help { border-color: var(--emergency); color: #FFFFFF; background: var(--emergency); }
 
-/* My Day: a line on the left joins the routines */
-.timeline {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-
+/* My Day */
 .routine {
-  position: relative;
   display: grid;
-  grid-template-columns: 52px minmax(0, 1fr);
-  gap: 12px;
-  padding-bottom: 16px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 16px;
+  padding: 16px 18px;
 }
 
-.routine:not(:last-child)::before {
-  content: '';
-  position: absolute;
-  top: 12px;
-  bottom: -12px;
-  left: 24px;
-  width: 4px;
-  background: #9DBFE4;
-}
-
-.routine-icon {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: 52px;
-  height: 52px;
-  margin-top: 12px;
-  border: 3px solid #9DBFE4;
-  border-radius: 50%;
-  background: var(--card);
-}
-
-.routine-icon .icon { width: 28px; height: 28px; }
-
-.routine-card {
-  display: grid;
-  gap: 12px;
-  padding: 14px 16px;
-  border-radius: var(--radius-card);
-  background: var(--card);
-  box-shadow: var(--shadow);
-}
-
-.routine-card .button { min-height: 52px; padding: 8px 16px; }
+.routine .button { grid-column: 1 / -1; }
 
 .routine-time {
   color: var(--primary);
-  font-size: 24px;
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.3;
 }
 
-.routine-status { color: var(--success); font-size: 20px; font-weight: 600; }
+.routine-status { color: var(--success); font-weight: 600; }
 
-.routine-next .routine-icon { border-color: var(--primary); color: #FFFFFF; background: var(--primary); }
-.routine-next .routine-card { padding: 20px 18px; border: 2px solid var(--primary); }
-.routine-next .routine-time { font-size: 28px; }
-.routine-next h2 { font-size: 30px; }
-.routine-next .button { min-height: 64px; font-size: 24px; }
+.routine-next { padding: 20px 18px; border: 3px solid var(--primary); }
+.routine-next .routine-time { font-size: 24px; }
+.routine-next h2 { font-size: 28px; }
+.routine-next .button { min-height: 68px; font-size: 24px; }
 
-.routine-done .routine-icon { border-color: var(--success); color: #FFFFFF; background: var(--success); }
-
-.routine-done .routine-card {
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 14px;
-  border: 2px solid #A3D3B4;
-  background: var(--success-bg);
-  box-shadow: none;
-}
-
-.routine-done h2 { font-size: 24px; }
-.routine-done .button { min-height: 48px; padding: 6px 14px; font-size: 20px; }
+.routine-done { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; padding: 12px; }
+.routine-done .card-icon { width: 48px; height: 48px; }
+.routine-done .button { grid-column: auto; min-height: 52px; padding: 6px 16px; }
 
 /* My Family */
 .member {
   display: flex;
   align-items: center;
-  gap: 20px;
-  padding: 20px;
+  gap: 18px;
+  padding: 16px;
 }
 
 .member > div { min-width: 0; }
+.member h2 { font-size: 28px; }
 
 .portrait {
   display: grid;
   place-items: center;
   flex: none;
-  width: 100px;
-  height: 100px;
-  border-radius: 20px;
+  width: 116px;
+  height: 116px;
+  border-radius: 24px;
   color: var(--family);
   background: var(--family-soft);
-  font-size: 48px;
+  font-size: 52px;
   font-weight: 700;
 }
 
@@ -422,16 +359,16 @@
   font-weight: 600;
 }
 
-.question-form,
-.examples {
-  display: grid;
-  gap: 12px;
-  margin-top: 12px;
-}
+.question-form label { display: block; margin: 8px 0 6px; font-weight: 600; }
+.question-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+.question-row .button { padding: 10px 22px; }
+
+.examples { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.examples .button { flex: 1 1 auto; min-height: 52px; padding: 8px 16px; }
 
 .answer {
   margin: 16px 0;
-  padding: 16px 20px;
+  padding: 16px 18px;
   border-radius: var(--radius-control);
   background: var(--primary-soft);
   font-size: 24px;
@@ -442,16 +379,12 @@
 .song {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
   width: 100%;
-  min-height: 84px;
-  padding: 14px 18px;
-  border: 0;
-  border-radius: var(--radius-card);
-  color: #FFFFFF;
-  background: var(--music);
-  box-shadow: var(--shadow);
-  font-size: 28px;
+  min-height: 92px;
+  padding: 14px 16px;
+  color: var(--text);
+  font-size: 24px;
   font-weight: 700;
   line-height: 1.28;
   text-align: left;
@@ -462,52 +395,65 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 56px;
-  height: 56px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  color: var(--music);
-  background: #FFFFFF;
+  color: #FFFFFF;
+  background: var(--music);
 }
 
-/* Help */
+.song-icon .icon { width: 28px; height: 28px; fill: currentColor; }
+
+/* Help: tall buttons with the icon on the left */
 .help-choices {
   display: grid;
-  gap: 16px;
+  gap: 14px;
 }
+
+.button-large .icon { width: 32px; height: 32px; }
 
 .helplines {
   display: grid;
-  gap: 8px;
+  gap: 10px;
   margin-top: 12px;
 }
 
 .helplines a {
   display: flex;
   align-items: center;
-  width: fit-content;
-  min-height: 48px;
-  font-weight: 600;
+  gap: 14px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  background: var(--primary-soft);
+  text-decoration: none;
 }
 
-/* Lost card */
+.helplines span { min-width: 0; color: var(--text); line-height: 1.3; }
+.helplines strong { display: block; color: var(--primary); font-size: 24px; }
+
+/* Lost card: large text, so another person can read it at arm's length */
 .lost-card {
   display: grid;
-  gap: 12px;
-  padding: 24px;
+  gap: 10px;
+  padding: 20px;
   border: 4px solid var(--emergency);
   border-radius: var(--radius-card);
   background: var(--card);
+  font-size: 24px;
 }
 
-.lost-card h1 { color: var(--emergency); }
+.lost-card h1 { color: var(--emergency); font-size: 34px; }
 
 .lost-name {
-  font-size: 26px;
-  font-weight: 600;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .lost-contact {
-  padding: 16px 20px;
+  margin-top: 4px;
+  padding: 14px 16px;
   border-radius: var(--radius-control);
   background: var(--primary-soft);
 }
@@ -515,25 +461,46 @@
 .lost-phone {
   display: flex;
   align-items: center;
-  min-height: 48px;
+  min-height: 52px;
   color: var(--primary);
-  font-size: clamp(24px, 8vw, 32px); /* stays on one line on small phones */
-  font-weight: 600;
+  font-size: clamp(27px, 9vw, 38px); /* stays on one line on small phones */
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .lost-actions {
   display: grid;
-  gap: 16px;
+  gap: 12px;
 }
-
-.lost-actions .read-aloud { justify-self: stretch; }
 
 /* For caregivers */
 .caregiver-sections {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 20px;
+  gap: 14px;
 }
+
+/* A card that opens and closes. The whole row can be tapped. */
+.card.section { padding: 0; }
+
+.section summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 76px;
+  padding: 12px 20px;
+  border-radius: var(--radius-card);
+  cursor: pointer;
+  list-style: none;
+}
+
+.section summary::-webkit-details-marker { display: none; }
+.section summary > div { min-width: 0; }
+.section summary .icon { width: 30px; height: 30px; color: var(--primary); }
+.section[open] summary .icon { transform: rotate(180deg); }
+.section-body { padding: 0 20px 20px; }
+.section-body > h3 { font-size: 22px; }
 
 .small-text { color: var(--text-muted); font-size: 20px; }
 
@@ -550,26 +517,21 @@
   font-size: 20px;
 }
 
-.summary {
-  display: grid;
-  gap: 16px;
-  margin-top: 12px;
-  font-size: 20px;
+.progress {
+  height: 16px;
+  margin: 12px 0 16px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #D3E1F1;
 }
 
-.summary > div { padding: 16px 20px; border-radius: var(--radius-control); }
-.summary-done { background: var(--success-bg); }
-.summary-not-done { background: var(--primary-soft); }
+.progress div { height: 100%; border-radius: 8px; background: var(--success); }
 
-.summary h3 {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 20px;
-  font-weight: 600;
-}
+.summary { display: grid; gap: 12px; }
+.summary li { display: flex; align-items: center; gap: 14px; }
+.summary li > div { min-width: 0; }
 
-.summary-done h3 { color: var(--success); }
+.tip-title { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
 
 .save-message { color: var(--success); font-size: 20px; font-weight: 600; }
 
@@ -590,7 +552,6 @@
 .editor-text { flex: 1 1 160px; min-width: 0; }
 .editor-name { font-weight: 600; }
 
-.card > h3 { margin-top: 12px; font-size: 22px; }
 .editor-list + .small-text { margin-top: 14px; }
 
 .steps {
@@ -615,7 +576,8 @@
 .field label { display: block; margin-bottom: 6px; font-weight: 600; }
 
 .field input,
-.field select {
+.field select,
+.question-row input {
   display: block;
   width: 100%;
   min-width: 0;
@@ -650,14 +612,54 @@
 /* Phones: buttons line up with the edges of the cards */
 @media (max-width: 699px) {
   .read-aloud { justify-self: stretch; }
+  .title-bar .read-aloud { flex: 0 1 auto; }
   .small-buttons .button { flex: 1 1 auto; }
   .editor-row .small-buttons { width: 100%; }
   .editor-row .small-buttons .button { flex: 1 1 0; }
+
+  /* Slim buttons, but never under 48px, so they stay easy to tap. */
+  .button,
+  .title-bar .read-aloud,
+  .small-buttons .button,
+  .examples .button,
+  .routine .button,
+  .next-card .button { min-height: 48px; padding: 6px 18px; font-size: 20px; }
+
+  .button-large,
+  .button-large.button-outline { min-height: 58px; font-size: 21px; }
+  .button-large .icon { width: 26px; height: 26px; }
+  .title-bar .read-aloud { padding: 6px 14px; }
+  .header { min-height: 60px; padding: 6px 16px; }
+  .header-help { min-height: 48px; padding: 0 16px; font-size: 20px; }
+
+  /* Under the text, and only as wide as the words. The next one is full width. */
+  .routine .button { grid-column: 2; justify-self: start; }
+  .routine.routine-next .button { grid-column: 1 / -1; justify-self: stretch; }
+  .routine.routine-done .button { grid-column: auto; padding: 6px 14px; }
+  .routine { gap: 10px 14px; }
+
+  .tiles { gap: 12px; }
+  .tile { gap: 6px; min-height: 108px; padding: 10px 4px; font-size: 21px; }
+  .tile .soft-icon { width: 54px; height: 54px; }
+
+  .song { min-height: 72px; padding: 10px 14px; font-size: 22px; }
+  .song-icon { width: 48px; height: 48px; }
+  .song-icon .icon { width: 22px; height: 22px; }
+  .helplines a { min-height: 56px; padding: 8px 14px; }
+  .question-row input { min-height: 48px; }
+  .question-row .button { padding: 6px 18px; }
+
+  .lost-actions { grid-template-columns: 1fr 1fr; }
+  .lost-actions a { grid-column: 1 / -1; }
+  .lost-actions .button { padding: 6px 10px; }
+
+  .menu-item { min-height: 58px; padding: 4px 3px; }
+  .menu .soft-icon { width: 32px; height: 32px; }
 }
 
 /* Very small phones */
 @media (max-width: 359px) {
-  .header { padding: 8px 12px; }
+  .header { padding: 6px 12px; }
   .brand { font-size: 23px; }
   .header-help { padding: 0 14px; }
   .main { padding: 14px 12px; }
@@ -665,11 +667,13 @@
   .menu-item { padding: 5px 1px; }
   .tile { font-size: 20px; }
   .card { padding: 16px; }
-  .routine { grid-template-columns: 44px minmax(0, 1fr); gap: 8px; }
-  .routine-icon { width: 44px; height: 44px; }
-  .routine:not(:last-child)::before { left: 20px; }
+  h1 { font-size: 27px; }
+  .title-bar .read-aloud { padding: 6px 12px; }
+  .title-bar .read-aloud .icon { display: none; } /* so the title and button fit on one row */
+  .card-icon { width: 48px; height: 48px; }
+  .routine, .next-card { gap: 12px; padding: 14px; }
   .member { gap: 14px; }
-  .portrait { width: 84px; height: 84px; }
+  .portrait { width: 92px; height: 92px; }
 }
 
 /* Extra narrow windows, smaller than most phones */
@@ -682,9 +686,8 @@
   .tiles { gap: 10px; }
   .tile { min-height: 116px; font-size: 18px; }
   .tile .soft-icon { width: 54px; height: 54px; }
-  .routine-done .routine-card { grid-template-columns: minmax(0, 1fr); }
-  .title-bar { gap: 12px; padding: 12px; }
-  .title-bar h1 { font-size: 24px; }
+  .routine-done { grid-template-columns: auto minmax(0, 1fr); }
+  .routine.routine-done .button { grid-column: 2; }
   .song { gap: 12px; padding: 12px; font-size: 20px; }
   .member { gap: 12px; padding: 14px; }
   .portrait { width: 72px; height: 72px; }
@@ -699,12 +702,9 @@
   .next-card { grid-template-columns: auto minmax(0, 1fr) auto; }
   .next-card .button { grid-column: auto; min-width: 190px; }
   .lost-actions { grid-template-columns: repeat(3, auto); }
-  .question-form { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
-  .examples { grid-template-columns: repeat(2, auto); justify-content: start; }
-  .summary { grid-template-columns: 1fr 1fr; }
-
-  .routine-card { grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-  .routine-card .button { min-width: 170px; }
+  .examples .button { flex: 0 1 auto; }
+  .routine { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .routine .button { grid-column: auto; min-width: 170px; }
 }
 
 /* Laptops: the menu moves to the left side */
@@ -748,7 +748,6 @@
   .menu .soft-icon { width: 46px; height: 46px; border-radius: 15px; }
 
   .main { max-width: 1100px; padding: 24px 32px; gap: 22px; }
-  .caregiver-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
   .hero-weekday { font-size: 72px; }
   .hero-date { font-size: 34px; }
   .hero img { max-width: 400px; }
@@ -757,8 +756,11 @@
   .list-two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 }
 
-/* Only the card itself is printed */
+/* Only the card itself is printed, in plain black and white */
 @media print {
   body { background: none; }
   .header, .menu, .footer, .lost-actions { display: none; }
+  .lost-card { border-color: #000000; }
+  .lost-card, .lost-card h1, .lost-card * { color: #000000; background: none; }
+  .lost-contact { border: 2px solid #000000; }
 }

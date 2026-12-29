@@ -1,10 +1,10 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ConfirmBox from '../components/ConfirmBox.jsx'
-import { HeartIcon } from '../components/Icons.jsx'
 import ItemForm from '../components/ItemForm.jsx'
 import ListEditor from '../components/ListEditor.jsx'
 import Reminders from '../components/Reminders.jsx'
+import Section from '../components/Section.jsx'
 import TitleBar from '../components/TitleBar.jsx'
 import TodaySummary from '../components/TodaySummary.jsx'
 import { caregiverSections } from '../data/caregiverSections.js'
@@ -38,7 +38,7 @@ export default function Caregiver() {
 
   return (
     <>
-      <TitleBar theme="day" icon={<HeartIcon />} title="For caregivers" />
+      <TitleBar title="For caregivers" />
       <p className="message">
         Prototype: there is no login. Please do not enter real personal or health details.
       </p>
@@ -54,6 +54,7 @@ export default function Caregiver() {
             onChange={(items, doneMessage) => change({ [section.key]: items }, doneMessage)}
           />
         ))}
+        <Reminders routines={data.routines} done={data.done} personName={data.personName} />
         <PersonName data={data} onChange={change} />
         <section className="card">
           <h2>Support for you</h2>
@@ -64,8 +65,6 @@ export default function Caregiver() {
         </section>
       </div>
 
-      <Reminders routines={data.routines} done={data.done} personName={data.personName} />
-
       <ResetDemo onReset={reset} />
     </>
   )
@@ -75,15 +74,14 @@ function PersonName({ data, onChange }) {
   const [message, setMessage] = useState('')
 
   return (
-    <section className="card">
-      <h2>Person's name</h2>
+    <Section title="Person's name" detail={data.personName}>
       <p className="save-message" role="status">{message}</p>
       <ItemForm
         fields={personFields}
         item={data}
         onSave={(values) => setMessage(onChange(values, 'Saved.'))}
       />
-    </section>
+    </Section>
   )
 }
 
@@ -98,8 +96,7 @@ function ResetDemo({ onReset }) {
   }
 
   return (
-    <section className="card">
-      <h2 ref={headingRef} tabIndex={-1}>Start again</h2>
+    <Section title="Start again" detail="Bring back the demo data" headingRef={headingRef}>
       <p className="save-message" role="status">{message}</p>
       {isAsking ? (
         <ConfirmBox
@@ -125,6 +122,6 @@ function ResetDemo({ onReset }) {
           </button>
         </div>
       )}
-    </section>
+    </Section>
   )
 }

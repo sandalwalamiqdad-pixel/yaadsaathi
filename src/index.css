@@ -69,6 +69,7 @@ ul {
 
 a { color: var(--primary); }
 button { font: inherit; cursor: pointer; }
+a, button, summary { touch-action: manipulation; } /* no zoom on a double tap */
 
 /* A dark ring with a white edge can be seen on every background. */
 :focus-visible {

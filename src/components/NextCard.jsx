@@ -33,7 +33,7 @@ export default function NextCard({ day }) {
 
   return (
     <section className={doneTime ? 'card next-card next-card-done' : 'card next-card'}>
-      <span className="next-icon">{doneTime ? <TickIcon /> : <RoutineIcon name={routine.icon} />}</span>
+      <span className="card-icon">{doneTime ? <TickIcon /> : <RoutineIcon name={routine.icon} />}</span>
       <div>
         <h2>{doneTime ? 'Done' : 'Next'}</h2>
         <p className="next-title">{routine.title}</p>

@@ -29,8 +29,8 @@ export default function QuestionHelper({ data }) {
           ask(question)
         }}
       >
-        <div className="field">
-          <label htmlFor="question">Your question</label>
+        <label htmlFor="question">Your question</label>
+        <div className="question-row">
           <input
             id="question"
             type="text"
@@ -39,22 +39,22 @@ export default function QuestionHelper({ data }) {
             autoComplete="off"
             onChange={(event) => setQuestion(event.target.value)}
           />
+          <button type="submit" className="button">Ask</button>
         </div>
-        <button type="submit" className="button">Ask</button>
       </form>
 
-      <div className="examples">
+      <div role="status">
+        {answer && <p className="answer">{answer.text}</p>}
+      </div>
+      {answer?.contact && <CallButton key={answer.contact.id} contact={answer.contact} />}
+
+      <div className="examples" role="group" aria-label="Example questions">
         {examples.map((example) => (
           <button key={example} type="button" className="button button-outline" onClick={() => ask(example)}>
             {example}
           </button>
         ))}
       </div>
-
-      <div role="status">
-        {answer && <p className="answer">{answer.text}</p>}
-      </div>
-      {answer?.contact && <CallButton key={answer.contact.id} contact={answer.contact} />}
     </section>
   )
 }

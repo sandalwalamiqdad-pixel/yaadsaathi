@@ -32,13 +32,13 @@ export default function LostCard() {
       </section>
 
       <div className="lost-actions">
+        <a className="button" href={getWhatsAppLink(message)} target="_blank" rel="noopener noreferrer">
+          Share on WhatsApp
+        </a>
         <ReadAloud text={contact ? `${cardText} Call ${contact.name}, ${contact.relation}.` : cardText} />
         <button type="button" className="button button-outline" onClick={() => window.print()}>
           Print
         </button>
-        <a className="button" href={getWhatsAppLink(message)} target="_blank" rel="noopener noreferrer">
-          Share on WhatsApp
-        </a>
       </div>
     </>
   )

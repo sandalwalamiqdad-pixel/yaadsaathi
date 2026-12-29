@@ -1,13 +1,14 @@
 import { usePageTitle } from '../lib/usePageTitle.js'
+import ReadAloud from './ReadAloud.jsx'
 
-// The pale bar with the page name. "theme" is day, family, music or help.
-export default function TitleBar({ theme, icon, title }) {
+// The page name, with "Read aloud" beside it on pages that have text to read.
+export default function TitleBar({ title, readText }) {
   usePageTitle(title)
 
   return (
-    <div className={`title-bar title-bar-${theme}`}>
-      <span className="title-bar-icon">{icon}</span>
+    <div className="title-bar">
       <h1>{title}</h1>
+      {readText && <ReadAloud text={readText} />}
     </div>
   )
 }

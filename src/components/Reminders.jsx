@@ -2,6 +2,7 @@ import { formatTime, getDayKey, sortByTime } from '../lib/dates.js'
 import { getCalendarFileLink, getGoogleCalendarLink, getReminderLink } from '../lib/reminders.js'
 import { getDoneTimes } from '../lib/storage.js'
 import { useNow } from '../lib/useNow.js'
+import Section from './Section.jsx'
 
 // Phone reminders for each routine, with a short guide on how to set them up.
 export default function Reminders({ routines, done, personName }) {
@@ -9,9 +10,7 @@ export default function Reminders({ routines, done, personName }) {
   const doneTimes = getDoneTimes(done, getDayKey(now))
 
   return (
-    <section className="card">
-      <h2>Phone reminders</h2>
-
+    <Section title="Phone reminders" detail="Calendar and WhatsApp">
       <h3>How to set up</h3>
       <ol className="steps">
         <li>Open this page on the person's phone.</li>
@@ -38,7 +37,7 @@ export default function Reminders({ routines, done, personName }) {
       <p className="small-text">
         "Calendar file" is for other calendars, like the one on an iPhone. This page only knows what was marked as done on this device.
       </p>
-    </section>
+    </Section>
   )
 }
 

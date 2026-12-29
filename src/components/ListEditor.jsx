@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import ConfirmBox from './ConfirmBox.jsx'
 import ItemForm from './ItemForm.jsx'
+import Section from './Section.jsx'
 
 // Shows one list with Add, Edit and Delete. "onChange" receives the new list
 // and returns the message to show, for example "Saved."
@@ -93,8 +94,7 @@ export default function ListEditor({ section, items, onChange }) {
   }
 
   return (
-    <section className="card">
-      <h2 ref={headingRef} tabIndex={-1}>{section.title}</h2>
+    <Section title={section.title} detail={`${items.length} added`} headingRef={headingRef}>
       {section.note && <p className="small-text">{section.note}</p>}
       <p className="save-message" role="status">{message}</p>
 
@@ -114,6 +114,6 @@ export default function ListEditor({ section, items, onChange }) {
           </button>
         </div>
       )}
-    </section>
+    </Section>
   )
 }

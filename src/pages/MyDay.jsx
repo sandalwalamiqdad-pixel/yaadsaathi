@@ -1,5 +1,4 @@
-import { CalendarIcon, RoutineIcon, TickIcon } from '../components/Icons.jsx'
-import ReadAloud from '../components/ReadAloud.jsx'
+import { RoutineIcon, TickIcon } from '../components/Icons.jsx'
 import TitleBar from '../components/TitleBar.jsx'
 import { formatTime } from '../lib/dates.js'
 import { useDay } from '../lib/useDay.js'
@@ -9,14 +8,13 @@ export default function MyDay() {
 
   return (
     <>
-      <TitleBar theme="day" icon={<CalendarIcon />} title="My Day" />
-      <ReadAloud text={getDayText(routines, doneTimes)} />
+      <TitleBar title="My Day" readText={getDayText(routines, doneTimes)} />
 
       {routines.length === 0 && (
         <p className="card">Nothing is planned for today. Enjoy your day.</p>
       )}
 
-      <ul className="timeline">
+      <ul className="list">
         {routines.map((routine) => (
           <RoutineItem
             key={routine.id}
@@ -41,36 +39,34 @@ function getDayText(routines, doneTimes) {
   return `This is your day. ${lines.join(' ')}`
 }
 
-// Done routines are slim and green. The next one is large, with a solid button.
+// Done routines are slim and green. The next one is larger, with a solid button.
 function RoutineItem({ routine, doneTime, isNext, onDone, onUndo }) {
   const look = doneTime ? 'routine-done' : isNext ? 'routine-next' : ''
 
   return (
-    <li className={`routine ${look}`}>
-      <span className="routine-icon">
+    <li className={`card routine ${look}`}>
+      <span className="card-icon">
         {doneTime ? <TickIcon /> : <RoutineIcon name={routine.icon} />}
       </span>
-      <div className="routine-card">
-        <div className="routine-text">
-          {!doneTime && (
-            <p className="routine-time">{isNext && 'Next: '}{formatTime(routine.time)}</p>
-          )}
-          <h2>{routine.title}</h2>
-          <p className="routine-status" role="status">
-            {doneTime && `Done at ${formatTime(doneTime)}`}
-          </p>
-        </div>
-
-        {/* The same button changes from "I did this" to "Undo", so keyboard focus stays on it. */}
-        <button
-          type="button"
-          className={isNext ? 'button' : 'button button-outline'}
-          aria-label={`${doneTime ? 'Undo' : 'I did this'}: ${routine.title}`}
-          onClick={doneTime ? onUndo : onDone}
-        >
-          {doneTime ? 'Undo' : 'I did this'}
-        </button>
+      <div>
+        {!doneTime && (
+          <p className="routine-time">{isNext && 'Next: '}{formatTime(routine.time)}</p>
+        )}
+        <h2>{routine.title}</h2>
+        <p className="routine-status" role="status">
+          {doneTime && `Done at ${formatTime(doneTime)}`}
+        </p>
       </div>
+
+      {/* The same button changes from "I did this" to "Undo", so keyboard focus stays on it. */}
+      <button
+        type="button"
+        className={isNext ? 'button' : 'button button-outline'}
+        aria-label={`${doneTime ? 'Undo' : 'I did this'}: ${routine.title}`}
+        onClick={doneTime ? onUndo : onDone}
+      >
+        {doneTime ? 'Undo' : 'I did this'}
+      </button>
     </li>
   )
 }

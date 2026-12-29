@@ -41,3 +41,15 @@ test('the WhatsApp reminder is shown only for routines that are not done', () =>
   expect(screen.getByRole('link', { name: 'Send reminder on WhatsApp: Evening walk' })).toBeTruthy()
   expect(screen.getByRole('link', { name: 'Add to phone calendar: Breakfast' })).toBeTruthy()
 })
+
+test('the Next card on Today can be marked as done and undone', () => {
+  localStorage.setItem('yaadsaathi-data', JSON.stringify({
+    routines: [{ id: 'a', time: '23:59', title: 'Evening prayer', icon: 'clock' }],
+  }))
+  openPage('/')
+  fireEvent.click(screen.getByRole('button', { name: 'I did this: Evening prayer' }))
+  expect(screen.getByText(/^Done at/)).toBeTruthy()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Undo: Evening prayer' }))
+  expect(screen.getByRole('button', { name: 'I did this: Evening prayer' })).toBeTruthy()
+})

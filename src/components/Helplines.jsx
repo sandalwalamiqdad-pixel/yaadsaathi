@@ -1,5 +1,6 @@
 import { helplines } from '../data/helplines.js'
 import { getCallLink } from '../lib/links.js'
+import { PhoneIcon } from './Icons.jsx'
 
 export default function Helplines() {
   return (
@@ -8,9 +9,12 @@ export default function Helplines() {
       <ul className="helplines">
         {helplines.map((helpline) => (
           <li key={helpline.phone}>
-            {helpline.name}
-            <a href={getCallLink(helpline.phone)} aria-label={`Call ${helpline.name}, ${helpline.phone}`}>
-              {helpline.phone}
+            <a href={getCallLink(helpline.phone)}>
+              <PhoneIcon />
+              <span>
+                {helpline.name}{' '}
+                <strong>{helpline.phone}</strong>
+              </span>
             </a>
           </li>
         ))}

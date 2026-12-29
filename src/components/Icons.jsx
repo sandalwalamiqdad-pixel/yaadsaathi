@@ -42,20 +42,27 @@ export function FamilyIcon() {
   )
 }
 
-export function MusicIcon() {
-  return (
-    <Icon>
-      <circle cx="6" cy="18" r="3" />
-      <circle cx="18" cy="16" r="3" />
-      <path d="M9 18V5l12-2v13" />
-    </Icon>
-  )
-}
-
 export function PlayIcon() {
   return (
     <Icon>
       <path d="M6 3l14 9-14 9z" />
+    </Icon>
+  )
+}
+
+export function ChevronIcon() {
+  return (
+    <Icon>
+      <path d="M6 9l6 6 6-6" />
+    </Icon>
+  )
+}
+
+export function PinIcon() {
+  return (
+    <Icon>
+      <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" />
+      <circle cx="12" cy="10" r="3" />
     </Icon>
   )
 }

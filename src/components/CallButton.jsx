@@ -1,10 +1,16 @@
 import { useState } from 'react'
 import { getCallLink, isDemoNumber } from '../lib/links.js'
+import { PhoneIcon } from './Icons.jsx'
 
 // Calls a family contact. The demo number shows a message and never dials.
 export default function CallButton({ contact }) {
   const [showMessage, setShowMessage] = useState(false)
-  const label = `Call ${contact.name} (${contact.relation})`
+  const label = (
+    <>
+      <PhoneIcon />
+      Call {contact.name} ({contact.relation})
+    </>
+  )
 
   if (!isDemoNumber(contact.phone)) {
     return (

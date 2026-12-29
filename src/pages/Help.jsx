@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import CallButton from '../components/CallButton.jsx'
 import Helplines from '../components/Helplines.jsx'
-import { PhoneIcon } from '../components/Icons.jsx'
-import ReadAloud from '../components/ReadAloud.jsx'
+import { PhoneIcon, PinIcon } from '../components/Icons.jsx'
 import TitleBar from '../components/TitleBar.jsx'
 import { EMERGENCY_NUMBER } from '../data/helplines.js'
 import { getCallLink } from '../lib/links.js'
@@ -17,8 +16,7 @@ export default function Help() {
 
   return (
     <>
-      <TitleBar theme="help" icon={<PhoneIcon />} title="I need help" />
-      <ReadAloud text={`${callText}${emergencyText} If you are lost, tap I am lost.`} />
+      <TitleBar title="I need help" readText={`${callText}${emergencyText} If you are lost, tap I am lost.`} />
 
       <div className="help-choices">
         {mainContact ? (
@@ -27,9 +25,11 @@ export default function Help() {
           <p className="card">Ask your family to add their phone number here.</p>
         )}
         <a className="button button-large button-emergency" href={getCallLink(EMERGENCY_NUMBER)}>
+          <PhoneIcon />
           Call {EMERGENCY_NUMBER} (Emergency)
         </a>
         <Link className="button button-large button-outline" to="/lost">
+          <PinIcon />
           I am lost
         </Link>
       </div>

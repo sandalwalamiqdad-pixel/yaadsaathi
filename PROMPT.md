@@ -18,78 +18,50 @@ You are helping a first-year student build **YaadSaathi**, a calm memory compani
 ## 2. Tech
 
 - React, `react-router-dom`, plain CSS. No UI or CSS library.
-- Fonts: `@fontsource/baloo-2` (700, 800) and `@fontsource/inter` (400, 600).
+- Fonts: `@fontsource/inter` (400, 600, 700) and `@fontsource/noto-sans-devanagari` (400, 700).
 - Tests: Vitest and React Testing Library.
 - Data: `localStorage` first, through one file, `src/lib/storage.js`. Pages must never call `localStorage` directly, so Supabase can replace it in Phase 5.
 - No login. This is a prototype with one demo family.
 
 ## 3. Design source
 
-- Pictures of the screens are in `design/`. **Open and look at them before building each page.** They are the main reference.
-- `design/laptop-7-caregiver.png` and `design/mobile-6-lost-card.png` show an older flat background. Use the gradient background from section 4 on every page.
-- There is no picture for some laptop pages. Build those from the mobile picture and the rules below.
-- Figma file, only if you can open it: https://www.figma.com/design/BDwoVskWbrSyS3UwSko29k/Untitled?node-id=8-2 . Do not depend on it: the free plan has a small usage limit.
-- Artwork is in `public/images/`: `marigold.svg`, `toran-tile.svg`, `sun.svg`, `hills.svg`, `asha.svg`, `rohan.svg`. Use these files. Do not redraw them.
+- This look replaced the first design on 29 December 2026. The pictures in `design/` show the old look, so do not follow them.
+- **Design for phones first.** Laptops only need to stay tidy and usable.
+- Style: pale blue background, white rounded cards, blue buttons, soft 3D-style icons and portraits. No doctors, organs, health charts, search bar or floating button.
+- Artwork in `public/images/`: `forget-me-not.svg` (the symbol, a flower linked with dementia and remembering), `home-together.svg` (Today), `asha.svg` and `rohan.svg`. All are original drawings.
 
 ## 4. Design tokens
 
-Put these in `:root` in `src/index.css`:
+All colours, corners and shadows are in `:root` in `src/index.css`.
 
-```css
---text: #1B2A3A;            --text-muted: #4A5868;
---primary: #1D5FA8;         --primary-soft: #E4EEF9;
---family: #0F6E5C;          --music: #6A4196;
---emergency: #B3261E;       /* only for help and emergency */
---success: #1F7A3F;         --success-bg: #E9F6EE;
---marigold: #F5A524;        --marigold-soft: #FFF0D2;
---card: #FFFFFF;            --border: #7C8896;
---radius-card: 20px;        --radius-control: 16px;
---shadow: 0 2px 10px rgba(27, 42, 58, 0.12);
-```
-
-- **Page background:** `linear-gradient(#FFFDF8, #FCEBCB)`, at least full screen height, not repeating.
-- **Page title bar gradients** (left to right): Day and Caregiver `#D6E6F8 -> #F3F8FE`, Family `#CDEBE3 -> #F0FAF7`, Music `#E4D6F3 -> #F8F3FD`, Help `#FAD9D5 -> #FEF3F2`.
-- Header, buttons and cards are always **solid** colours, so it is clear what can be tapped.
-- **Baloo 2** for the brand, weekday, page titles (34px), section titles (26px), home tiles, times and song names (28px). **Inter** for everything else: body 22px, small text 18px and never smaller.
-- Weekday: 56px on mobile, 80px on laptop. Date: 32px and 40px.
-
-Home screen hero:
-
-```css
-.hero {
-  border-radius: var(--radius-card);
-  padding: 58px 12px 110px;
-  text-align: center;
-  background:
-    url(/images/toran-tile.svg) top left / 100px 40px round no-repeat,
-    url(/images/hills.svg) bottom / 100% 80px no-repeat,
-    url(/images/sun.svg) center bottom 18px / 160px 80px no-repeat,
-    linear-gradient(#FFF6E3, #FFDFA3);
-}
-```
+- **Blue** `#1D5FA8` for buttons, links and headings, with pale blues behind icons. Main buttons go from `#1D5FA8` to `#2A6DB8`.
+- **Red** `#B3261E` only for help and emergency. **Green** `#1F7A3F` only for "done".
+- **Page background:** `linear-gradient(135deg, #D3E4F7, #F5F8FC 50%, #FBF3E4)`.
+- **Cards:** at least 92% white, 24px corners, soft shadow. Solid white if the browser has no `backdrop-filter`.
+- **Font:** Inter (400, 600, 700), with Noto Sans Devanagari for Hindi words. Text is at least 20px, menu words at least 16px.
 
 ## 5. On every page
 
-- **Header:** solid blue, marigold logo and "YaadSaathi" on the left (links to Home), white "Help" button with a phone icon on the right.
-- **Home button** (white with blue outline) at the top of every page except Today.
-- **Page title bar:** pale gradient, round coloured icon and coloured title. It must **not** look like a button.
+- **Header:** white, with the symbol and "YaadSaathi" on the left (links to Home) and a red "Help" button on the right. Laptops hide this button because Help is in the side menu.
+- **Menu:** Home, My Day, My Family, Music and Help, each with an icon and a word. It stays at the bottom on phones and tablets, and on the left on laptops. The open page has a blue pill and bold text. It must never cover content.
+- **Page title** and "Read aloud" share one row.
 - **Footer:** "For caregivers" link and "YaadSaathi does not diagnose or treat any illness."
-- Simple line icons as inline SVG in one file, `src/components/Icons.jsx`. An icon always has a word beside it.
+- Line icons are in `src/components/Icons.jsx` and the soft 3D ones in `src/components/SoftIcons.jsx`. An icon always has a word beside or below it.
 
 ## 6. Pages
 
 | Path | Page | What it does |
 |---|---|---|
-| `/` | Today | Hero with "Today is", weekday, date and part of day from the device clock, updating by itself. Four tiles: My Day (blue), My Family (green), Music (purple), I need help (red). |
+| `/` | Today | Hero with "Today is", weekday, date and part of day from the device clock, updating by itself, and a family drawing. A "Next" card with the next routine, "I did this" and "Undo". Four cards: My Day, My Family, Music and a red "I need help". |
 | `/day` | My Day | Routine sorted by time. "I did this" changes the card to green with a tick, "Done at 9:05 am" (the real time) and "Undo". Everything resets on a new day. |
 | `/family` | My Family | Cards with portrait or first letter, name, relation and a kind note. Also holds the question helper (Phase 3). |
 | `/music` | Music | Large "Play ..." buttons that open the saved link in a new tab. If a song has no link, say "Ask your family to add this song". |
 | `/help` | I need help | "Call [name] ([relation])" for the main contact, red "Call 112 (Emergency)", "I am lost", then helplines. Use `tel:` links. |
 | `/lost` | Lost card | "Please help me. My name is ... I have memory problems. Please call my family." with phone number. Print and Share on WhatsApp. |
-| `/caregiver` | For caregivers | Today's summary (done and not done), then add, edit and delete for routines, family, songs and contacts. Change the person's name. "Reset demo data" with a confirmation. Phone reminders for each routine (Phase 3). Link to `/support`. |
+| `/caregiver` | For caregivers | "Done 1 of 3 today" from saved data, then sections that open and close: add, edit and delete for routines, family, songs and contacts. Change the person's name. "Reset demo data" with a confirmation. Phone reminders for each routine (Phase 3). Link to `/support`. |
 | `/support` | Caregiver support | Short, kind tips and helplines for the caregiver (Phase 3). |
 
-Part of day: 5-11 morning, 12-16 afternoon, 17-20 evening, otherwise night. The sunrise picture stays the same all day.
+Part of day: 5-11 morning, 12-16 afternoon, 17-20 evening, otherwise night. The family drawing stays the same all day.
 
 **Helplines:** Dementia India Alliance 8585 990 990, Tele-MANAS 14416, Elderline 14567. Keep them in one file, `src/data/helplines.js`, with a comment saying they must be checked before publishing.
 
@@ -119,7 +91,7 @@ If a contact number is the demo number 00000 00000, "Call" must not dial. Show "
 ## 9. Phases
 
 **Phase 1 - Look and patient pages.** Fonts, tokens, header, footer, title bar, routing, storage and demo data. Then Today, My Day, My Family, Music, Help and Lost card, with a simple "Page not found" page that has a Home button.
-*Done when:* every page matches `design/`, and nothing is cut off or scrolls sideways at 320, 390, 768 and 1366px.
+*Done when:* every page matches sections 3 to 5, and nothing is cut off or scrolls sideways at 320, 390, 768 and 1366px.
 
 **Phase 2 - Caregiver page.** Add, edit and delete for all four lists, person's name, summary and reset. Forms open inside the page, not in a pop-up, with clear labels and friendly error messages.
 *Done when:* a change made here shows on the patient pages and is still there after refreshing.
