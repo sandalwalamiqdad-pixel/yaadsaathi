@@ -4,7 +4,7 @@
 
 *Yaad* means memory and *Saathi* means companion. Our symbol is the forget-me-not, a flower linked with dementia and remembering.
 
-**Live site:** _add the Vercel link here_
+**Live site:** https://yaadsaathi.vercel.app/
 
 > YaadSaathi is a student prototype. It does not diagnose or treat any illness.
 
