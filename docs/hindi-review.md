@@ -305,6 +305,7 @@ To correct a sentence, change it in `src/i18n/hi.js`.
 |---|---|---|---|
 | 216 | Caregiver support | देखभाल करने वालों के लिए सहारा | |
 | 217 | You are doing important work. These small things may help. | आपका काम बहुत ज़रूरी है। ये छोटी बातें मदद कर सकती हैं। | |
+| 217a | Two people holding hands (describes the photo for screen readers) | एक-दूसरे का हाथ थामे दो लोग | |
 | 218 | Speak calmly | शांति से बात करें | |
 | 219 | Use short sentences and share one idea at a time. Give them time to answer. | छोटे वाक्य बोलें और एक बार में एक ही बात कहें। जवाब देने के लिए समय दें। | |
 | 220 | Offer simple choices | आसान विकल्प दें | |

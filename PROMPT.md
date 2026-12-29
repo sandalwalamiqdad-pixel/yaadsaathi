@@ -28,7 +28,8 @@ You are helping a first-year student build **YaadSaathi**, a calm memory compani
 - This look replaced the first design on 29 December 2026. The pictures in `design/` show the old look, so do not follow them.
 - **Design for phones first.** Laptops only need to stay tidy and usable.
 - Style: pale blue background, white rounded cards, blue buttons, soft 3D-style icons and portraits. No doctors, organs, health charts, search bar or floating button.
-- Artwork in `public/images/`: `forget-me-not.svg` (the symbol, a flower linked with dementia and remembering), `home-together.svg` (Today), `asha.svg` and `rohan.svg`. All are original drawings.
+- Artwork in `public/images/`: `forget-me-not.svg` (the symbol, a flower linked with dementia and remembering), `home-together-morning.svg`, `-afternoon`, `-evening` and `-night` (Today), `asha.svg` and `rohan.svg`. All are original drawings.
+- One real photo, `public/photos/about.webp` (two people holding hands), is on Caregiver support. Never use a photo as a family member. List every photo in `docs/photo-credits.md`.
 
 ## 4. Design tokens
 
@@ -59,9 +60,9 @@ All colours, corners and shadows are in `:root` in `src/index.css`.
 | `/help` | I need help | "Call [name] ([relation])" for the main contact, red "Call 112 (Emergency)", "I am lost", then helplines. Use `tel:` links. |
 | `/lost` | Lost card | "Please help me. My name is ... I have memory problems. Please call my family." with phone number. Print and Share on WhatsApp. |
 | `/caregiver` | For caregivers | "Done 1 of 3 today" from saved data, then sections that open and close: add, edit and delete for routines, family, songs and contacts. Change the person's name. "Reset demo data" with a confirmation. Phone reminders for each routine (Phase 3). Link to `/support`. |
-| `/support` | Caregiver support | Short, kind tips and helplines for the caregiver (Phase 3). |
+| `/support` | Caregiver support | A photo of two people holding hands, then short, kind tips and helplines for the caregiver (Phase 3). |
 
-Part of day: 5-11 morning, 12-16 afternoon, 17-20 evening, otherwise night. The family drawing stays the same all day.
+Part of day: 5-11 morning, 12-16 afternoon, 17-20 evening, otherwise night. Only the window in the family drawing changes, to match the part of day.
 
 **Helplines:** Dementia India Alliance 8585 990 990, Tele-MANAS 14416, Elderline 14567. Keep them in one file, `src/data/helplines.js`, with a comment saying they must be checked before publishing.
 
