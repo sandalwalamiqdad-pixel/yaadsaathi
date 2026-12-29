@@ -22,7 +22,7 @@ npx vitest run src/tests/answer.test.js -t "medicine"   # tests matching a name
 ## Working agreement (from PROMPT.md)
 
 - Build one phase at a time. At the end: run lint, build and tests, explain the result in simple English, suggest one commit command, then stop and wait for "next".
-- Phases 1 to 4 are done. Phase 5 (Supabase) in `PROMPT.md` is replaced by `specs/001-connect-phones/`: follow its `design.md` and do `tasks.md` one task at a time. Phase 6 is the README and Vercel deployment: `README.md` and `vercel.json` are written, and the live link and real feedback still have to be added. Phase 7 (English and Hindi) is built, but a Hindi speaker still has to check `docs/hindi-review.md`. `@supabase/supabase-js` is installed but not used yet.
+- Phases 1 to 4 are done. Phase 5 (Supabase) in `PROMPT.md` is replaced by `specs/001-connect-phones/`: follow its `design.md` and do `tasks.md` one task at a time. Phase 6 is the README and Vercel deployment: `README.md` and `vercel.json` are written, and the live link and real feedback still have to be added. Phase 7 (English and Hindi) is built, but a Hindi speaker still has to check `docs/hindi-review.md`. `src/lib/cloud.js` is the only file that uses `@supabase/supabase-js`.
 - Do not add features, pages or libraries that are not in `PROMPT.md` without asking. Never push without asking.
 - JavaScript only, plain CSS, small components. The student must be able to explain the code to judges.
 
