@@ -2,10 +2,11 @@
 :root {
   --text: #1B2A3A;
   --text-muted: #4A5868;
-  --primary: #08696A;
-  --primary-soft: #DDF3F0;
+  --primary: #1D5FA8;
+  --primary-light: #2A6DB8; /* the light end of main buttons */
+  --primary-soft: #E1ECF9;
   --family: #1D5FA8;
-  --music: #6A4196;
+  --music: #1A6488;
   --family-soft: #E1ECF9;
   --emergency: #B3261E; /* only for help and emergency */
   --success: #1F7A3F;
@@ -17,9 +18,14 @@
   --radius-card: 24px;
   --radius-control: 16px;
   --radius-button: 30px;
-  --shadow: 0 6px 20px rgba(8, 80, 80, 0.12);
-  --font-title: 'Baloo 2', sans-serif;
-  --font-body: 'Inter', sans-serif;
+  --shadow: 0 8px 24px rgba(24, 62, 110, 0.11);
+  --glass: #FFFFFF;
+  --font-body: 'Inter', 'Noto Sans Devanagari', sans-serif;
+}
+
+/* A light glass effect. Browsers without it get solid white cards. */
+@supports (backdrop-filter: blur(8px)) {
+  :root { --glass: rgba(255, 255, 255, 0.94); }
 }
 
 * {
@@ -29,12 +35,15 @@
 
 body {
   color: var(--text);
-  background: linear-gradient(170deg, #D3F0EC, #FDF6F0 50%, #FDDCCB) no-repeat #FDDCCB;
+  background: linear-gradient(135deg, #D3E4F7, #F5F8FC 50%, #FBF3E4) no-repeat #FBF3E4;
   font-family: var(--font-body);
-  font-size: 22px;
+  font-size: 21px;
   line-height: 1.45;
   overflow-wrap: anywhere; /* very long words wrap instead of widening the page */
 }
+
+/* Keeps the focused button above the bottom menu. */
+html { scroll-padding: 24px 0 110px; }
 
 #root {
   min-height: 100vh;
@@ -45,13 +54,13 @@ body {
 
 h1,
 h2 {
-  font-family: var(--font-title);
   font-weight: 700;
   line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
-h1 { font-size: 34px; }
-h2 { font-size: 26px; }
+h1 { font-size: 30px; }
+h2 { font-size: 24px; }
 
 ul {
   list-style: none;

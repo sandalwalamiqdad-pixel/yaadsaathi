@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { PhoneIcon } from './Icons.jsx'
+import Menu from './Menu.jsx'
+import { IconColours } from './SoftIcons.jsx'
 
-// The header, Home button and footer around every page.
+// The header, menu and footer around every page.
 export default function Layout() {
   const { pathname, key } = useLocation()
   const mainRef = useRef(null)
@@ -17,9 +19,10 @@ export default function Layout() {
 
   return (
     <>
+      <IconColours />
       <header className="header">
         <Link to="/" className="brand">
-          <img src="/images/marigold.svg" alt="" width="38" height="38" />
+          <img src="/images/forget-me-not.svg" alt="" width="38" height="38" />
           YaadSaathi
         </Link>
         <Link to="/help" className="header-help">
@@ -28,12 +31,9 @@ export default function Layout() {
         </Link>
       </header>
 
+      <Menu />
+
       <main className="main" ref={mainRef} tabIndex={-1}>
-        {pathname !== '/' && (
-          <Link to="/" className="button button-outline home-button">
-            Home
-          </Link>
-        )}
         <Outlet />
       </main>
 

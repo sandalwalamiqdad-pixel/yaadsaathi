@@ -1,41 +1,16 @@
-import { useState } from 'react'
 import { CalendarIcon, RoutineIcon, TickIcon } from '../components/Icons.jsx'
 import ReadAloud from '../components/ReadAloud.jsx'
 import TitleBar from '../components/TitleBar.jsx'
-import { formatTime, getClockTime, getDayKey, sortByTime } from '../lib/dates.js'
-import { getNextRoutine } from '../lib/routines.js'
-import { getDoneTimes, loadData, saveData } from '../lib/storage.js'
-import { useNow } from '../lib/useNow.js'
+import { formatTime } from '../lib/dates.js'
+import { useDay } from '../lib/useDay.js'
 
 export default function MyDay() {
-  const now = useNow()
-  const [data, setData] = useState(loadData)
-
-  const routines = sortByTime(data.routines)
-  // This is empty again as soon as the day changes.
-  const doneTimes = getDoneTimes(data.done, getDayKey(now))
-  const nextId = getNextRoutine(data, now)?.id
-
-  function markDone(id) {
-    const clickedAt = new Date()
-    const today = getDayKey(clickedAt)
-    const times = { ...getDoneTimes(data.done, today), [id]: getClockTime(clickedAt) }
-    setData({ ...data, done: { date: today, times } })
-    saveData({ done: { date: today, times } })
-  }
-
-  function undo(id) {
-    const times = { ...doneTimes }
-    delete times[id]
-    const done = { date: getDayKey(now), times }
-    setData({ ...data, done })
-    saveData({ done })
-  }
+  const { routines, doneTimes, next, markDone, undo } = useDay()
 
   return (
     <>
-      <ReadAloud text={getDayText(routines, doneTimes)} />
       <TitleBar theme="day" icon={<CalendarIcon />} title="My Day" />
+      <ReadAloud text={getDayText(routines, doneTimes)} />
 
       {routines.length === 0 && (
         <p className="card">Nothing is planned for today. Enjoy your day.</p>
@@ -47,7 +22,7 @@ export default function MyDay() {
             key={routine.id}
             routine={routine}
             doneTime={doneTimes[routine.id]}
-            isNext={routine.id === nextId}
+            isNext={routine.id === next?.id}
             onDone={() => markDone(routine.id)}
             onUndo={() => undo(routine.id)}
           />

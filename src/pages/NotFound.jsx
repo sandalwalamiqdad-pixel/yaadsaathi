@@ -1,6 +1,6 @@
+import { Link } from 'react-router-dom'
 import { usePageTitle } from '../lib/usePageTitle.js'
 
-// The Home button comes from Layout.
 export default function NotFound() {
   usePageTitle('Page not found')
 
@@ -8,6 +8,7 @@ export default function NotFound() {
     <section className="card">
       <h1>Page not found</h1>
       <p>This page is not here. Please tap Home to go back.</p>
+      <Link to="/" className="button">Home</Link>
     </section>
   )
 }

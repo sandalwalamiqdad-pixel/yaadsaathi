@@ -1,4 +1,4 @@
-/* Header, page area and footer */
+/* Header, menu, page area and footer */
 .header {
   display: flex;
   align-items: center;
@@ -10,7 +10,7 @@
   min-height: 66px;
   padding: 8px 16px;
   background: var(--card);
-  box-shadow: 0 2px 12px rgba(8, 80, 80, 0.1);
+  box-shadow: 0 2px 12px rgba(24, 62, 110, 0.1);
 }
 
 .brand {
@@ -19,7 +19,6 @@
   gap: 9px;
   min-height: 48px;
   color: var(--primary);
-  font-family: var(--font-title);
   font-size: 26px;
   font-weight: 700;
   text-decoration: none;
@@ -40,32 +39,61 @@
 
 .main {
   display: grid;
-  gap: 20px;
+  gap: 18px;
   align-content: start;
-  /* Two columns only so Home and Read aloud can share the first row.
-     minmax(0, ...) lets long words wrap instead of making the page wider. */
-  grid-template-columns: auto minmax(0, 1fr);
+  /* minmax(0, ...) lets long words wrap instead of making the page wider */
+  grid-template-columns: minmax(0, 1fr);
   flex: 1;
   width: 100%;
   max-width: 1032px;
   margin: 0 auto;
-  padding: 20px 16px;
+  padding: 18px 16px;
 }
 
-.main > * { grid-column: 1 / -1; }
-.main > .home-button { grid-column: 1; }
-
-.main > .home-button + .read-aloud {
-  grid-column: 2;
-  justify-self: end;
+/* Phones and tablets: the menu stays at the bottom of the screen. It is sticky,
+   not fixed, so it has its own space and never covers the end of a page. */
+.menu {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  order: 1;
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+  border-radius: 24px 24px 0 0;
+  background: var(--card);
+  box-shadow: 0 -4px 20px rgba(24, 62, 110, 0.14);
 }
 
-.main > .home-button,
-.main > .home-button + .read-aloud {
-  min-height: 52px;
-  padding: 8px 16px;
-  font-size: 20px;
+.menu-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  max-width: 130px;
+  min-height: 64px;
+  padding: 5px 3px;
+  border-radius: 20px;
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: normal;
+  text-align: center;
+  text-decoration: none;
 }
+
+/* The open page: a blue pill and bold text, so it is not shown by colour alone. */
+.menu-item.active {
+  color: #FFFFFF;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  font-weight: 700;
+}
+
+.menu .soft-icon { width: 36px; height: 36px; border-radius: 12px; }
 
 /* Focus moves here after each page change, so no ring is needed. */
 .main:focus { outline: none; box-shadow: none; }
@@ -74,7 +102,7 @@
   padding: 24px 16px 28px;
   text-align: center;
   color: var(--text-muted);
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .footer a {
@@ -84,6 +112,31 @@
 }
 
 /* Shared parts */
+.icon-colours { position: absolute; }
+
+.soft-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+}
+
+.soft-icon svg { width: 72%; height: 72%; }
+.soft-icon-blue { background: #E1ECF9; }
+.soft-icon-sky { background: #DDF0F8; }
+.soft-icon-red { background: #FDE9E6; }
+
+.card,
+.hero,
+.tile {
+  border: 1px solid #FFFFFF;
+  background: var(--glass);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
 .icon {
   flex: none;
   width: 24px;
@@ -96,10 +149,10 @@
   justify-content: center;
   min-height: 60px;
   padding: 10px 28px;
-  border: 2px solid var(--primary);
+  border: 2px solid transparent;
   border-radius: var(--radius-button);
   color: #FFFFFF;
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--primary), var(--primary-light)) border-box;
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
@@ -107,6 +160,7 @@
 }
 
 .button-outline {
+  border-color: var(--primary);
   color: var(--primary);
   background: var(--card);
 }
@@ -123,13 +177,9 @@
 
 .button-large.button-outline { min-height: 72px; }
 
-.home-button { justify-self: start; }
-
 .card {
   padding: 20px 24px;
   border-radius: var(--radius-card);
-  background: var(--card);
-  box-shadow: var(--shadow);
 }
 
 .message {
@@ -155,13 +205,13 @@
   border-radius: var(--radius-card);
   color: var(--bar-color);
   background:
-    url(/images/marigold.svg) right -22px bottom -22px / 58px 58px no-repeat,
+    url(/images/forget-me-not.svg) right -22px bottom -22px / 58px 58px no-repeat,
     linear-gradient(to right, var(--bar-from), var(--bar-to));
 }
 
-.title-bar-day { --bar-color: var(--primary); --bar-from: #C9ECE7; --bar-to: #F7FCFB; }
+.title-bar-day { --bar-color: var(--primary); --bar-from: #D6E6F8; --bar-to: #F6FAFE; }
 .title-bar-family { --bar-color: var(--family); --bar-from: #D6E6F8; --bar-to: #F6FAFE; }
-.title-bar-music { --bar-color: var(--music); --bar-from: #E4D6F3; --bar-to: #F8F3FD; }
+.title-bar-music { --bar-color: var(--music); --bar-from: #D3EAF4; --bar-to: #F5FBFD; }
 .title-bar-help {
   --bar-color: var(--emergency);
   background: linear-gradient(to right, #FAD9D5, #FEF3F2);
@@ -187,56 +237,57 @@
 
 /* Today */
 .hero {
+  display: grid;
+  gap: 6px;
   overflow: hidden;
+  padding: 20px 20px 0;
   border-radius: var(--radius-card);
-  background: var(--card);
-  box-shadow: var(--shadow);
-  text-align: center;
 }
 
-.hero-sky {
-  padding: 46px 12px 74px;
-  background:
-    url(/images/toran-tile.svg) top left / 100px 40px round no-repeat,
-    url(/images/hills.svg) bottom / 100% 54px no-repeat,
-    url(/images/sun.svg) center bottom 14px / 112px 56px no-repeat,
-    linear-gradient(#E6F7F4, #FFF3E6 55%, #FFDCC2);
-}
+.hero img { justify-self: center; width: 100%; max-width: 270px; height: auto; }
 
-.hero-intro {
-  display: block;
-  font-family: var(--font-body);
-  font-size: 22px;
-  font-weight: 400;
-}
+.hero-intro { display: block; font-size: 21px; font-weight: 400; letter-spacing: 0; }
 
-/* Long names like "Wednesday" shrink a little on very small phones. */
+/* Long names like "Wednesday" shrink a little on small phones. */
 .hero-weekday {
   display: block;
-  font-size: clamp(36px, 15vw, 56px);
-  font-weight: 800;
-  line-height: 1.05;
+  font-size: clamp(34px, 13vw, 54px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
 }
 
-.hero-date {
-  font-size: clamp(20px, 8.2vw, 32px);
-  line-height: 1.3;
+.hero-date { font-size: clamp(20px, 7.2vw, 28px); line-height: 1.35; }
+
+.hero-part { color: var(--primary); font-size: 24px; font-weight: 700; line-height: 1.35; }
+
+.next-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 14px 16px;
+  padding: 18px 20px;
 }
 
-.hero-part {
+.next-card h2 { color: var(--primary); font-size: 20px; letter-spacing: 0; }
+.next-card > h2, .next-card > p { grid-column: 1 / -1; }
+.next-title { font-size: 26px; font-weight: 700; line-height: 1.2; }
+.next-card .button { grid-column: 1 / -1; font-size: 23px; }
+
+.next-icon {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 20px;
   color: var(--primary);
-  font-family: var(--font-title);
-  font-size: 26px;
-  font-weight: 700;
-  line-height: 1.3;
+  background: var(--primary-soft);
 }
 
-/* Only text, so it has no border or colour that looks like a button. */
-.hero-next {
-  padding: 12px 16px;
-  font-weight: 600;
-  line-height: 1.3;
-}
+.next-icon .icon { width: 32px; height: 32px; }
+
+.next-card-done { background: var(--success-bg); }
+.next-card-done h2 { color: var(--success); }
+.next-card-done .next-icon { color: #FFFFFF; background: var(--success); }
 
 .tiles {
   display: grid;
@@ -244,46 +295,25 @@
   gap: 14px;
 }
 
-/* White tiles, each with its own icon colour. */
 .tile {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 132px;
-  padding: 12px 4px;
+  gap: 10px;
+  min-height: 138px;
+  padding: 14px 4px;
   border-radius: var(--radius-card);
   color: var(--text);
-  background: var(--card);
-  box-shadow: var(--shadow);
-  font-family: var(--font-title);
-  font-size: 27px;
+  font-size: 23px;
   font-weight: 700;
   line-height: 1.2;
   text-align: center;
   text-decoration: none;
 }
 
-.tile-day { --tile: var(--primary); }
-.tile-family { --tile: var(--family); }
-.tile-music { --tile: var(--music); }
-
-.tile-icon {
-  display: grid;
-  place-items: center;
-  width: 60px;
-  height: 60px;
-  border-radius: 20px;
-  color: #FFFFFF;
-  background: var(--tile);
-}
-
-.tile-icon .icon { width: 32px; height: 32px; }
-
 /* Help is the only solid tile, so it is easy to find. */
-.tile-help { color: #FFFFFF; background: var(--emergency); }
-.tile-help .tile-icon { color: var(--emergency); background: #FFFFFF; }
+.tile-help { border-color: var(--emergency); color: #FFFFFF; background: var(--emergency); }
 
 /* My Day: a line on the left joins the routines */
 .timeline {
@@ -306,7 +336,7 @@
   bottom: -12px;
   left: 24px;
   width: 4px;
-  background: #8CCBC3;
+  background: #9DBFE4;
 }
 
 .routine-icon {
@@ -316,7 +346,7 @@
   width: 52px;
   height: 52px;
   margin-top: 12px;
-  border: 3px solid #8CCBC3;
+  border: 3px solid #9DBFE4;
   border-radius: 50%;
   background: var(--card);
 }
@@ -336,13 +366,12 @@
 
 .routine-time {
   color: var(--primary);
-  font-family: var(--font-title);
   font-size: 24px;
   font-weight: 700;
   line-height: 1.2;
 }
 
-.routine-status { color: var(--success); font-size: 18px; font-weight: 600; }
+.routine-status { color: var(--success); font-size: 20px; font-weight: 600; }
 
 .routine-next .routine-icon { border-color: var(--primary); color: #FFFFFF; background: var(--primary); }
 .routine-next .routine-card { padding: 20px 18px; border: 2px solid var(--primary); }
@@ -363,7 +392,7 @@
 }
 
 .routine-done h2 { font-size: 24px; }
-.routine-done .button { min-height: 48px; padding: 6px 14px; font-size: 18px; }
+.routine-done .button { min-height: 48px; padding: 6px 14px; font-size: 20px; }
 
 /* My Family */
 .member {
@@ -384,7 +413,6 @@
   border-radius: 20px;
   color: var(--family);
   background: var(--family-soft);
-  font-family: var(--font-title);
   font-size: 48px;
   font-weight: 700;
 }
@@ -423,7 +451,6 @@
   color: #FFFFFF;
   background: var(--music);
   box-shadow: var(--shadow);
-  font-family: var(--font-title);
   font-size: 28px;
   font-weight: 700;
   line-height: 1.28;
@@ -508,7 +535,7 @@
   gap: 20px;
 }
 
-.small-text { color: var(--text-muted); font-size: 18px; }
+.small-text { color: var(--text-muted); font-size: 20px; }
 
 .small-buttons {
   display: flex;
@@ -520,14 +547,14 @@
 .small-buttons .button {
   min-height: 52px;
   padding: 8px 18px;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .summary {
   display: grid;
   gap: 16px;
   margin-top: 12px;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .summary > div { padding: 16px 20px; border-radius: var(--radius-control); }
@@ -544,7 +571,7 @@
 
 .summary-done h3 { color: var(--success); }
 
-.save-message { color: var(--success); font-size: 18px; font-weight: 600; }
+.save-message { color: var(--success); font-size: 20px; font-weight: 600; }
 
 .editor-list > li {
   padding: 14px 0;
@@ -608,7 +635,7 @@
 }
 
 .field [aria-invalid='true'] { border-color: var(--text); border-width: 3px; }
-.field-hint { margin-top: 4px; color: var(--text-muted); font-size: 18px; }
+.field-hint { margin-top: 4px; color: var(--text-muted); font-size: 20px; }
 
 .field-error {
   margin-top: 6px;
@@ -616,7 +643,7 @@
   border-left: 6px solid var(--marigold);
   border-radius: 8px;
   background: var(--marigold-soft);
-  font-size: 18px;
+  font-size: 20px;
   font-weight: 600;
 }
 
@@ -631,39 +658,34 @@
 /* Very small phones */
 @media (max-width: 359px) {
   .header { padding: 8px 12px; }
-  .main > .home-button,
-  .main > .home-button + .read-aloud { gap: 6px; padding: 8px 12px; font-size: 18px; }
-  .brand { font-size: 24px; }
+  .brand { font-size: 23px; }
   .header-help { padding: 0 14px; }
-  .tile { font-size: 24px; }
+  .main { padding: 14px 12px; }
+  .menu { gap: 0; padding-right: 2px; padding-left: 2px; }
+  .menu-item { padding: 5px 1px; }
+  .tile { font-size: 20px; }
+  .card { padding: 16px; }
   .routine { grid-template-columns: 44px minmax(0, 1fr); gap: 8px; }
   .routine-icon { width: 44px; height: 44px; }
   .routine:not(:last-child)::before { left: 20px; }
-  .card { padding: 18px; }
-  .member { gap: 16px; }
+  .member { gap: 14px; }
   .portrait { width: 84px; height: 84px; }
 }
 
-/* Extra narrow windows, smaller than most phones: everything shrinks together,
-   so the header stays on one line and the tiles stay the same size. */
+/* Extra narrow windows, smaller than most phones */
 @media (max-width: 319px) {
-  .header { padding: 10px; gap: 6px; min-height: 68px; }
-  .brand { gap: 6px; font-size: 20px; }
+  .brand { gap: 6px; font-size: 18px; }
   .brand img { width: 30px; height: 30px; }
-  .header-help { gap: 6px; min-height: 48px; padding: 0 10px; font-size: 18px; }
-  .main { gap: 14px; padding: 14px 12px; }
-  .hero-sky { padding: 44px 6px 70px; }
-  .hero-part { font-size: 24px; }
-  .tiles { gap: 12px; }
-  .tile { min-height: 116px; padding: 12px 4px; font-size: 20px; }
-  .tile-icon { width: 54px; height: 54px; }
-  .tile-icon .icon { width: 28px; height: 28px; }
-  .main > .home-button + .read-aloud { grid-column: 1 / -1; justify-self: stretch; }
+  .header { gap: 8px; }
+  .header-help { gap: 4px; padding: 0 10px; font-size: 18px; }
+  .header-help .icon { width: 20px; height: 20px; }
+  .tiles { gap: 10px; }
+  .tile { min-height: 116px; font-size: 18px; }
+  .tile .soft-icon { width: 54px; height: 54px; }
   .routine-done .routine-card { grid-template-columns: minmax(0, 1fr); }
   .title-bar { gap: 12px; padding: 12px; }
-  .title-bar-icon { width: 48px; height: 48px; }
-  .title-bar h1 { font-size: 26px; }
-  .song { gap: 12px; padding: 12px; font-size: 22px; }
+  .title-bar h1 { font-size: 24px; }
+  .song { gap: 12px; padding: 12px; font-size: 20px; }
   .member { gap: 12px; padding: 14px; }
   .portrait { width: 72px; height: 72px; }
 }
@@ -671,7 +693,11 @@
 /* Tablets */
 @media (min-width: 700px) {
   .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .tile { font-size: 25px; }
+  .hero { grid-template-columns: 1fr 1fr; align-items: end; padding: 24px 28px 0; }
+  .hero-text { align-self: center; padding-bottom: 24px; }
+  .hero img { max-width: 340px; }
+  .next-card { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .next-card .button { grid-column: auto; min-width: 190px; }
   .lost-actions { grid-template-columns: repeat(3, auto); }
   .question-form { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
   .examples { grid-template-columns: repeat(2, auto); justify-content: start; }
@@ -681,24 +707,58 @@
   .routine-card .button { min-width: 170px; }
 }
 
-/* Laptops */
+/* Laptops: the menu moves to the left side */
 @media (min-width: 1000px) {
-  .header { padding: 12px 40px; }
-  .main { padding-top: 32px; gap: 24px; }
-  .main:has(.hero),
-  .main:has(.caregiver-sections) { max-width: 1132px; }
+  #root {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
+  }
+
+  .header { grid-column: 1 / -1; padding: 8px 32px; }
+  /* Help is always visible in the menu here. */
+  .header-help { display: none; }
+
+  .menu {
+    top: 0;
+    bottom: auto;
+    grid-row: 2 / 4;
+    order: 0;
+    flex-direction: column;
+    align-self: start;
+    justify-content: start;
+    gap: 8px;
+    margin: 24px 0 24px 24px;
+    padding: 14px;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow);
+  }
+
+  .menu-item {
+    flex: none;
+    flex-direction: row;
+    justify-content: start;
+    gap: 14px;
+    max-width: none;
+    padding: 8px 14px;
+    font-size: 21px;
+    text-align: left;
+  }
+
+  .menu .soft-icon { width: 46px; height: 46px; border-radius: 15px; }
+
+  .main { max-width: 1100px; padding: 24px 32px; gap: 22px; }
   .caregiver-sections { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-
-  .hero-weekday { font-size: 80px; }
-  .hero-date { font-size: 40px; }
-  .tiles { gap: 24px; }
-  .tile { min-height: 180px; font-size: 28px; }
-
+  .hero-weekday { font-size: 72px; }
+  .hero-date { font-size: 34px; }
+  .hero img { max-width: 400px; }
+  .tiles { gap: 20px; }
+  .tile { min-height: 170px; }
   .list-two-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 }
 
 /* Only the card itself is printed */
 @media print {
   body { background: none; }
-  .header, .footer, .home-button, .lost-actions { display: none; }
+  .header, .menu, .footer, .lost-actions { display: none; }
 }

@@ -1,27 +1,24 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CalendarIcon, FamilyIcon, MusicIcon, PhoneIcon } from '../components/Icons.jsx'
+import NextCard from '../components/NextCard.jsx'
 import ReadAloud from '../components/ReadAloud.jsx'
+import { DaySoftIcon, FamilySoftIcon, HelpSoftIcon, MusicSoftIcon } from '../components/SoftIcons.jsx'
 import { formatTime, getLongDate, getPartOfDay, getWeekday } from '../lib/dates.js'
-import { getNextRoutine } from '../lib/routines.js'
-import { loadData } from '../lib/storage.js'
-import { useNow } from '../lib/useNow.js'
+import { useDay } from '../lib/useDay.js'
 import { usePageTitle } from '../lib/usePageTitle.js'
 
 export default function Today() {
-  const now = useNow()
-  const [data] = useState(loadData)
+  const day = useDay()
+  const { now, next } = day
   usePageTitle('Today')
 
-  const next = getNextRoutine(data, now)
   const nextText = next
-    ? `Next: ${next.title}, ${formatTime(next.time)}`
-    : 'Nothing more is planned for today'
+    ? `Next: ${next.title}, ${formatTime(next.time)}.`
+    : 'Nothing more is planned for today.'
 
   return (
     <>
       <section className="hero">
-        <div className="hero-sky">
+        <div className="hero-text">
           <h1>
             <span className="hero-intro">Today is</span>{' '}
             <span className="hero-weekday">{getWeekday(now)}</span>
@@ -29,30 +26,37 @@ export default function Today() {
           <p className="hero-date">{getLongDate(now)}</p>
           <p className="hero-part">It is {getPartOfDay(now)}</p>
         </div>
-        <p className="hero-next">{nextText}</p>
+        <img
+          src="/images/home-together.svg"
+          alt="Drawing of an older man and his daughter sitting together at home"
+          width="360"
+          height="230"
+        />
       </section>
+
+      <NextCard day={day} />
 
       <nav className="tiles" aria-label="Main choices">
         <Link to="/day" className="tile tile-day">
-          <span className="tile-icon"><CalendarIcon /></span>
+          <DaySoftIcon />
           My Day
         </Link>
         <Link to="/family" className="tile tile-family">
-          <span className="tile-icon"><FamilyIcon /></span>
+          <FamilySoftIcon />
           My Family
         </Link>
         <Link to="/music" className="tile tile-music">
-          <span className="tile-icon"><MusicIcon /></span>
+          <MusicSoftIcon />
           Music
         </Link>
         <Link to="/help" className="tile tile-help">
-          <span className="tile-icon"><PhoneIcon /></span>
+          <HelpSoftIcon />
           I need help
         </Link>
       </nav>
 
       <ReadAloud
-        text={`Today is ${getWeekday(now)}, ${getLongDate(now)}. It is ${getPartOfDay(now)}. ${nextText}.`}
+        text={`Today is ${getWeekday(now)}, ${getLongDate(now)}. It is ${getPartOfDay(now)}. ${nextText}`}
       />
     </>
   )
