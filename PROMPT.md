@@ -29,7 +29,7 @@ You are helping a first-year student build **YaadSaathi**, a calm memory compani
 - **Design for phones first.** Laptops only need to stay tidy and usable.
 - Style: pale blue background, white rounded cards, blue buttons, soft 3D-style icons and portraits. No doctors, organs, health charts, search bar or floating button.
 - Artwork in `public/images/`: `forget-me-not.svg` (the symbol, a flower linked with dementia and remembering), `home-together-morning.svg`, `-afternoon`, `-evening` and `-night` (Today), `asha.svg` and `rohan.svg`. All are original drawings.
-- One real photo, `public/photos/about.webp` (two people holding hands), is on Caregiver support. Never use a photo as a family member. List every photo in `docs/photo-credits.md`.
+- Two real photos: `public/photos/about.webp` (two people holding hands) on Caregiver support, and `public/photos/support.webp` (chai with rusk) on About. Never use a photo as a family member. List every photo in `docs/photo-credits.md`.
 
 ## 4. Design tokens
 
@@ -46,7 +46,7 @@ All colours, corners and shadows are in `:root` in `src/index.css`.
 - **Header:** white, with the symbol and "YaadSaathi" on the left (links to Home) and a red "Help" button on the right. Laptops hide this button because Help is in the side menu.
 - **Menu:** Home, My Day, My Family, Music and Help, each with an icon and a word. It stays at the bottom on phones and tablets, and on the left on laptops. The open page has a blue pill and bold text. It must never cover content.
 - **Page title** and "Read aloud" share one row.
-- **Footer:** "For caregivers" link and "YaadSaathi does not diagnose or treat any illness."
+- **Footer:** "For caregivers" and "About YaadSaathi" links, and "YaadSaathi does not diagnose or treat any illness."
 - Line icons are in `src/components/Icons.jsx` and the soft 3D ones in `src/components/SoftIcons.jsx`. An icon always has a word beside or below it.
 
 ## 6. Pages
@@ -61,6 +61,7 @@ All colours, corners and shadows are in `:root` in `src/index.css`.
 | `/lost` | Lost card | "Please help me. My name is ... I have memory problems. Please call my family." with phone number. Print and Share on WhatsApp. |
 | `/caregiver` | For caregivers | "Done 1 of 3 today" from saved data, then sections that open and close: add, edit and delete for routines, family, songs and contacts. Change the person's name. "Reset demo data" with a confirmation. Phone reminders for each routine (Phase 3). Link to `/support`. |
 | `/support` | Caregiver support | A photo of two people holding hands, then short, kind tips and helplines for the caregiver (Phase 3). |
+| `/about` | About YaadSaathi | What it is, why it was made, how it helps, where information is saved, what it cannot do and who made it. Opened from the footer only. |
 
 Part of day: 5-11 morning, 12-16 afternoon, 17-20 evening, otherwise night. Only the window in the family drawing changes, to match the part of day.
 

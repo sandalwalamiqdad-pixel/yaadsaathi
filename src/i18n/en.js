@@ -265,6 +265,28 @@ export const en = {
   tipRestText: 'Caring for someone is hard work. Share tasks with family and friends, and take breaks. You matter too.',
   askDoctor: 'For questions about health or medicine, please ask a doctor.',
 
+  // About page
+  aboutTitle: 'About YaadSaathi',
+  aboutIntro: 'YaadSaathi means memory companion. It helps people with early-stage Alzheimer\'s follow their day, and supports the family who care for them.',
+  photoChai: 'Two glasses of chai with rusk',
+  aboutWhy: 'Why we made it',
+  aboutWhyText: 'In India, most people with memory problems are cared for at home by their family, often with little support. We wanted to make something simple that makes the day a little easier for both of them.',
+  aboutHow: 'How it helps',
+  aboutDay: 'Know the day',
+  aboutRoutine: 'Follow your routine',
+  aboutFamily: 'Know your family',
+  aboutHelp: 'Get help',
+  aboutData: 'Your information',
+  aboutDataPhone: 'It is saved on your phone.',
+  aboutDataOnline: 'YaadSaathi saves it online only if you choose "Connect phones".',
+  aboutDataLink: 'Anyone with your private link can see and change it.',
+  aboutDataPrototype: 'This is a prototype without a login. Please use made-up details.',
+  aboutLimits: 'What YaadSaathi cannot do',
+  aboutLimitsText: 'It does not diagnose, treat or slow any illness, or improve memory. It does not replace a doctor or a caregiver. In an emergency, call 112.',
+  aboutMaker: 'Who made it',
+  aboutMakerText: 'Made by Miqdad, a first-year B.Tech student, for the IRYS Prove & Build hackathon.',
+  goHome: 'Go to Home',
+
   // The words in src/data/demoData.js. See src/i18n/demoText.js.
   demoText_person: 'Demo Grandpa',
   demoText_breakfast: 'Breakfast',

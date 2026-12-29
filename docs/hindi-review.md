@@ -318,6 +318,31 @@ To correct a sentence, change it in `src/i18n/hi.js`.
 | 227 | Caring for someone is hard work. Share tasks with family and friends, and take breaks. You matter too. | किसी की देखभाल करना मेहनत का काम है। परिवार और दोस्तों के साथ काम बाँटें और बीच-बीच में आराम करें। आपका ध्यान रखना भी ज़रूरी है। | |
 | 228 | For questions about health or medicine, please ask a doctor. | सेहत या दवा से जुड़े सवालों के लिए कृपया डॉक्टर से पूछें। | |
 
+## About page
+
+| No. | English | Hindi | Correct? |
+|---|---|---|---|
+| 243 | About YaadSaathi | YaadSaathi के बारे में | |
+| 244 | YaadSaathi means memory companion. It helps people with early-stage Alzheimer's follow their day, and supports the family who care for them. | YaadSaathi यानी यादों का साथी। यह शुरुआती अल्ज़ाइमर वाले लोगों को दिन के काम समझने में मदद करता है और उनकी देखभाल करने वाले परिवार का साथ देता है। | |
+| 245 | Two glasses of chai with rusk (describes the photo for screen readers) | रस्क के साथ दो गिलास चाय | |
+| 246 | Why we made it | हमने इसे क्यों बनाया | |
+| 247 | In India, most people with memory problems are cared for at home by their family, often with little support. We wanted to make something simple that makes the day a little easier for both of them. | भारत में याददाश्त की परेशानी वाले ज़्यादातर लोगों की देखभाल घर पर परिवार ही करता है, और अक्सर उन्हें कम सहारा मिलता है। हम कुछ ऐसा आसान बनाना चाहते थे, जिससे दोनों का दिन थोड़ा आसान हो जाए। | |
+| 248 | How it helps | यह कैसे मदद करता है | |
+| 249 | Know the day | आज का दिन जानें | |
+| 250 | Follow your routine | अपने रोज़ के काम करें | |
+| 251 | Know your family | अपने परिवार को जानें | |
+| 252 | Get help | मदद पाएँ | |
+| 253 | Your information | आपकी जानकारी | |
+| 254 | It is saved on your phone. | यह आपके फ़ोन पर सेव होती है। | |
+| 255 | YaadSaathi saves it online only if you choose "Connect phones". | YaadSaathi इसे ऑनलाइन तभी सेव करता है, जब आप "फ़ोन जोड़ें" चुनें। | |
+| 256 | Anyone with your private link can see and change it. | जिनके पास आपका निजी लिंक है, वे इसे देख और बदल सकते हैं। | |
+| 257 | This is a prototype without a login. Please use made-up details. | यह एक नमूना है और इसमें लॉगिन नहीं है। कृपया बनावटी जानकारी लिखें। | |
+| 258 | What YaadSaathi cannot do | YaadSaathi क्या नहीं कर सकता | |
+| 259 | It does not diagnose, treat or slow any illness, or improve memory. It does not replace a doctor or a caregiver. In an emergency, call 112. | यह किसी बीमारी की जाँच या इलाज नहीं करता, उसे धीमा नहीं करता और याददाश्त बेहतर नहीं करता। यह डॉक्टर या देखभाल करने वाले व्यक्ति की जगह नहीं ले सकता। आपातकाल में 112 पर फ़ोन करें। | |
+| 260 | Who made it | इसे किसने बनाया | |
+| 261 | Made by Miqdad, a first-year B.Tech student, for the IRYS Prove & Build hackathon. | इसे मिक़दाद (बी.टेक, प्रथम वर्ष) ने IRYS Prove & Build हैकाथॉन के लिए बनाया है। | |
+| 262 | Go to Home | होम पर जाएँ | |
+
 ## The words in src/data/demoData.js. See src/i18n/demoText.js
 
 | No. | English | Hindi | Correct? |
