@@ -64,13 +64,7 @@ export function saveDone(done, routineId, isDone, clickedAt) {
 
   const newDone = { date: day, times }
   saveData({ done: newDone })
-  addToWaitingList((change, waiting) => ({
-    done: [
-      // Only the newest action for each routine and day is kept.
-      ...waiting.done.filter((item) => item.routineId !== routineId || item.day !== day),
-      { change, routineId, day, isDone, doneAt: clickedAt.toISOString() },
-    ],
-  }))
+  waitToSendDone({ routineId, day, isDone, doneAt: clickedAt.toISOString() })
   return newDone
 }
 
@@ -113,6 +107,27 @@ function addToWaitingList(getChanges) {
   const changeCount = connection.changeCount + 1
   updateConnection({ changeCount, ...getChanges(changeCount, connection) })
   window.dispatchEvent(new Event(WAITING_EVENT))
+}
+
+function waitToSendDone(tap) {
+  addToWaitingList((change, connection) => ({
+    done: [
+      // Only the newest action for each routine and day is kept.
+      ...connection.done.filter(({ routineId, day }) => routineId !== tap.routineId || day !== tap.day),
+      { change, ...tap },
+    ],
+  }))
+}
+
+// Used once, just after connecting. It sends what is already done today, and
+// anything that was changed while the phone was connecting.
+export function waitToSendAll() {
+  const { done } = loadData()
+  const day = getDayKey(new Date())
+  saveData(getSharedData())
+  for (const [routineId, time] of Object.entries(getDoneTimes(done, day))) {
+    waitToSendDone({ routineId, day, isDone: true, doneAt: new Date(`${day}T${time}`).toISOString() })
+  }
 }
 
 // What is sent online. "done" is sent separately, one tap at a time.

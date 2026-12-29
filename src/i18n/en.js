@@ -144,6 +144,25 @@ export const en = {
   reset: 'Reset',
   resetDone: 'The demo data is back.',
 
+  // Connect phones
+  connectPhones: 'Connect phones',
+  connectDetail: 'See the day from another phone',
+  connectWhat: 'Connect two phones to set up the day and see what is done from either phone.',
+  connectOnline: 'Names, routines, songs, contacts and what is done will be saved online. Nothing is sent before you agree.',
+  connectFakeOnly: 'This is a prototype without a login. Please use only made-up names and numbers.',
+  connectAgree: 'I agree, connect phones',
+  connecting: 'Connecting...',
+  connectFailed: 'Could not connect. Please check the internet and try again. Everything still works on this phone.',
+  connectNotSetUp: 'Connecting phones is not available on this website. Everything still works on this phone.',
+  connectNotSaved: 'This browser cannot remember the connection, so the phones were not connected.',
+  connectReady: 'The private link is ready.',
+  connectSteps: 'Send this link to the other phone and open it there once.',
+  connectWarning: 'Keep this link private. Anyone who has it can see and change this information.',
+  copyLink: 'Copy link',
+  linkCopied: 'Link copied.',
+  linkNotCopied: 'Could not copy. Press and hold the link to copy it.',
+  connectMessage: 'Please open this private YaadSaathi link once on the phone you want to connect. Do not share it with others. {link}',
+
   // The lists on the caregiver page
   routines: 'Routines',
   addRoutine: 'Add routine',

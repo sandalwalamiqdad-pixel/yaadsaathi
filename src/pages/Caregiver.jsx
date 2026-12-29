@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ConfirmBox from '../components/ConfirmBox.jsx'
+import ConnectPhones from '../components/ConnectPhones.jsx'
 import ItemForm from '../components/ItemForm.jsx'
 import LanguageSwitch from '../components/LanguageSwitch.jsx'
 import ListEditor from '../components/ListEditor.jsx'
@@ -47,6 +48,8 @@ export default function Caregiver() {
       <Section title={t('language')} detail={language === 'hi' ? 'हिन्दी' : 'English'}>
         <LanguageSwitch />
       </Section>
+
+      <ConnectPhones />
 
       {/* A language change also rebuilds the forms, so no old words stay on the page. */}
       <div className="caregiver-sections" key={`${language}-${resetCount}`}>

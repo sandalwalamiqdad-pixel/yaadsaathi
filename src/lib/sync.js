@@ -3,8 +3,27 @@
 import { cloud, NOT_SET_UP, UNAVAILABLE, WRONG_LINK } from './cloud.js'
 import { getClockTime, getDayKey } from './dates.js'
 import {
-  getSharedData, loadConnection, saveOnlineData, stopConnection, updateConnection,
+  getSharedData, loadConnection, saveOnlineData, startConnection, stopConnection, updateConnection,
+  waitToSendAll,
 } from './storage.js'
+
+export const NOT_SAVED = 'not_saved' // this browser cannot remember the code
+
+// Puts this family online for the first time. Call it only after the caregiver
+// agreed. Gives { ok: true } or { ok: false, reason }.
+export async function connectPhones() {
+  const result = await cloud.createFamily(getSharedData())
+  if (!result.ok) return result
+
+  const code = result.value
+  if (!startConnection(code)) {
+    // Without the code nobody could ever open or delete the online data.
+    await cloud.deleteFamily(code)
+    return { ok: false, reason: NOT_SAVED }
+  }
+  waitToSendAll()
+  return { ok: true }
+}
 
 let running = null
 let isAskedAgain = false
@@ -14,18 +33,22 @@ export function sync() {
   if (running) {
     isAskedAgain = true
   } else {
-    running = syncUntilDone().finally(() => {
-      running = null
-    })
+    running = syncUntilDone()
   }
   return running
 }
 
 async function syncUntilDone() {
-  do {
-    isAskedAgain = false
-    await syncOnce()
-  } while (isAskedAgain)
+  try {
+    do {
+      isAskedAgain = false
+      await syncOnce()
+    } while (isAskedAgain)
+  } finally {
+    // This must be in the same step as the last check of "isAskedAgain".
+    // Otherwise a change that comes in between would not be sent.
+    running = null
+  }
 }
 
 async function syncOnce() {

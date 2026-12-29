@@ -6,6 +6,7 @@ import { cloud, UNAVAILABLE, WRONG_LINK } from '../lib/cloud.js'
 import { getClockTime, getDayKey } from '../lib/dates.js'
 import {
   getSharedData, loadConnection, loadData, saveData, saveDone, saveOnlineData, startConnection,
+  WAITING_EVENT,
 } from '../lib/storage.js'
 import { sync } from '../lib/sync.js'
 
@@ -174,6 +175,19 @@ describe('reading', () => {
     await sync()
     expect(Object.keys(loadData().done.times)).toEqual(['routine-1'])
     expect(Object.keys(online.done)).toEqual(['routine-1'])
+  })
+
+  test('a tap at any moment of a sync is sent', async () => {
+    window.addEventListener(WAITING_EVENT, sync)
+    for (let steps = 0; steps < 25; steps++) {
+      online.done = {}
+      sync()
+      for (let step = 0; step < steps; step++) await null
+      saveDone(demoData.done, 'routine-1', true, new Date())
+      await new Promise((resolve) => setTimeout(resolve))
+      expect(Object.keys(online.done), `after ${steps} steps`).toEqual(['routine-1'])
+    }
+    window.removeEventListener(WAITING_EVENT, sync)
   })
 
   test('if the family was deleted online, the data stays and the connection ends', async () => {
