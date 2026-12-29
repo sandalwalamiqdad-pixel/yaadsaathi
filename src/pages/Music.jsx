@@ -4,11 +4,12 @@ import TitleBar from '../components/TitleBar.jsx'
 import { translateDemo } from '../i18n/demoText.js'
 import { useLanguage } from '../i18n/LanguageContext.js'
 import { isWebLink } from '../lib/links.js'
-import { loadData } from '../lib/storage.js'
+import { useSavedData } from '../lib/useSavedData.js'
 
 export default function Music() {
   const { t } = useLanguage()
-  const { songs } = translateDemo(loadData(), t)
+  const [data] = useSavedData()
+  const { songs } = translateDemo(data, t)
 
   return (
     <>

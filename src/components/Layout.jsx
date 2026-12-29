@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext.js'
+import { useSync } from '../lib/useSync.js'
 import { PhoneIcon } from './Icons.jsx'
 import LanguageSwitch from './LanguageSwitch.jsx'
 import Menu from './Menu.jsx'
@@ -11,6 +12,7 @@ export default function Layout() {
   const { t } = useLanguage()
   const { pathname, key } = useLocation()
   const mainRef = useRef(null)
+  useSync(pathname)
 
   // After moving to a new page, start at the top. Focus moves too, so keyboard
   // and screen reader users also start there. "default" is the first page load.

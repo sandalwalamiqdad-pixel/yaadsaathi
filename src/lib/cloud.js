@@ -1,4 +1,4 @@
-// The only file that talks to Supabase. Only storage.js should use it.
+// The only file that talks to Supabase. Pages never use it directly.
 // It can call five database functions. See supabase/schema.sql.
 //
 // Every call gives { ok: true, value } or { ok: false, reason }, and never

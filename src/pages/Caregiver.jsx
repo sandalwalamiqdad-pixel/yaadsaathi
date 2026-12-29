@@ -13,10 +13,11 @@ import { translateDemo } from '../i18n/demoText.js'
 import { useLanguage } from '../i18n/LanguageContext.js'
 import { sortByTime } from '../lib/dates.js'
 import { loadData, resetData, saveData } from '../lib/storage.js'
+import { useSavedData } from '../lib/useSavedData.js'
 
 export default function Caregiver() {
   const { language, t } = useLanguage()
-  const [data, setData] = useState(loadData)
+  const [data, setData] = useSavedData()
   // Changing this number rebuilds the forms, so a reset also clears open ones.
   const [resetCount, setResetCount] = useState(0)
 
@@ -76,6 +77,8 @@ export default function Caregiver() {
 function PersonName({ data, onChange }) {
   const { t } = useLanguage()
   const [message, setMessage] = useState('')
+  // If another phone changes the name, the form is built again with the new name.
+  const [ownName, setOwnName] = useState(data.personName)
   const fields = [
     { name: 'personName', label: t('personNameLabel'), required: t('nameNeeded') },
   ]
@@ -84,9 +87,13 @@ function PersonName({ data, onChange }) {
     <Section title={t('personName')} detail={data.personName}>
       <p className="save-message" role="status">{message}</p>
       <ItemForm
+        key={data.personName === ownName ? 'own' : data.personName}
         fields={fields}
         item={data}
-        onSave={(values) => setMessage(onChange(values, t('saved')))}
+        onSave={(values) => {
+          setMessage(onChange(values, t('saved')))
+          setOwnName(values.personName)
+        }}
       />
     </Section>
   )

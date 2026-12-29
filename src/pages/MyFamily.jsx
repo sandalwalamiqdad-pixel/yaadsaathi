@@ -1,13 +1,12 @@
-import { useState } from 'react'
 import QuestionHelper from '../components/QuestionHelper.jsx'
 import TitleBar from '../components/TitleBar.jsx'
 import { translateDemo } from '../i18n/demoText.js'
 import { useLanguage } from '../i18n/LanguageContext.js'
-import { loadData } from '../lib/storage.js'
+import { useSavedData } from '../lib/useSavedData.js'
 
 export default function MyFamily() {
   const { language, t } = useLanguage()
-  const [savedData] = useState(loadData)
+  const [savedData] = useSavedData()
   const data = translateDemo(savedData, t)
   const { family } = data
   const lines = family.map(({ name, relation, note }) => `${name}. ${relation}. ${note || ''}.`)
