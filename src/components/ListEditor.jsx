@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { useLanguage } from '../i18n/LanguageContext.js'
 import ConfirmBox from './ConfirmBox.jsx'
 import ItemForm from './ItemForm.jsx'
 import Section from './Section.jsx'
@@ -6,6 +7,7 @@ import Section from './Section.jsx'
 // Shows one list with Add, Edit and Delete. "onChange" receives the new list
 // and returns the message to show, for example "Saved."
 export default function ListEditor({ section, items, onChange }) {
+  const { t } = useLanguage()
   // What is open now: null, { action: 'add' }, or { action: 'edit' or 'delete', id }
   const [open, setOpen] = useState(null)
   const [message, setMessage] = useState('')
@@ -28,15 +30,15 @@ export default function ListEditor({ section, items, onChange }) {
   }
 
   function addItem(values) {
-    change([...items, { id: `${section.key}-${Date.now()}`, ...values }], 'Saved.')
+    change([...items, { id: `${section.key}-${Date.now()}`, ...values }], t('saved'))
   }
 
   function editItem(id, values) {
-    change(items.map((item) => (item.id === id ? { ...item, ...values } : item)), 'Saved.')
+    change(items.map((item) => (item.id === id ? { ...item, ...values } : item)), t('saved'))
   }
 
   function deleteItem(id) {
-    change(items.filter((item) => item.id !== id), 'Deleted.')
+    change(items.filter((item) => item.id !== id), t('deleted'))
   }
 
   function renderItem(item) {
@@ -45,7 +47,7 @@ export default function ListEditor({ section, items, onChange }) {
     if (open?.id === item.id && open.action === 'edit') {
       return (
         <ItemForm
-          title={`Edit ${name}`}
+          title={t('editItem', { name })}
           fields={section.fields}
           item={item}
           onSave={(values) => editItem(item.id, values)}
@@ -57,8 +59,8 @@ export default function ListEditor({ section, items, onChange }) {
     if (open?.id === item.id && open.action === 'delete') {
       return (
         <ConfirmBox
-          question={`Delete ${name}?`}
-          yesLabel="Delete"
+          question={t('deleteQuestion', { name })}
+          yesLabel={t('delete')}
           onYes={() => deleteItem(item.id)}
           onNo={close}
         />
@@ -75,18 +77,18 @@ export default function ListEditor({ section, items, onChange }) {
           <button
             type="button"
             className="button button-outline"
-            aria-label={`Edit ${name}`}
+            aria-label={t('editItem', { name })}
             onClick={() => openPart({ action: 'edit', id: item.id })}
           >
-            Edit
+            {t('edit')}
           </button>
           <button
             type="button"
             className="button button-outline"
-            aria-label={`Delete ${name}`}
+            aria-label={t('deleteItem', { name })}
             onClick={() => openPart({ action: 'delete', id: item.id })}
           >
-            Delete
+            {t('delete')}
           </button>
         </div>
       </div>
@@ -94,7 +96,7 @@ export default function ListEditor({ section, items, onChange }) {
   }
 
   return (
-    <Section title={section.title} detail={`${items.length} added`} headingRef={headingRef}>
+    <Section title={section.title} detail={t('countAdded', { count: items.length })} headingRef={headingRef}>
       {section.note && <p className="small-text">{section.note}</p>}
       <p className="save-message" role="status">{message}</p>
 

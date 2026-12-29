@@ -2,90 +2,98 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ConfirmBox from '../components/ConfirmBox.jsx'
 import ItemForm from '../components/ItemForm.jsx'
+import LanguageSwitch from '../components/LanguageSwitch.jsx'
 import ListEditor from '../components/ListEditor.jsx'
 import Reminders from '../components/Reminders.jsx'
 import Section from '../components/Section.jsx'
 import TitleBar from '../components/TitleBar.jsx'
 import TodaySummary from '../components/TodaySummary.jsx'
-import { caregiverSections } from '../data/caregiverSections.js'
+import { getCaregiverSections } from '../data/caregiverSections.js'
+import { translateDemo } from '../i18n/demoText.js'
+import { useLanguage } from '../i18n/LanguageContext.js'
 import { sortByTime } from '../lib/dates.js'
 import { loadData, resetData, saveData } from '../lib/storage.js'
 
-const NOT_SAVED = 'This browser could not save the change. It will be lost when you close the page.'
-
-const personFields = [
-  { name: 'personName', label: 'Name shown on the lost card', required: 'Please write a name.' },
-]
-
 export default function Caregiver() {
+  const { language, t } = useLanguage()
   const [data, setData] = useState(loadData)
   // Changing this number rebuilds the forms, so a reset also clears open ones.
   const [resetCount, setResetCount] = useState(0)
+
+  const shown = translateDemo(data, t)
 
   // Shows the change on this page, saves it, and returns the message to show.
   function change(changes, doneMessage) {
     const isSaved = saveData(changes)
     setData({ ...data, ...changes })
-    return isSaved ? doneMessage : NOT_SAVED
+    return isSaved ? doneMessage : t('notSaved')
   }
 
   function reset() {
     const isSaved = resetData()
     setData(loadData())
     setResetCount(resetCount + 1)
-    return isSaved ? 'The demo data is back.' : NOT_SAVED
+    return isSaved ? t('resetDone') : t('notSaved')
   }
 
   return (
     <>
-      <TitleBar title="For caregivers" />
-      <p className="message">
-        Prototype: there is no login. Please do not enter real personal or health details.
-      </p>
+      <TitleBar title={t('forCaregivers')} />
+      <p className="message">{t('prototypeNote')}</p>
 
-      <TodaySummary routines={data.routines} done={data.done} />
+      <TodaySummary routines={shown.routines} done={data.done} />
 
-      <div className="caregiver-sections" key={resetCount}>
-        {caregiverSections.map((section) => (
+      <Section title={t('language')} detail={language === 'hi' ? 'हिन्दी' : 'English'}>
+        <LanguageSwitch />
+      </Section>
+
+      {/* A language change also rebuilds the forms, so no old words stay on the page. */}
+      <div className="caregiver-sections" key={`${language}-${resetCount}`}>
+        {getCaregiverSections(t).map((section) => (
           <ListEditor
             key={section.key}
             section={section}
-            items={section.key === 'routines' ? sortByTime(data.routines) : data[section.key]}
+            items={section.key === 'routines' ? sortByTime(shown.routines) : shown[section.key]}
             onChange={(items, doneMessage) => change({ [section.key]: items }, doneMessage)}
           />
         ))}
-        <Reminders routines={data.routines} done={data.done} personName={data.personName} />
-        <PersonName data={data} onChange={change} />
+        <Reminders routines={shown.routines} done={data.done} personName={shown.personName} />
+        <PersonName data={shown} onChange={change} />
         <section className="card">
-          <h2>Support for you</h2>
-          <p>Short, kind tips and helplines for caregivers.</p>
+          <h2>{t('supportTitle')}</h2>
+          <p>{t('supportText')}</p>
           <div className="small-buttons">
-            <Link to="/support" className="button">Caregiver support</Link>
+            <Link to="/support" className="button">{t('support')}</Link>
           </div>
         </section>
       </div>
 
-      <ResetDemo onReset={reset} />
+      <ResetDemo key={language} onReset={reset} />
     </>
   )
 }
 
 function PersonName({ data, onChange }) {
+  const { t } = useLanguage()
   const [message, setMessage] = useState('')
+  const fields = [
+    { name: 'personName', label: t('personNameLabel'), required: t('nameNeeded') },
+  ]
 
   return (
-    <Section title="Person's name" detail={data.personName}>
+    <Section title={t('personName')} detail={data.personName}>
       <p className="save-message" role="status">{message}</p>
       <ItemForm
-        fields={personFields}
+        fields={fields}
         item={data}
-        onSave={(values) => setMessage(onChange(values, 'Saved.'))}
+        onSave={(values) => setMessage(onChange(values, t('saved')))}
       />
     </Section>
   )
 }
 
 function ResetDemo({ onReset }) {
+  const { t } = useLanguage()
   const [isAsking, setIsAsking] = useState(false)
   const [message, setMessage] = useState('')
   const headingRef = useRef(null)
@@ -96,12 +104,12 @@ function ResetDemo({ onReset }) {
   }
 
   return (
-    <Section title="Start again" detail="Bring back the demo data" headingRef={headingRef}>
+    <Section title={t('startAgain')} detail={t('resetDetail')} headingRef={headingRef}>
       <p className="save-message" role="status">{message}</p>
       {isAsking ? (
         <ConfirmBox
-          question="Remove all your changes and bring back the demo data?"
-          yesLabel="Reset"
+          question={t('resetQuestion')}
+          yesLabel={t('reset')}
           onYes={() => {
             setMessage(onReset())
             close()
@@ -118,7 +126,7 @@ function ResetDemo({ onReset }) {
               setIsAsking(true)
             }}
           >
-            Reset demo data
+            {t('resetDemo')}
           </button>
         </div>
       )}

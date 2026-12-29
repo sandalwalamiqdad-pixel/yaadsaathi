@@ -26,9 +26,9 @@ export function saveData(changes) {
   }
 }
 
-// Forgets every change and goes back to the demo data.
+// Forgets every change and goes back to the demo data. The language stays.
 export function resetData() {
-  return saveData(demoData)
+  return saveData({ ...demoData, language: loadData().language })
 }
 
 // "done" belongs to one day. On any other day nothing is done yet.

@@ -22,7 +22,7 @@ npx vitest run src/tests/answer.test.js -t "medicine"   # tests matching a name
 ## Working agreement (from PROMPT.md)
 
 - Build one phase at a time. At the end: run lint, build and tests, explain the result in simple English, suggest one commit command, then stop and wait for "next".
-- Phases 1 to 4 are done. Phase 5 (Supabase) is optional and needs the user's yes first. Phase 6 is the README and Vercel deployment: `README.md` and `vercel.json` are written, and the live link and real feedback still have to be added. `@supabase/supabase-js` is installed but not used yet.
+- Phases 1 to 4 are done. Phase 5 (Supabase) is optional and needs the user's yes first. Phase 6 is the README and Vercel deployment: `README.md` and `vercel.json` are written, and the live link and real feedback still have to be added. Phase 7 (English and Hindi) is built, but a Hindi speaker still has to check `docs/hindi-review.md`. `@supabase/supabase-js` is installed but not used yet.
 - Do not add features, pages or libraries that are not in `PROMPT.md` without asking. Never push without asking.
 - JavaScript only, plain CSS, small components. The student must be able to explain the code to judges.
 
@@ -30,11 +30,13 @@ npx vitest run src/tests/answer.test.js -t "medicine"   # tests matching a name
 
 **Data flow.** There is no global state. `src/lib/storage.js` is the only file that may use `localStorage`, so that Supabase can replace it later. It keeps one object, shaped like `src/data/demoData.js`. Each page calls `loadData()` when it opens, and `saveData({ changedPart })` merges a change into the saved object. `saveData` returns `false` if the browser could not save. Changes reach other pages because those pages load again when opened.
 
+**Languages.** All text is in `src/i18n/en.js` and `hi.js` with the same keys. Components read it with `const { t } = useLanguage()`, then `t('callPerson', { name, relation })`. Plain functions in `src/lib/` receive `t` as their last argument. `translateDemo` shows the demo family in the chosen language at display time and leaves everything else a family typed unchanged. The lost card always shows both languages. After changing text, change both files and `docs/hindi-review.md`.
+
 **Daily reset.** `done` is `{ date, times }`, where `times` maps routine id to `"HH:MM"`. Nothing is deleted at midnight: `getDoneTimes(done, today)` returns `{}` when the date is not today. Always read done routines through it. Today and My Day share `useDay()` for marking and undoing. `useNow()` keeps the clock fresh, so open pages change day by themselves. Routine times are saved as 24-hour `"HH:MM"` text and only formatted for display.
 
 **Caregiver page.** The four lists share one `ListEditor` and one `ItemForm`. What each list shows, its form fields and its error messages are described in `src/data/caregiverSections.js`; the checks are in `src/lib/validate.js`. To change a field, edit the config, not the components.
 
-**Question helper.** `src/lib/answer.js` is a plain function with no AI. The order matters: medicine words are checked first and always give the refusal. After that, any word that is not in the known-word lists, or in a matching person's name or relation, gives "I am not sure" with a call button. Adding a word to `SMALL_WORDS` makes the helper answer more questions, so add tests for questions that must still be refused.
+**Question helper.** `src/lib/answer.js` is a plain function with no AI. The order matters: medicine words are checked first and always give the refusal. After that, any word that is not in the known-word lists (English, or Hindi through `HINDI_WORDS`), or in a matching person's name or relation, gives "I am not sure" with a call button. Adding a word to `SMALL_WORDS` or `HINDI_WORDS` makes the helper answer more questions, so add tests for questions that must still be refused.
 
 **Phone reminders.** `src/lib/reminders.js` makes the Google Calendar link, the `.ics` file and the WhatsApp message. Calendar times have no time zone on purpose, so they follow the phone's own clock. A Google Calendar link cannot set an alert, so the setup guide asks the caregiver to check it. The app itself never sends notifications, and an "always-on mode" is deliberately not wanted.
 

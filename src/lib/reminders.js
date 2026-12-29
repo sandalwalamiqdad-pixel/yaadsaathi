@@ -1,5 +1,6 @@
 // Makes the calendar and WhatsApp reminders for one routine.
 // "siteUrl" is the address of this website, for example https://example.com
+// "t" gives the text in the chosen language.
 import { formatTime, getClockTime, getDayKey } from './dates.js'
 import { getWhatsAppLink } from './links.js'
 
@@ -10,8 +11,8 @@ function getDayLink(siteUrl) {
   return `${siteUrl}/day`
 }
 
-function getDetails(siteUrl) {
-  return `A gentle reminder from YaadSaathi. Open your day: ${getDayLink(siteUrl)}`
+function getDetails(siteUrl, t) {
+  return t('calendarDetails', { link: getDayLink(siteUrl) })
 }
 
 // Example: "20261229T080000". There is no time zone in it, so 8:00 am
@@ -31,14 +32,14 @@ function getStartAndEnd(routine, now) {
   }
 }
 
-export function getGoogleCalendarLink(routine, now, siteUrl) {
+export function getGoogleCalendarLink(routine, now, siteUrl, t) {
   const { start, end } = getStartAndEnd(routine, now)
   const details = new URLSearchParams({
     action: 'TEMPLATE',
     text: routine.title,
     dates: `${start}/${end}`,
     recur: EVERY_DAY,
-    details: getDetails(siteUrl),
+    details: getDetails(siteUrl, t),
   })
   return `https://calendar.google.com/calendar/render?${details}`
 }
@@ -67,7 +68,7 @@ function foldLine(line) {
 }
 
 // The .ics file works with other calendars, like the one on an iPhone.
-export function getCalendarFile(routine, now, siteUrl) {
+export function getCalendarFile(routine, now, siteUrl, t) {
   const { start, end } = getStartAndEnd(routine, now)
   const title = escapeText(routine.title)
   const madeAt = `${now.toISOString().slice(0, 19).replace(/[-:]/g, '')}Z`
@@ -83,7 +84,7 @@ export function getCalendarFile(routine, now, siteUrl) {
     `DTEND:${end}`,
     EVERY_DAY,
     `SUMMARY:${title}`,
-    `DESCRIPTION:${escapeText(getDetails(siteUrl))}`,
+    `DESCRIPTION:${escapeText(getDetails(siteUrl, t))}`,
     `URL:${getDayLink(siteUrl)}`,
     // Shows an alert exactly when the routine starts.
     'BEGIN:VALARM',
@@ -97,19 +98,20 @@ export function getCalendarFile(routine, now, siteUrl) {
   return `${lines.map(foldLine).join('\r\n')}\r\n`
 }
 
-export function getCalendarFileLink(routine, now, siteUrl) {
-  const file = getCalendarFile(routine, now, siteUrl)
+export function getCalendarFileLink(routine, now, siteUrl, t) {
+  const file = getCalendarFile(routine, now, siteUrl, t)
   return `data:text/calendar;charset=utf-8,${encodeURIComponent(file)}`
 }
 
-export function getReminderMessage(routine, personName, siteUrl) {
-  return (
-    `Hello ${personName}. This is a gentle reminder for today: ` +
-    `${routine.title}, ${formatTime(routine.time)}. ` +
-    `You can see your day here: ${getDayLink(siteUrl)} With love from your family.`
-  )
+export function getReminderMessage(routine, personName, siteUrl, t) {
+  return t('reminderMessage', {
+    name: personName,
+    title: routine.title,
+    time: formatTime(routine.time, t),
+    link: getDayLink(siteUrl),
+  })
 }
 
-export function getReminderLink(routine, personName, siteUrl) {
-  return getWhatsAppLink(getReminderMessage(routine, personName, siteUrl))
+export function getReminderLink(routine, personName, siteUrl, t) {
+  return getWhatsAppLink(getReminderMessage(routine, personName, siteUrl, t))
 }

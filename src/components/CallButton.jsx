@@ -1,14 +1,16 @@
 import { useState } from 'react'
+import { useLanguage } from '../i18n/LanguageContext.js'
 import { getCallLink, isDemoNumber } from '../lib/links.js'
 import { PhoneIcon } from './Icons.jsx'
 
 // Calls a family contact. The demo number shows a message and never dials.
 export default function CallButton({ contact }) {
+  const { t } = useLanguage()
   const [showMessage, setShowMessage] = useState(false)
   const label = (
     <>
       <PhoneIcon />
-      Call {contact.name} ({contact.relation})
+      {t('callPerson', { name: contact.name, relation: contact.relation })}
     </>
   )
 
@@ -27,7 +29,7 @@ export default function CallButton({ contact }) {
       </button>
       <div role="status">
         {showMessage && (
-          <p className="message">This is a demo number. Add a real one in For caregivers.</p>
+          <p className="message">{t('demoNumber')}</p>
         )}
       </div>
     </div>

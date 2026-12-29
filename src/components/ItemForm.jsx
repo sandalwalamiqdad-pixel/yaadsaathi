@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
+import { useLanguage } from '../i18n/LanguageContext.js'
 import { checkForm } from '../lib/validate.js'
 
 // Starts with the saved values, or the first option / empty text for a new item.
@@ -10,6 +11,7 @@ function getStartValues(fields, item) {
 
 // One form for every list. "fields" says which boxes to show.
 export default function ItemForm({ title, fields, item, onSave, onCancel }) {
+  const { t } = useLanguage()
   const [values, setValues] = useState(() => getStartValues(fields, item))
   const [errors, setErrors] = useState({})
   const formRef = useRef(null)
@@ -53,9 +55,9 @@ export default function ItemForm({ title, fields, item, onSave, onCancel }) {
       ))}
 
       <div className="small-buttons">
-        <button type="submit" className="button">Save</button>
+        <button type="submit" className="button">{t('save')}</button>
         {onCancel && (
-          <button type="button" className="button button-outline" onClick={onCancel}>Cancel</button>
+          <button type="button" className="button button-outline" onClick={onCancel}>{t('cancel')}</button>
         )}
       </div>
     </form>

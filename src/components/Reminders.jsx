@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageContext.js'
 import { formatTime, getDayKey, sortByTime } from '../lib/dates.js'
 import { getCalendarFileLink, getGoogleCalendarLink, getReminderLink } from '../lib/reminders.js'
 import { getDoneTimes } from '../lib/storage.js'
@@ -6,23 +7,22 @@ import Section from './Section.jsx'
 
 // Phone reminders for each routine, with a short guide on how to set them up.
 export default function Reminders({ routines, done, personName }) {
+  const { t } = useLanguage()
   const now = useNow()
   const doneTimes = getDoneTimes(done, getDayKey(now))
 
   return (
-    <Section title="Phone reminders" detail="Calendar and WhatsApp">
-      <h3>How to set up</h3>
+    <Section title={t('reminders')} detail={t('remindersDetail')}>
+      <h3>{t('howToSetUp')}</h3>
       <ol className="steps">
-        <li>Open this page on the person's phone.</li>
-        <li>Tap "Add to phone calendar" for each routine, then save it in the calendar.</li>
-        <li>In the calendar, check that the time is right and the alert is on. Make sure the sound is loud enough.</li>
-        <li>In the browser menu, choose "Add to Home screen" so YaadSaathi is easy to open.</li>
+        <li>{t('setUpStep1')}</li>
+        <li>{t('setUpStep2')}</li>
+        <li>{t('setUpStep3')}</li>
+        <li>{t('setUpStep4')}</li>
       </ol>
-      <p className="message">
-        Changing or deleting a routine here does not change the calendar reminder. Please change it in the calendar too.
-      </p>
+      <p className="message">{t('remindersNote')}</p>
 
-      {routines.length === 0 && <p>Add a routine first, then set its reminder here.</p>}
+      {routines.length === 0 && <p>{t('remindersEmpty')}</p>}
       <ul className="editor-list">
         {sortByTime(routines).map((routine) => (
           <ReminderRow
@@ -34,49 +34,47 @@ export default function Reminders({ routines, done, personName }) {
           />
         ))}
       </ul>
-      <p className="small-text">
-        "Calendar file" is for other calendars, like the one on an iPhone. This page only knows what was marked as done on this device.
-      </p>
+      <p className="small-text">{t('remindersFileNote')}</p>
     </Section>
   )
 }
 
 function ReminderRow({ routine, isDone, personName, now }) {
+  const { t } = useLanguage()
   const siteUrl = window.location.origin
+  const time = formatTime(routine.time, t)
 
   return (
     <li>
       <p className="editor-name">{routine.title}</p>
-      <p className="small-text">
-        {formatTime(routine.time)}, {isDone ? 'done today' : 'not done yet'}
-      </p>
+      <p className="small-text">{isDone ? t('doneToday', { time }) : t('notDoneYet', { time })}</p>
       <div className="small-buttons">
         <a
           className="button"
-          href={getGoogleCalendarLink(routine, now, siteUrl)}
+          href={getGoogleCalendarLink(routine, now, siteUrl, t)}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`Add to phone calendar: ${routine.title}`}
+          aria-label={`${t('addToCalendar')}: ${routine.title}`}
         >
-          Add to phone calendar
+          {t('addToCalendar')}
         </a>
         <a
           className="button button-outline"
-          href={getCalendarFileLink(routine, now, siteUrl)}
+          href={getCalendarFileLink(routine, now, siteUrl, t)}
           download="yaadsaathi-reminder.ics"
-          aria-label={`Calendar file (.ics): ${routine.title}`}
+          aria-label={`${t('calendarFile')}: ${routine.title}`}
         >
-          Calendar file (.ics)
+          {t('calendarFile')}
         </a>
         {!isDone && (
           <a
             className="button button-outline"
-            href={getReminderLink(routine, personName, siteUrl)}
+            href={getReminderLink(routine, personName, siteUrl, t)}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Send reminder on WhatsApp: ${routine.title}`}
+            aria-label={`${t('sendReminder')}: ${routine.title}`}
           >
-            Send reminder on WhatsApp
+            {t('sendReminder')}
           </a>
         )}
       </div>

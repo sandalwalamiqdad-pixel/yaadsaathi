@@ -1,27 +1,29 @@
 import { useState } from 'react'
+import { useLanguage } from '../i18n/LanguageContext.js'
 import { answerQuestion } from '../lib/answer.js'
 import CallButton from './CallButton.jsx'
 
 export default function QuestionHelper({ data }) {
+  const { t } = useLanguage()
   const [question, setQuestion] = useState('')
   const [answer, setAnswer] = useState(null)
 
   const firstPerson = data.family[0]
-  const examples = ['What do I do today?']
-  if (firstPerson) examples.unshift(`Who is ${firstPerson.name}?`)
+  const examples = [t('exampleToday')]
+  if (firstPerson) examples.unshift(t('exampleWho', { name: firstPerson.name }))
 
   function ask(text) {
     setQuestion(text)
     setAnswer(
       text.trim() === ''
-        ? { text: 'Please write a question first.' }
-        : answerQuestion(text, data, new Date()),
+        ? { text: t('writeQuestion') }
+        : answerQuestion(text, data, new Date(), t),
     )
   }
 
   return (
     <section className="card">
-      <h2>Ask a question</h2>
+      <h2>{t('askQuestion')}</h2>
       <form
         className="question-form"
         onSubmit={(event) => {
@@ -29,7 +31,7 @@ export default function QuestionHelper({ data }) {
           ask(question)
         }}
       >
-        <label htmlFor="question">Your question</label>
+        <label htmlFor="question">{t('yourQuestion')}</label>
         <div className="question-row">
           <input
             id="question"
@@ -39,7 +41,7 @@ export default function QuestionHelper({ data }) {
             autoComplete="off"
             onChange={(event) => setQuestion(event.target.value)}
           />
-          <button type="submit" className="button">Ask</button>
+          <button type="submit" className="button">{t('ask')}</button>
         </div>
       </form>
 
@@ -48,7 +50,7 @@ export default function QuestionHelper({ data }) {
       </div>
       {answer?.contact && <CallButton key={answer.contact.id} contact={answer.contact} />}
 
-      <div className="examples" role="group" aria-label="Example questions">
+      <div className="examples" role="group" aria-label={t('exampleQuestions')}>
         {examples.map((example) => (
           <button key={example} type="button" className="button button-outline" onClick={() => ask(example)}>
             {example}

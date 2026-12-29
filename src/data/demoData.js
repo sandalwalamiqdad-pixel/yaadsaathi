@@ -1,6 +1,8 @@
 // Fake data for the demo family. Never put real names or numbers here.
+// The Hindi words for it are in src/i18n/hi.js (demoText_...).
 // Routine times use the 24-hour clock ("17:00") so they are easy to sort.
 export const demoData = {
+  language: 'en', // or 'hi'
   personName: 'Demo Grandpa',
   routines: [
     { id: 'routine-1', time: '08:00', title: 'Breakfast', icon: 'food' },

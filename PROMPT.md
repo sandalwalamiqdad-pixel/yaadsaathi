@@ -125,6 +125,13 @@ If a contact number is the demo number 00000 00000, "Call" must not dial. Show "
 
 **Phase 6 - README and deployment.** README with: what it is, who it is for, a problem-to-feature table, screenshots, how to run and test it, privacy and safety, known limits, next steps (Hindi, login, voice notes from family) and the MIT licence. Add a `vercel.json` so refreshing a page like `/day` works, then guide me through deploying. Do not invent user feedback, numbers or quotes. Leave a marked space for my real feedback.
 
+**Phase 7 - English and Hindi.** All text is in `src/i18n/en.js` and `src/i18n/hi.js` with the same keys, shared by one small language context. No translation library or service.
+- "English | हिन्दी" switch in the footer and a language setting on the caregiver page. The choice is saved. Default is English.
+- Dates use `en-IN` and `hi-IN`, and the page's `lang` changes too. Hindi uses Baloo 2 (headings) and Noto Sans Devanagari, from `@fontsource`.
+- Read aloud uses a Hindi voice, and is hidden in Hindi if there is none. The question helper understands Hindi. Reminders use the chosen language.
+- The lost card always shows Hindi and English together.
+- Simple, respectful Hindi with "आप" and gender-neutral sentences. A Hindi speaker checks `docs/hindi-review.md`.
+
 ## 10. Start now
 
 Read this file, look at the project and every picture in `design/`. Then give me a short plan for **Phase 1 only**, and ask at most 3 questions if something is truly unclear. After I say "go", build Phase 1.

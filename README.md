@@ -46,6 +46,7 @@ All names and phone numbers for people in the demo are fake.
 - Large text, clear contrast, and a word with every icon
 - No quizzes, scores, pop-ups, autoplay or decorative animation
 - Kind words: the app never says "wrong", "failed" or "you forgot"
+- English and Hindi, with a switch at the bottom of every page
 - Works with a keyboard and has labels for screen readers
 
 ## How the question helper works
@@ -55,6 +56,8 @@ There is no AI in it. It is one plain function, `src/lib/answer.js`:
 1. Questions with medicine words always get "Please ask your family or your doctor."
 2. It answers only if it knows every word in the question, using saved family data.
 3. Otherwise it says "I am not sure. Let us ask your family."
+
+It understands simple questions in English and Hindi, with the same rules for both.
 
 We chose this because a wrong guess could confuse or harm someone.
 
@@ -79,7 +82,7 @@ npm run lint
 npm run build
 ```
 
-The tests cover dates, saving, the daily reset, the question helper, links, phone reminders and the main page steps.
+The tests cover dates, saving, the daily reset, the question helper, links, phone reminders, both languages and the main page steps.
 
 ## Built with
 
@@ -95,16 +98,17 @@ React, React Router, Vite and plain CSS. Tests use Vitest and React Testing Libr
 
 ## Known limits
 
-- English only for now.
+- Only English and Hindi. A Hindi speaker still has to check the Hindi text ([list](docs/hindi-review.md)).
+- Words typed by the family are not translated.
 - Each device has its own data. What is marked on one phone does not appear on another.
 - YaadSaathi does not send alerts by itself. Alerts come from the phone's calendar, and changing a routine does not change a calendar reminder.
-- Read aloud depends on the voices in the browser.
+- Read aloud depends on the voices in the browser. In Hindi the button is hidden if there is no Hindi voice.
 - Clearing the browser's data deletes everything that was added.
 - It has not been tested in a medical study.
 
 ## Next steps
 
-- Hindi, then other Indian languages
+- More Indian languages
 - Login, so family data can be private and shared between devices
 - Voice notes from family
 

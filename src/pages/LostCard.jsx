@@ -1,31 +1,67 @@
+import { Fragment } from 'react'
 import ReadAloud from '../components/ReadAloud.jsx'
+import { translateDemo } from '../i18n/demoText.js'
+import { useLanguage } from '../i18n/LanguageContext.js'
+import { getTranslator } from '../i18n/translate.js'
 import { getCallLink, getWhatsAppLink, isDemoNumber } from '../lib/links.js'
 import { loadData } from '../lib/storage.js'
 import { usePageTitle } from '../lib/usePageTitle.js'
 
-export default function LostCard() {
-  const { personName, contacts } = loadData()
+// The words of the card in one language.
+function getCard(language) {
+  const t = getTranslator(language)
+  const { personName, contacts } = translateDemo(loadData(), t)
   const contact = contacts[0]
-  usePageTitle('I am lost')
+  const card = {
+    locale: t('locale'),
+    title: t('lostTitle'),
+    name: t('lostName', { name: personName }),
+    memory: t('lostMemory'),
+    call: t('lostCall'),
+    contactName: contact ? `${contact.name} (${contact.relation})` : '',
+    readContact: contact ? t('readLostContact', contact) : '',
+  }
+  return { ...card, text: `${card.title} ${card.name} ${card.memory} ${card.call}` }
+}
 
-  const cardText = `Please help me. My name is ${personName}. I have memory problems. Please call my family.`
-  const contactText = contact ? ` ${contact.name} (${contact.relation}): ${contact.phone}` : ''
-  const message = cardText + contactText
+// A stranger may read this card, so it always shows Hindi and English together.
+// The chosen language comes first.
+export default function LostCard() {
+  const { language, t } = useLanguage()
+  usePageTitle(t('iAmLost'))
+
+  const first = getCard(language)
+  const second = getCard(language === 'hi' ? 'en' : 'hi')
+  const phone = loadData().contacts[0]?.phone
+  // A name typed by the family is the same in both languages, so show it once.
+  const contactCards = first.contactName === second.contactName ? [first] : [first, second]
+
+  const contactText = phone ? `\n\n${contactCards.map((card) => card.contactName).join(' / ')}: ${phone}` : ''
+  const message = `${first.text}\n\n${second.text}${contactText}`
 
   return (
     <>
       <section className="lost-card">
-        <h1>Please help me.</h1>
-        <p className="lost-name">My name is {personName}.</p>
-        <p>I have memory problems.</p>
-        <p>Please call my family.</p>
-        {contact && (
+        <h1>{first.title}</h1>
+        <CardText card={first} />
+        <div className="lost-second" lang={second.locale}>
+          <p className="lost-title">{second.title}</p>
+          <CardText card={second} />
+        </div>
+        {phone && (
           <div className="lost-contact">
-            <p>{contact.name} ({contact.relation})</p>
-            {isDemoNumber(contact.phone) ? (
-              <p className="lost-phone">{contact.phone}</p>
+            <p>
+              {contactCards.map((card, index) => (
+                <Fragment key={card.locale}>
+                  {index > 0 && ' / '}
+                  <span lang={card.locale}>{card.contactName}</span>
+                </Fragment>
+              ))}
+            </p>
+            {isDemoNumber(phone) ? (
+              <p className="lost-phone">{phone}</p>
             ) : (
-              <a className="lost-phone" href={getCallLink(contact.phone)}>{contact.phone}</a>
+              <a className="lost-phone" href={getCallLink(phone)}>{phone}</a>
             )}
           </div>
         )}
@@ -33,13 +69,23 @@ export default function LostCard() {
 
       <div className="lost-actions">
         <a className="button" href={getWhatsAppLink(message)} target="_blank" rel="noopener noreferrer">
-          Share on WhatsApp
+          {t('shareWhatsApp')}
         </a>
-        <ReadAloud text={contact ? `${cardText} Call ${contact.name}, ${contact.relation}.` : cardText} />
+        <ReadAloud text={`${first.text} ${first.readContact}`.trim()} />
         <button type="button" className="button button-outline" onClick={() => window.print()}>
-          Print
+          {t('print')}
         </button>
       </div>
+    </>
+  )
+}
+
+function CardText({ card }) {
+  return (
+    <>
+      <p className="lost-name">{card.name}</p>
+      <p>{card.memory}</p>
+      <p>{card.call}</p>
     </>
   )
 }

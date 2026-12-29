@@ -1,14 +1,16 @@
 import { Link } from 'react-router-dom'
+import { useLanguage } from '../i18n/LanguageContext.js'
 import { usePageTitle } from '../lib/usePageTitle.js'
 
 export default function NotFound() {
-  usePageTitle('Page not found')
+  const { t } = useLanguage()
+  usePageTitle(t('notFound'))
 
   return (
     <section className="card">
-      <h1>Page not found</h1>
-      <p>This page is not here. Please tap Home to go back.</p>
-      <Link to="/" className="button">Home</Link>
+      <h1>{t('notFound')}</h1>
+      <p>{t('notFoundText')}</p>
+      <Link to="/" className="button">{t('home')}</Link>
     </section>
   )
 }

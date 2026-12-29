@@ -1,18 +1,21 @@
 import { helplines } from '../data/helplines.js'
+import { useLanguage } from '../i18n/LanguageContext.js'
 import { getCallLink } from '../lib/links.js'
 import { PhoneIcon } from './Icons.jsx'
 
 export default function Helplines() {
+  const { t } = useLanguage()
+
   return (
     <section className="card">
-      <h2>Helplines for families</h2>
+      <h2>{t('helplinesTitle')}</h2>
       <ul className="helplines">
         {helplines.map((helpline) => (
           <li key={helpline.phone}>
             <a href={getCallLink(helpline.phone)}>
               <PhoneIcon />
               <span>
-                {helpline.name}{' '}
+                {t(helpline.nameKey)}{' '}
                 <strong>{helpline.phone}</strong>
               </span>
             </a>

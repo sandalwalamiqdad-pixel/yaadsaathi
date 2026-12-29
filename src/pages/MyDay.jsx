@@ -1,17 +1,19 @@
 import { RoutineIcon, TickIcon } from '../components/Icons.jsx'
 import TitleBar from '../components/TitleBar.jsx'
+import { useLanguage } from '../i18n/LanguageContext.js'
 import { formatTime } from '../lib/dates.js'
 import { useDay } from '../lib/useDay.js'
 
 export default function MyDay() {
+  const { t } = useLanguage()
   const { routines, doneTimes, next, markDone, undo } = useDay()
 
   return (
     <>
-      <TitleBar title="My Day" readText={getDayText(routines, doneTimes)} />
+      <TitleBar title={t('myDay')} readText={getDayText(routines, doneTimes, t)} />
 
       {routines.length === 0 && (
-        <p className="card">Nothing is planned for today. Enjoy your day.</p>
+        <p className="card">{t('nothingEnjoy')}</p>
       )}
 
       <ul className="list">
@@ -30,18 +32,20 @@ export default function MyDay() {
   )
 }
 
-function getDayText(routines, doneTimes) {
-  if (routines.length === 0) return 'Nothing is planned for today. Enjoy your day.'
+function getDayText(routines, doneTimes, t) {
+  if (routines.length === 0) return t('nothingEnjoy')
   const lines = routines.map(({ id, time, title }) => {
-    const doneText = doneTimes[id] ? ` Done at ${formatTime(doneTimes[id])}.` : ''
-    return `${formatTime(time)}, ${title}.${doneText}`
+    const doneText = doneTimes[id] ? ` ${t('doneAt', { time: formatTime(doneTimes[id], t) })}${t('fullStop')}` : ''
+    return `${formatTime(time, t)}, ${title}.${doneText}`
   })
-  return `This is your day. ${lines.join(' ')}`
+  return `${t('thisIsYourDay')} ${lines.join(' ')}`
 }
 
 // Done routines are slim and green. The next one is larger, with a solid button.
 function RoutineItem({ routine, doneTime, isNext, onDone, onUndo }) {
+  const { t } = useLanguage()
   const look = doneTime ? 'routine-done' : isNext ? 'routine-next' : ''
+  const time = formatTime(routine.time, t)
 
   return (
     <li className={`card routine ${look}`}>
@@ -50,11 +54,11 @@ function RoutineItem({ routine, doneTime, isNext, onDone, onUndo }) {
       </span>
       <div>
         {!doneTime && (
-          <p className="routine-time">{isNext && 'Next: '}{formatTime(routine.time)}</p>
+          <p className="routine-time">{isNext ? t('nextTime', { time }) : time}</p>
         )}
         <h2>{routine.title}</h2>
         <p className="routine-status" role="status">
-          {doneTime && `Done at ${formatTime(doneTime)}`}
+          {doneTime && t('doneAt', { time: formatTime(doneTime, t) })}
         </p>
       </div>
 
@@ -62,10 +66,10 @@ function RoutineItem({ routine, doneTime, isNext, onDone, onUndo }) {
       <button
         type="button"
         className={isNext ? 'button' : 'button button-outline'}
-        aria-label={`${doneTime ? 'Undo' : 'I did this'}: ${routine.title}`}
+        aria-label={`${doneTime ? t('undo') : t('iDidThis')}: ${routine.title}`}
         onClick={doneTime ? onUndo : onDone}
       >
-        {doneTime ? 'Undo' : 'I did this'}
+        {doneTime ? t('undo') : t('iDidThis')}
       </button>
     </li>
   )

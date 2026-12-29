@@ -1,11 +1,14 @@
 import { useEffect, useRef } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
+import { useLanguage } from '../i18n/LanguageContext.js'
 import { PhoneIcon } from './Icons.jsx'
+import LanguageSwitch from './LanguageSwitch.jsx'
 import Menu from './Menu.jsx'
 import { IconColours } from './SoftIcons.jsx'
 
 // The header, menu and footer around every page.
 export default function Layout() {
+  const { t } = useLanguage()
   const { pathname, key } = useLocation()
   const mainRef = useRef(null)
 
@@ -27,7 +30,7 @@ export default function Layout() {
         </Link>
         <Link to="/help" className="header-help">
           <PhoneIcon />
-          Help
+          {t('helpShort')}
         </Link>
       </header>
 
@@ -38,8 +41,9 @@ export default function Layout() {
       </main>
 
       <footer className="footer">
-        <Link to="/caregiver">For caregivers</Link>
-        <p>YaadSaathi does not diagnose or treat any illness.</p>
+        <Link to="/caregiver">{t('forCaregivers')}</Link>
+        <LanguageSwitch />
+        <p>{t('disclaimer')}</p>
       </footer>
     </>
   )

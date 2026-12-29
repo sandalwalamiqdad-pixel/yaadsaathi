@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { translateDemo } from '../i18n/demoText.js'
+import { useLanguage } from '../i18n/LanguageContext.js'
 import { getClockTime, getDayKey, sortByTime } from './dates.js'
 import { getNextRoutine } from './routines.js'
 import { getDoneTimes, loadData, saveData } from './storage.js'
@@ -6,8 +8,10 @@ import { useNow } from './useNow.js'
 
 // Today's routines, with "done" and "undo". Used by Today and My Day.
 export function useDay() {
+  const { t } = useLanguage()
   const now = useNow()
   const [data, setData] = useState(loadData)
+  const shown = translateDemo(data, t)
   // This is empty again as soon as the day changes.
   const doneTimes = getDoneTimes(data.done, getDayKey(now))
 
@@ -30,9 +34,9 @@ export function useDay() {
 
   return {
     now,
-    routines: sortByTime(data.routines),
+    routines: sortByTime(shown.routines),
     doneTimes,
-    next: getNextRoutine(data, now),
+    next: getNextRoutine(shown, now),
     markDone,
     undo,
   }

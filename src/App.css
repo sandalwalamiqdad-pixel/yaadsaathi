@@ -111,6 +111,32 @@
   font-weight: 600;
 }
 
+/* English | हिन्दी */
+.language-switch { display: flex; justify-content: center; margin: 6px 0; }
+
+.language-switch button {
+  min-width: 110px;
+  min-height: 48px;
+  padding: 6px 16px;
+  border: 0;
+  color: var(--primary);
+  background: none;
+  font-size: 20px;
+}
+
+.language-switch button + button { border-left: 2px solid var(--border); }
+
+/* The chosen one is bold and underlined, so it is not shown by colour alone. */
+.language-switch [aria-pressed='true'] {
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.section-body .language-switch { justify-content: start; }
+
 /* Shared parts */
 .icon-colours { position: absolute; }
 
@@ -443,7 +469,16 @@
   font-size: 24px;
 }
 
-.lost-card h1 { color: var(--emergency); font-size: 34px; }
+.lost-card h1, .lost-title { color: var(--emergency); font-size: 34px; }
+
+.lost-title { font-weight: 700; line-height: 1.2; }
+
+.lost-second {
+  display: grid;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 2px solid var(--border);
+}
 
 .lost-name {
   font-size: 30px;
@@ -693,6 +728,26 @@
   .portrait { width: 72px; height: 72px; }
 }
 
+/* Hindi: rounder headings, and taller lines so the signs above and below the
+   letters have room. ":lang(hi)" also works for the Hindi part of the lost card. */
+h1:lang(hi),
+h2:lang(hi),
+h3:lang(hi),
+.lost-title:lang(hi) {
+  font-family: var(--font-heading-hindi);
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+
+.hero-weekday:lang(hi) { line-height: 1.3; letter-spacing: 0; }
+
+.button:lang(hi),
+.tile:lang(hi),
+.menu-item:lang(hi),
+.next-title:lang(hi),
+.lost-name:lang(hi),
+.helplines span:lang(hi) { line-height: 1.4; }
+
 /* Tablets */
 @media (min-width: 700px) {
   .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -761,6 +816,6 @@
   body { background: none; }
   .header, .menu, .footer, .lost-actions { display: none; }
   .lost-card { border-color: #000000; }
-  .lost-card, .lost-card h1, .lost-card * { color: #000000; background: none; }
+  .lost-card, .lost-card h1, .lost-card .lost-title, .lost-card * { color: #000000; background: none; }
   .lost-contact { border: 2px solid #000000; }
 }

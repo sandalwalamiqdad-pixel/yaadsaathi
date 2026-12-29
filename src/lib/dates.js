@@ -1,15 +1,19 @@
-export function getWeekday(date) {
-  return date.toLocaleDateString('en-IN', { weekday: 'long' })
+// "locale" is 'en-IN' or 'hi-IN'.
+export function getWeekday(date, locale) {
+  return date.toLocaleDateString(locale, { weekday: 'long' })
 }
 
-// Example: "29 December 2026"
-export function getLongDate(date) {
-  const month = date.toLocaleDateString('en-IN', { month: 'long' })
+// Example: "29 December 2026" or "29 दिसंबर 2026"
+export function getLongDate(date, locale) {
+  const month = date.toLocaleDateString(locale, { month: 'long' })
   return `${date.getDate()} ${month} ${date.getFullYear()}`
 }
 
 export function getPartOfDay(date) {
-  const hour = date.getHours()
+  return getPartOfHour(date.getHours())
+}
+
+function getPartOfHour(hour) {
   if (hour >= 5 && hour <= 11) return 'morning'
   if (hour >= 12 && hour <= 16) return 'afternoon'
   if (hour >= 17 && hour <= 20) return 'evening'
@@ -23,11 +27,12 @@ export function getDayKey(date) {
   return `${date.getFullYear()}-${month}-${day}`
 }
 
-// Turns "17:00" into "5:00 pm"
-export function formatTime(time) {
+// Turns "17:00" into "5:00 pm" or "शाम 5:00 बजे"
+export function formatTime(time, t) {
   const [hours, minutes] = time.split(':')
   const hour = Number(hours)
-  return `${hour % 12 || 12}:${minutes} ${hour < 12 ? 'am' : 'pm'}`
+  const part = hour < 5 ? 'early' : getPartOfHour(hour)
+  return t(`time_${part}`, { time: `${hour % 12 || 12}:${minutes}` })
 }
 
 // Gives the time of a date as "17:00"

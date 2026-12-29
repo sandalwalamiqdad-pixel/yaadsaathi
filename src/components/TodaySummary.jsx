@@ -1,3 +1,4 @@
+import { useLanguage } from '../i18n/LanguageContext.js'
 import { formatTime, getDayKey, sortByTime } from '../lib/dates.js'
 import { getDoneTimes } from '../lib/storage.js'
 import { useNow } from '../lib/useNow.js'
@@ -5,17 +6,18 @@ import { RoutineIcon, TickIcon } from './Icons.jsx'
 
 // Today at a glance for the caregiver, from the routines saved on this device.
 export default function TodaySummary({ routines, done }) {
+  const { t } = useLanguage()
   const doneTimes = getDoneTimes(done, getDayKey(useNow()))
   const sorted = sortByTime(routines)
   const doneCount = sorted.filter((routine) => doneTimes[routine.id]).length
 
   if (sorted.length === 0) {
-    return <p className="card">No routines yet. Add one below.</p>
+    return <p className="card">{t('noRoutinesAddBelow')}</p>
   }
 
   return (
     <section className="card">
-      <h2>Done {doneCount} of {sorted.length} today</h2>
+      <h2>{t('doneCount', { done: doneCount, total: sorted.length })}</h2>
       <div className="progress" aria-hidden="true">
         <div style={{ width: `${(doneCount / sorted.length) * 100}%` }} />
       </div>
@@ -28,7 +30,7 @@ export default function TodaySummary({ routines, done }) {
               <div>
                 <p className="editor-name">{routine.title}</p>
                 <p className="small-text">
-                  {doneTime ? `Done at ${formatTime(doneTime)}` : `${formatTime(routine.time)}, not done yet`}
+                  {doneTime ? t('doneAt', { time: formatTime(doneTime, t) }) : t('notDoneYet', { time: formatTime(routine.time, t) })}
                 </p>
               </div>
             </li>

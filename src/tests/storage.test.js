@@ -25,6 +25,12 @@ test('reset brings the demo data back', () => {
   expect(loadData()).toEqual(demoData)
 })
 
+test('reset keeps the chosen language', () => {
+  saveData({ language: 'hi', family: [] })
+  resetData()
+  expect(loadData()).toEqual({ ...demoData, language: 'hi' })
+})
+
 test('uses the demo data if the saved text is damaged', () => {
   localStorage.setItem('yaadsaathi-data', '{broken')
   expect(loadData()).toEqual(demoData)

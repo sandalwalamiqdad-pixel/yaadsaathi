@@ -1,27 +1,30 @@
 import { useState } from 'react'
 import { PlayIcon } from '../components/Icons.jsx'
 import TitleBar from '../components/TitleBar.jsx'
+import { translateDemo } from '../i18n/demoText.js'
+import { useLanguage } from '../i18n/LanguageContext.js'
 import { isWebLink } from '../lib/links.js'
 import { loadData } from '../lib/storage.js'
 
 export default function Music() {
-  const { songs } = loadData()
+  const { t } = useLanguage()
+  const { songs } = translateDemo(loadData(), t)
 
   return (
     <>
       <TitleBar
-        title="Music"
+        title={t('music')}
         readText={
           songs.length === 0
-            ? 'There are no songs yet. Ask your family to add one.'
-            : `Choose a song to play. ${songs.map((song) => `${song.title}.`).join(' ')}`
+            ? t('noSongs')
+            : `${t('chooseSong')} ${songs.map((song) => `${song.title}.`).join(' ')}`
         }
       />
 
       {songs.length === 0 ? (
-        <p className="card">There are no songs yet. Ask your family to add one.</p>
+        <p className="card">{t('noSongs')}</p>
       ) : (
-        <p>Choose a song to play.</p>
+        <p>{t('chooseSong')}</p>
       )}
 
       <ul className="list list-two-columns">
@@ -36,12 +39,13 @@ export default function Music() {
 }
 
 function SongButton({ song }) {
+  const { t } = useLanguage()
   const [showMessage, setShowMessage] = useState(false)
 
   const label = (
     <>
       <span className="song-icon"><PlayIcon /></span>
-      Play {song.title}
+      {t('playSong', { title: song.title })}
     </>
   )
 
@@ -59,7 +63,7 @@ function SongButton({ song }) {
         {label}
       </button>
       <div role="status">
-        {showMessage && <p className="message">Ask your family to add this song.</p>}
+        {showMessage && <p className="message">{t('songNotAdded')}</p>}
       </div>
     </>
   )

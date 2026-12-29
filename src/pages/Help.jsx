@@ -4,33 +4,38 @@ import Helplines from '../components/Helplines.jsx'
 import { PhoneIcon, PinIcon } from '../components/Icons.jsx'
 import TitleBar from '../components/TitleBar.jsx'
 import { EMERGENCY_NUMBER } from '../data/helplines.js'
+import { translateDemo } from '../i18n/demoText.js'
+import { useLanguage } from '../i18n/LanguageContext.js'
 import { getCallLink } from '../lib/links.js'
 import { loadData } from '../lib/storage.js'
 
 export default function Help() {
-  const mainContact = loadData().contacts[0]
+  const { t } = useLanguage()
+  const mainContact = translateDemo(loadData(), t).contacts[0]
 
-  const callText = mainContact ? `You can call ${mainContact.name}, your ${mainContact.relation}. ` : ''
+  const callText = mainContact
+    ? t('answerCall', { name: mainContact.name, relation: mainContact.relation })
+    : ''
   // Spaces between the digits make the voice say "1 1 2".
-  const emergencyText = `In an emergency, call ${EMERGENCY_NUMBER.split('').join(' ')}.`
+  const emergencyText = t('readEmergency', { number: EMERGENCY_NUMBER.split('').join(' ') })
 
   return (
     <>
-      <TitleBar title="I need help" readText={`${callText}${emergencyText} If you are lost, tap I am lost.`} />
+      <TitleBar title={t('iNeedHelp')} readText={`${callText} ${emergencyText} ${t('readLost')}`.trim()} />
 
       <div className="help-choices">
         {mainContact ? (
           <CallButton contact={mainContact} />
         ) : (
-          <p className="card">Ask your family to add their phone number here.</p>
+          <p className="card">{t('addPhoneNumber')}</p>
         )}
         <a className="button button-large button-emergency" href={getCallLink(EMERGENCY_NUMBER)}>
           <PhoneIcon />
-          Call {EMERGENCY_NUMBER} (Emergency)
+          {t('callEmergency', { number: EMERGENCY_NUMBER })}
         </a>
         <Link className="button button-large button-outline" to="/lost">
           <PinIcon />
-          I am lost
+          {t('iAmLost')}
         </Link>
       </div>
 

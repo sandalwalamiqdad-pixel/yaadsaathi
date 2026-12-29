@@ -1,16 +1,16 @@
 import { isWebLink } from './links.js'
 
 // Each check returns a friendly message, or '' when the answer is fine.
-export function checkSongLink(link) {
+export function checkSongLink(link, t) {
   if (link === '' || isWebLink(link)) return ''
-  return 'Please use a full web link that starts with https://'
+  return t('songLinkCheck')
 }
 
-export function checkPhone(phone) {
+export function checkPhone(phone, t) {
   const digitCount = phone.replace(/\D/g, '').length
   const hasOnlyPhoneCharacters = /^\+?[\d\s()-]+$/.test(phone)
   if (hasOnlyPhoneCharacters && digitCount >= 3 && digitCount <= 15) return ''
-  return 'Please write a phone number using digits, like 00000 00000.'
+  return t('phoneCheck')
 }
 
 // Checks every field of a form. Returns messages by field name.
