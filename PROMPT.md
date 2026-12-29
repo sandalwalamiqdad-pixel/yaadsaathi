@@ -18,7 +18,7 @@ You are helping a first-year student build **YaadSaathi**, a calm memory compani
 ## 2. Tech
 
 - React, `react-router-dom`, plain CSS. No UI or CSS library.
-- Fonts: `@fontsource/inter` (400, 600, 700) and `@fontsource/noto-sans-devanagari` (400, 700).
+- Fonts: `@fontsource/laila` (500, 600, 700) for all text, in English and Hindi. Never use a weight below 500. `@fontsource/inter`, `@fontsource/noto-sans-devanagari` and `@fontsource/baloo-2` are only fallbacks.
 - Tests: Vitest and React Testing Library.
 - Data: `localStorage` first, through one file, `src/lib/storage.js`. Pages must never call `localStorage` directly, so Supabase can replace it in Phase 5.
 - No login. This is a prototype with one demo family.
@@ -38,7 +38,7 @@ All colours, corners and shadows are in `:root` in `src/index.css`.
 - **Red** `#B3261E` only for help and emergency. **Green** `#1F7A3F` only for "done".
 - **Page background:** `linear-gradient(135deg, #D3E4F7, #F5F8FC 50%, #FBF3E4)`.
 - **Cards:** at least 92% white, 24px corners, soft shadow. Solid white if the browser has no `backdrop-filter`.
-- **Font:** Inter (400, 600, 700), with Noto Sans Devanagari for Hindi words. Text is at least 20px, menu words at least 16px.
+- **Font:** Laila (500, 600, 700), for English and Hindi words. Text is at least 20px, menu words at least 16px.
 
 ## 5. On every page
 
@@ -127,7 +127,7 @@ If a contact number is the demo number 00000 00000, "Call" must not dial. Show "
 
 **Phase 7 - English and Hindi.** All text is in `src/i18n/en.js` and `src/i18n/hi.js` with the same keys, shared by one small language context. No translation library or service.
 - "English | हिन्दी" switch in the footer and a language setting on the caregiver page. The choice is saved. Default is English.
-- Dates use `en-IN` and `hi-IN`, and the page's `lang` changes too. Hindi uses Baloo 2 (headings) and Noto Sans Devanagari, from `@fontsource`.
+- Dates use `en-IN` and `hi-IN`, and the page's `lang` changes too. Hindi uses Laila, like English, with Baloo 2 (headings) and Noto Sans Devanagari as fallbacks.
 - Read aloud uses a Hindi voice, and is hidden in Hindi if there is none. The question helper understands Hindi. Reminders use the chosen language.
 - The lost card always shows Hindi and English together.
 - Simple, respectful Hindi with "आप" and gender-neutral sentences. A Hindi speaker checks `docs/hindi-review.md`.
