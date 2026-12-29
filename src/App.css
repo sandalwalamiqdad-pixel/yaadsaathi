@@ -98,8 +98,12 @@
 /* Focus moves here after each page change, so no ring is needed. */
 .main:focus { outline: none; box-shadow: none; }
 
+/* The colour goes 24px further down, behind the round corners of the bottom menu. */
 .footer {
-  padding: 24px 16px 28px;
+  margin-bottom: -24px;
+  padding: 24px 16px 52px;
+  border-top: 1px solid #B9D0EA;
+  background: #DCE9F7;
   text-align: center;
   color: var(--text-muted);
   font-size: 20px;
@@ -801,6 +805,9 @@ h3:lang(hi),
   .header { grid-column: 1 / -1; padding: 8px 32px; }
   /* Help is always visible in the menu here. */
   .header-help { display: none; }
+
+  /* Full width in its own row below the menu. The words stay under the page area. */
+  .footer { grid-row: 4; grid-column: 1 / -1; margin-bottom: 0; padding: 24px 16px 28px 266px; }
 
   .menu {
     top: 0;
