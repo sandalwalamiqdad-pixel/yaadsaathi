@@ -242,7 +242,7 @@ export const en = {
   setUpStep4: 'In the browser menu, choose "Add to Home screen" so YaadSaathi is easy to open.',
   remindersNote: 'Changing or deleting a routine here does not change the calendar reminder. Please change it in the calendar too.',
   remindersEmpty: 'Add a routine first, then set its reminder here.',
-  remindersFileNote: '"Calendar file" is for other calendars, like the one on an iPhone. This page only knows what was marked as done on this device.',
+  remindersFileNote: '"Calendar file" is for other calendars, like the one on an iPhone. This page knows what was marked as done here and on connected phones.',
   addToCalendar: 'Add to phone calendar',
   calendarFile: 'Calendar file (.ics)',
   sendReminder: 'Send reminder on WhatsApp',
