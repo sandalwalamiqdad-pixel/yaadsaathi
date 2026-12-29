@@ -252,6 +252,7 @@ export const en = {
   // Caregiver support
   support: 'Caregiver support',
   supportIntro: 'You are doing important work. These small things may help.',
+  photoHands: 'Two people holding hands',
   tipSpeak: 'Speak calmly',
   tipSpeakText: 'Use short sentences and share one idea at a time. Give them time to answer.',
   tipChoices: 'Offer simple choices',

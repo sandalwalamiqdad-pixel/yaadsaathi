@@ -212,6 +212,9 @@
   border-radius: var(--radius-card);
 }
 
+/* A real photo, as wide as the page area. Credits are in docs/photo-credits.md. */
+.photo { display: block; width: 100%; height: auto; border-radius: var(--radius-card); }
+
 .message {
   margin-top: 12px;
   padding: 14px 18px;

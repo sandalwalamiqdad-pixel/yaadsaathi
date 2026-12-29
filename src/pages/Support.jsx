@@ -18,6 +18,7 @@ export default function Support() {
   return (
     <>
       <TitleBar title={t('support')} />
+      <img className="photo" src="/photos/about.webp" alt={t('photoHands')} width="1200" height="675" />
       <p>{t('supportIntro')}</p>
 
       <ul className="list list-two-columns">
