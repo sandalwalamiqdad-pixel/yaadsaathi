@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" width="360" height="230">
   <defs>
     <linearGradient id="sofa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6BA0DA"/><stop offset="1" stop-color="#1D5FA8"/></linearGradient>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C6E0F5"/><stop offset="1" stop-color="#FFE7CF"/></linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DCECF8"/><stop offset="1" stop-color="#FFF0D6"/></linearGradient>
     <linearGradient id="kurta" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF7"/><stop offset="1" stop-color="#EFDFC6"/></linearGradient>
     <linearGradient id="sari" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EE9270"/><stop offset="1" stop-color="#CF6446"/></linearGradient>
     <clipPath id="pane"><rect x="126" y="10" width="108" height="78" rx="10"/></clipPath>
@@ -14,7 +14,7 @@
     <filter id="thin" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.5"/></filter>
   </defs>
   <ellipse cx="180" cy="219" rx="166" ry="9" fill="#1B2A3A" opacity=".1"/>
-  <g clip-path="url(#pane)"><rect x="126" y="10" width="108" height="78" fill="url(#sky)"/><circle cx="206" cy="40" r="13" fill="#F9B233"/><path d="M120 72q34-22 66-6t60-6v40H120z" fill="#8CC59A"/><path d="M120 82q50-16 120 0v20H120z" fill="#5FA673"/></g>
+  <g clip-path="url(#pane)"><rect x="126" y="10" width="108" height="78" fill="url(#sky)"/><circle cx="206" cy="55" r="12" fill="#FBC55A"/><path d="M120 72q34-22 66-6t60-6v40H120z" fill="#8CC59A"/><path d="M120 82q50-16 120 0v20H120z" fill="#5FA673"/></g>
   <rect x="126" y="10" width="108" height="78" rx="10" fill="none" stroke="#fff" stroke-width="6"/><path d="M180 12v74" stroke="#fff" stroke-width="5"/>
   <rect x="314" y="180" width="32" height="36" rx="7" fill="#E9895F"/><rect x="310" y="174" width="40" height="11" rx="5.5" fill="#F3A27C"/>
   <path d="M330 175c-4-30-20-40-26-42 0 18 8 34 26 42zM330 175c2-34 14-46 22-50 2 20-4 40-22 50zM330 175c-6-26-4-46 0-60 6 14 7 38 0 60z" fill="#4E9E69"/><path d="M330 175c-2-20-1-38 0-50" stroke="#A9D6B0" stroke-width="2" fill="none"/>
