@@ -20,8 +20,9 @@
   --radius-button: 30px;
   --shadow: 0 8px 24px rgba(24, 62, 110, 0.11);
   --glass: #FFFFFF;
-  --font-body: 'Inter', 'Noto Sans Devanagari', sans-serif;
-  --font-heading-hindi: 'Baloo 2', 'Inter', 'Noto Sans Devanagari', sans-serif;
+  --font-body: 'Laila', 'Inter', 'Noto Sans Devanagari', sans-serif;
+  --font-heading-hindi: 'Laila', 'Baloo 2', 'Inter', 'Noto Sans Devanagari', sans-serif;
+  --font-title: 'Laila', 'Baloo 2', 'Inter', 'Noto Sans Devanagari', sans-serif;
 }
 
 /* A light glass effect. Browsers without it get solid white cards. */
@@ -38,6 +39,7 @@ body {
   color: var(--text);
   background: linear-gradient(135deg, #D3E4F7, #F5F8FC 50%, #FBF3E4) no-repeat #FBF3E4;
   font-family: var(--font-body);
+  font-weight: 500;
   font-size: 21px;
   line-height: 1.45;
   overflow-wrap: anywhere; /* very long words wrap instead of widening the page */
