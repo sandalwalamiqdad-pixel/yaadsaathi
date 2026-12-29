@@ -4,7 +4,7 @@ import { getDoneTimes } from '../lib/storage.js'
 import { useNow } from '../lib/useNow.js'
 import { RoutineIcon, TickIcon } from './Icons.jsx'
 
-// Today at a glance for the caregiver, from the routines saved on this device.
+// Today at a glance for the caregiver, with the taps from connected phones.
 export default function TodaySummary({ routines, done }) {
   const { t } = useLanguage()
   const doneTimes = getDoneTimes(done, getDayKey(useNow()))

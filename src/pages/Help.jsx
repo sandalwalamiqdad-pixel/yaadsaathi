@@ -7,11 +7,12 @@ import { EMERGENCY_NUMBER } from '../data/helplines.js'
 import { translateDemo } from '../i18n/demoText.js'
 import { useLanguage } from '../i18n/LanguageContext.js'
 import { getCallLink } from '../lib/links.js'
-import { loadData } from '../lib/storage.js'
+import { useSavedData } from '../lib/useSavedData.js'
 
 export default function Help() {
   const { t } = useLanguage()
-  const mainContact = translateDemo(loadData(), t).contacts[0]
+  const [data] = useSavedData()
+  const mainContact = translateDemo(data, t).contacts[0]
 
   const callText = mainContact
     ? t('answerCall', { name: mainContact.name, relation: mainContact.relation })

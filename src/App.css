@@ -590,6 +590,18 @@
 
 .editor-list + .small-text { margin-top: 14px; }
 
+/* The private link. It is long, so it may break anywhere. */
+.private-link {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+  user-select: all;
+}
+
+.section-body p + p { margin-top: 12px; }
+
 .steps {
   margin: 8px 0 16px;
   padding-left: 32px;

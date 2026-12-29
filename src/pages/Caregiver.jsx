@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ConfirmBox from '../components/ConfirmBox.jsx'
+import ConnectPhones from '../components/ConnectPhones.jsx'
 import ItemForm from '../components/ItemForm.jsx'
 import LanguageSwitch from '../components/LanguageSwitch.jsx'
 import ListEditor from '../components/ListEditor.jsx'
@@ -13,12 +14,15 @@ import { translateDemo } from '../i18n/demoText.js'
 import { useLanguage } from '../i18n/LanguageContext.js'
 import { sortByTime } from '../lib/dates.js'
 import { loadData, resetData, saveData } from '../lib/storage.js'
+import { useConnection } from '../lib/useConnection.js'
+import { useSavedData } from '../lib/useSavedData.js'
 
 export default function Caregiver() {
   const { language, t } = useLanguage()
-  const [data, setData] = useState(loadData)
+  const [data, setData] = useSavedData()
   // Changing this number rebuilds the forms, so a reset also clears open ones.
   const [resetCount, setResetCount] = useState(0)
+  const isConnected = Boolean(useConnection())
 
   const shown = translateDemo(data, t)
 
@@ -47,6 +51,8 @@ export default function Caregiver() {
         <LanguageSwitch />
       </Section>
 
+      <ConnectPhones />
+
       {/* A language change also rebuilds the forms, so no old words stay on the page. */}
       <div className="caregiver-sections" key={`${language}-${resetCount}`}>
         {getCaregiverSections(t).map((section) => (
@@ -68,7 +74,14 @@ export default function Caregiver() {
         </section>
       </div>
 
-      <ResetDemo key={language} onReset={reset} />
+      {/* A reset would replace the data on the other phone too. */}
+      {isConnected ? (
+        <Section title={t('startAgain')} detail={t('resetDetail')}>
+          <p>{t('resetDisconnectFirst')}</p>
+        </Section>
+      ) : (
+        <ResetDemo key={language} onReset={reset} />
+      )}
     </>
   )
 }
@@ -76,6 +89,8 @@ export default function Caregiver() {
 function PersonName({ data, onChange }) {
   const { t } = useLanguage()
   const [message, setMessage] = useState('')
+  // If another phone changes the name, the form is built again with the new name.
+  const [ownName, setOwnName] = useState(data.personName)
   const fields = [
     { name: 'personName', label: t('personNameLabel'), required: t('nameNeeded') },
   ]
@@ -84,9 +99,13 @@ function PersonName({ data, onChange }) {
     <Section title={t('personName')} detail={data.personName}>
       <p className="save-message" role="status">{message}</p>
       <ItemForm
+        key={data.personName === ownName ? 'own' : data.personName}
         fields={fields}
         item={data}
-        onSave={(values) => setMessage(onChange(values, t('saved')))}
+        onSave={(values) => {
+          setMessage(onChange(values, t('saved')))
+          setOwnName(values.personName)
+        }}
       />
     </Section>
   )

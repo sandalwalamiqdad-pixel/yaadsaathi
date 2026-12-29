@@ -20,6 +20,11 @@ export function getCallLink(phone) {
   return `tel:${plus}${getDigits(phone)}`
 }
 
+// The part after # stays in the browser. It is not sent to the web server.
+export function getJoinLink(siteUrl, code) {
+  return `${siteUrl}/join#${code}`
+}
+
 export function getWhatsAppLink(message) {
   return `https://wa.me/?text=${encodeURIComponent(message)}`
 }

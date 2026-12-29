@@ -25,7 +25,7 @@
 | "Reading is tiring." | **Read aloud** speaks the page, only when it is tapped. |
 | "I want something familiar." | **Music** opens songs chosen by the family. |
 | "I need help" or "I am lost." | **Help** has large call buttons, and the **Lost card** can be shown, printed or shared on WhatsApp. |
-| "How is the day going?" (caregiver) | **For caregivers** shows how many routines are done today on that device. |
+| "How is the day going?" (caregiver) | **For caregivers** shows how many routines are done today. With **Connect phones**, it also shows what was tapped on the other phone. |
 | "They need a reminder." (caregiver) | Routines can be added to the phone calendar, or sent as a kind WhatsApp message. |
 
 ## Screenshots
@@ -61,6 +61,27 @@ It understands simple questions in English and Hindi, with the same rules for bo
 
 We chose this because a wrong guess could confuse or harm someone.
 
+## How connecting phones works
+
+It is optional. Without it, everything works on one phone.
+
+1. The caregiver opens **For caregivers > Connect phones** and reads what will be saved online. Nothing is sent before they agree.
+2. They get a private link, and open it once on the other phone. The person with Alzheimer's never logs in or types anything.
+3. "I did this" on one phone shows on the caregiver page of the other phone within about 30 seconds, when both are online and the page is open.
+
+```
+Pages -> storage.js -> localStorage   (always saved on the phone first)
+             ^
+          sync.js -> cloud.js -> Supabase   (only if connected)
+```
+
+- **Without internet** the app keeps working. Changes wait on the phone and are sent later. Online data never replaces a change that is still waiting.
+- **The database cannot be read directly.** The website can only call five functions, and each family has a long random code. The database keeps only a hash of that code, never the code itself.
+- **The code is after the `#` in the link**, so it is not sent to the web server when the link is opened. It leaves the address bar straight away.
+- **The caregiver can disconnect a phone** or delete all online data at any time.
+
+The plan is in [specs/001-connect-phones](specs/001-connect-phones): what we build, how, and the checks for each step.
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) (this was built with version 26).
@@ -74,6 +95,15 @@ npm run dev
 
 Then open the link it shows, usually http://localhost:5173.
 
+## Set up connecting phones (optional)
+
+1. Make a free project at [supabase.com](https://supabase.com).
+2. Open **SQL Editor > New query**, paste all of [supabase/schema.sql](supabase/schema.sql) and press **Run**.
+3. Copy `.env.example` to `.env.local`. Fill in the project URL and the **publishable** key. Never use a secret or `service_role` key.
+4. Stop and start `npm run dev` again.
+
+`.env.local` is ignored by git. For a website on Vercel, add the same two names, `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY`, under **Settings > Environment Variables**, then deploy again.
+
 ## Test it
 
 ```
@@ -82,17 +112,19 @@ npm run lint
 npm run build
 ```
 
-The tests cover dates, saving, the daily reset, the question helper, links, phone reminders, both languages and the main page steps.
+The tests cover dates, saving, the daily reset, the question helper, links, phone reminders, both languages, connecting phones (offline, retry, wrong link and delete) and the main page steps. They use a pretend database, never the real one.
 
 ## Built with
 
-React, React Router, Vite and plain CSS. Tests use Vitest and React Testing Library. The drawings and icons are original SVG files.
+React, React Router, Vite and plain CSS. Connecting phones uses Supabase (PostgreSQL). Tests use Vitest and React Testing Library. The drawings and icons are original SVG files.
 
 ## Privacy and safety
 
-- Data stays in the browser on that device. There is no account and no server database.
+- Data stays in the browser on that device, unless the caregiver agrees to connect phones.
+- After connecting, names, routines, songs, contacts and what is done are also saved online in Supabase, until someone taps **Delete online data**.
+- **The private link works like a key.** Anyone who has it can see and change that family's data. Sharing it on WhatsApp also leaves it in that chat, and the browser's own history may remember it.
 - Sharing on WhatsApp, adding to Google Calendar, opening a song or calling happens only when someone taps. Those services then receive what is shared.
-- There is **no login**, so anyone using the device can see and change the data. Please do not enter real personal or health details.
+- There is **no login**, so anyone using the device can see and change the data. Please use only made-up names and numbers, and do not enter real personal or health details.
 - The app gives no medicine names, doses or medical advice.
 - The demo phone number never dials. **112 and the helplines are real numbers.**
 
@@ -100,16 +132,19 @@ React, React Router, Vite and plain CSS. Tests use Vitest and React Testing Libr
 
 - Only English and Hindi. A Hindi speaker still has to check the Hindi text ([list](docs/hindi-review.md)).
 - Words typed by the family are not translated.
-- Each device has its own data. What is marked on one phone does not appear on another.
+- Phones share data only after they are connected.
+- If two people change things at the same time, the last save wins.
+- Without a login, a lost or shared link cannot be changed. The caregiver has to delete the online data and connect again.
+- If every connected phone is disconnected and the link is lost, the online data can be deleted only in Supabase.
 - YaadSaathi does not send alerts by itself. Alerts come from the phone's calendar, and changing a routine does not change a calendar reminder.
 - Read aloud depends on the voices in the browser. In Hindi the button is hidden if there is no Hindi voice.
-- Clearing the browser's data deletes everything that was added.
+- Clearing the browser's data deletes everything that was added on that phone, and disconnects it.
 - It has not been tested in a medical study.
 
 ## Next steps
 
 - More Indian languages
-- Login, so family data can be private and shared between devices
+- Login, so that sharing between phones does not depend on a private link
 - Voice notes from family
 
 ## Feedback from real people
