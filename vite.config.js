@@ -7,5 +7,7 @@ export default defineConfig({
   test: {
     // A pretend browser, so tests can use pages and localStorage.
     environment: 'jsdom',
+    // Empty keys, so tests never reach the real database.
+    env: { VITE_SUPABASE_URL: '', VITE_SUPABASE_KEY: '' },
   },
 })
