@@ -44,6 +44,7 @@ export default function Layout() {
 
       <footer className="footer">
         <Link to="/caregiver">{t('forCaregivers')}</Link>
+        <Link to="/about">{t('aboutTitle')}</Link>
         <LanguageSwitch />
         <p>{t('disclaimer')}</p>
       </footer>

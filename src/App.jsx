@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './App.css'
 import Layout from './components/Layout.jsx'
 import LanguageProvider from './i18n/LanguageProvider.jsx'
+import About from './pages/About.jsx'
 import Caregiver from './pages/Caregiver.jsx'
 import Help from './pages/Help.jsx'
 import Join from './pages/Join.jsx'
@@ -27,6 +28,7 @@ export default function App() {
             <Route path="/lost" element={<LostCard />} />
             <Route path="/caregiver" element={<Caregiver />} />
             <Route path="/support" element={<Support />} />
+            <Route path="/about" element={<About />} />
             <Route path="/join" element={<Join />} />
             <Route path="*" element={<NotFound />} />
           </Route>
