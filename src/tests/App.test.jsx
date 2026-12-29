@@ -31,3 +31,13 @@ test('a caregiver adds a routine and it can be marked as done', () => {
   openPage('/day')
   expect(screen.getByRole('button', { name: 'Undo: Water the plants' })).toBeTruthy()
 })
+
+test('the WhatsApp reminder is shown only for routines that are not done', () => {
+  openPage('/day')
+  fireEvent.click(screen.getByRole('button', { name: 'I did this: Breakfast' }))
+
+  openPage('/caregiver')
+  expect(screen.queryByRole('link', { name: 'Send reminder on WhatsApp: Breakfast' })).toBeNull()
+  expect(screen.getByRole('link', { name: 'Send reminder on WhatsApp: Evening walk' })).toBeTruthy()
+  expect(screen.getByRole('link', { name: 'Add to phone calendar: Breakfast' })).toBeTruthy()
+})

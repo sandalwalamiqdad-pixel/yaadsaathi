@@ -4,6 +4,7 @@ import ConfirmBox from '../components/ConfirmBox.jsx'
 import { HeartIcon } from '../components/Icons.jsx'
 import ItemForm from '../components/ItemForm.jsx'
 import ListEditor from '../components/ListEditor.jsx'
+import Reminders from '../components/Reminders.jsx'
 import TitleBar from '../components/TitleBar.jsx'
 import TodaySummary from '../components/TodaySummary.jsx'
 import { caregiverSections } from '../data/caregiverSections.js'
@@ -62,6 +63,8 @@ export default function Caregiver() {
           </div>
         </section>
       </div>
+
+      <Reminders routines={data.routines} done={data.done} personName={data.personName} />
 
       <ResetDemo onReset={reset} />
     </>

@@ -86,7 +86,7 @@ Home screen hero:
 | `/music` | Music | Large "Play ..." buttons that open the saved link in a new tab. If a song has no link, say "Ask your family to add this song". |
 | `/help` | I need help | "Call [name] ([relation])" for the main contact, red "Call 112 (Emergency)", "I am lost", then helplines. Use `tel:` links. |
 | `/lost` | Lost card | "Please help me. My name is ... I have memory problems. Please call my family." with phone number. Print and Share on WhatsApp. |
-| `/caregiver` | For caregivers | Today's summary (done and not done), then add, edit and delete for routines, family, songs and contacts. Change the person's name. "Reset demo data" with a confirmation. Link to `/support`. |
+| `/caregiver` | For caregivers | Today's summary (done and not done), then add, edit and delete for routines, family, songs and contacts. Change the person's name. "Reset demo data" with a confirmation. Phone reminders for each routine (Phase 3). Link to `/support`. |
 | `/support` | Caregiver support | Short, kind tips and helplines for the caregiver (Phase 3). |
 
 Part of day: 5-11 morning, 12-16 afternoon, 17-20 evening, otherwise night. The sunrise picture stays the same all day.
@@ -132,6 +132,13 @@ If a contact number is the demo number 00000 00000, "Call" must not dial. Show "
 2. **Read aloud** button on each patient page, using the browser's speech feature. Reading starts only when tapped and can be stopped. Hide the button if the browser does not support it.
 3. **Share on WhatsApp** for the lost card, using `https://wa.me/?text=` with safely encoded text.
 4. **Caregiver support page:** speak calmly, offer simple choices, do not quiz or argue, keep a routine, rest and ask for help. Then the helplines.
+5. **Phone reminders** on the caregiver page, for each routine:
+   - "Add to phone calendar" opens a Google Calendar link with the title, time, daily repeat and a link to `/day`. An `.ics` file with an alert at the routine time is offered for other calendars.
+   - "Send reminder on WhatsApp", only for a routine that is not done, with a kind message and a link to `/day`.
+   - A short setup guide: do this on the person's phone, check the alert sound and time, and add YaadSaathi to the home screen.
+   - Say that changing a routine here does not change the calendar reminder.
+   - Never say "you forgot" or "missed".
+   - Tests for the calendar link, the `.ics` file and the WhatsApp message.
 
 *Done when:* the helper answers correctly, and refuses or says "not sure" for medicine and unknown questions.
 

@@ -10,6 +10,7 @@ export const caregiverSections = [
     title: 'Routines',
     addLabel: 'Add routine',
     emptyText: 'No routines yet.',
+    note: 'Changing a routine here does not change its calendar reminder.',
     getName: (routine) => routine.title,
     getDetail: (routine) => formatTime(routine.time),
     fields: [

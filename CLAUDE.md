@@ -1,0 +1,54 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## What this is
+
+YaadSaathi is a calm memory companion website for people with early-stage Alzheimer's in India and their family caregivers. It is a first-year student's hackathon entry, due 1 January 2027, 7:29 PM IST.
+
+`PROMPT.md` is the full specification: design tokens, pages, dementia-friendly rules, safety rules and phases. Read the relevant section before changing a page. The pictures in `design/` are the main visual reference.
+
+## Commands
+
+```
+npm run dev                                         # local site
+npm run lint                                        # oxlint
+npm run build
+npm test                                            # all tests, once
+npx vitest run src/tests/answer.test.js             # one test file
+npx vitest run src/tests/answer.test.js -t "medicine"   # tests matching a name
+```
+
+## Working agreement (from PROMPT.md)
+
+- Build one phase at a time. At the end: run lint, build and tests, explain the result in simple English, suggest one commit command, then stop and wait for "next".
+- Phases 1 to 4 are done. Phase 5 (Supabase) is optional and needs the user's yes first. Phase 6 is the README and Vercel deployment. `@supabase/supabase-js` is installed but not used yet, and `README.md` is still the Vite template.
+- Do not add features, pages or libraries that are not in `PROMPT.md` without asking. Never push without asking.
+- JavaScript only, plain CSS, small components. The student must be able to explain the code to judges.
+
+## Architecture
+
+**Data flow.** There is no global state. `src/lib/storage.js` is the only file that may use `localStorage`, so that Supabase can replace it later. It keeps one object, shaped like `src/data/demoData.js`. Each page calls `loadData()` when it opens, and `saveData({ changedPart })` merges a change into the saved object. `saveData` returns `false` if the browser could not save. Changes reach other pages because those pages load again when opened.
+
+**Daily reset.** `done` is `{ date, times }`, where `times` maps routine id to `"HH:MM"`. Nothing is deleted at midnight: `getDoneTimes(done, today)` returns `{}` when the date is not today. Always read done routines through it. `useNow()` keeps the clock fresh, so open pages change day by themselves. Routine times are saved as 24-hour `"HH:MM"` text and only formatted for display.
+
+**Caregiver page.** The four lists share one `ListEditor` and one `ItemForm`. What each list shows, its form fields and its error messages are described in `src/data/caregiverSections.js`; the checks are in `src/lib/validate.js`. To change a field, edit the config, not the components.
+
+**Question helper.** `src/lib/answer.js` is a plain function with no AI. The order matters: medicine words are checked first and always give the refusal. After that, any word that is not in the known-word lists, or in a matching person's name or relation, gives "I am not sure" with a call button. Adding a word to `SMALL_WORDS` makes the helper answer more questions, so add tests for questions that must still be refused.
+
+**Phone reminders.** `src/lib/reminders.js` makes the Google Calendar link, the `.ics` file and the WhatsApp message. Calendar times have no time zone on purpose, so they follow the phone's own clock. A Google Calendar link cannot set an alert, so the setup guide asks the caregiver to check it. The app itself never sends notifications, and an "always-on mode" is deliberately not wanted.
+
+**Contacts.** `contacts[0]` is the main contact, used by Help, the lost card and the question helper. The demo number `00000 00000` must never dial; `CallButton` shows a message instead.
+
+**Layout.** `Layout.jsx` holds the header, Home button and footer, and moves focus to `<main>` after each page change. `TitleBar` also sets the browser tab title; pages without it call `usePageTitle`. Design tokens are in `src/index.css`, everything else is in `src/App.css`.
+
+## Rules that are easy to break
+
+- Patient pages: at most 5 main choices, no pop-ups, quizzes, autoplay or decorative animation. Never write "wrong", "failed" or "you forgot". "Not done yet" appears only on the caregiver page.
+- Text is never smaller than 18px, buttons are at least 48px tall, text contrast is at least 4.5:1, and nothing scrolls sideways at 320, 390, 768 and 1366px.
+- Red (`--emergency`) is only for help and emergency, not for form errors or Delete.
+- Every icon has a word beside it. Use the artwork in `public/images/`; do not redraw it.
+- Never claim to diagnose, treat or improve memory. No medicine names, doses or advice. Only fake names and numbers in the code.
+- Song links must pass `isWebLink` (`http`/`https` only).
+- The numbers in `src/data/helplines.js` must be checked on the official websites before publishing.
+- The README must not contain invented feedback, numbers or quotes.
