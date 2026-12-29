@@ -1,8 +1,8 @@
 // Answers simple questions using only the saved family data.
 // There is no AI here. It looks for known words, and if any word in the
 // question is unknown it says "I am not sure" instead of guessing.
-import { formatTime, getClockTime, getDayKey, getLongDate, getWeekday, sortByTime } from './dates.js'
-import { getDoneTimes } from './storage.js'
+import { formatTime, getLongDate, getWeekday, sortByTime } from './dates.js'
+import { getNextRoutine } from './routines.js'
 
 export const MEDICINE_ANSWER = 'Please ask your family or your doctor.'
 export const NOT_SURE_ANSWER = 'I am not sure. Let us ask your family.'
@@ -95,10 +95,7 @@ function describeToday(routines) {
   return `Today's plan: ${sortByTime(routines).map(describeRoutine).join(', ')}.`
 }
 
-function describeNext({ routines, done }, now) {
-  const doneTimes = getDoneTimes(done, getDayKey(now))
-  const next = sortByTime(routines).find(
-    (routine) => routine.time >= getClockTime(now) && !doneTimes[routine.id],
-  )
+function describeNext(data, now) {
+  const next = getNextRoutine(data, now)
   return next ? `Next is ${describeRoutine(next)}.` : 'Nothing more is planned for today.'
 }

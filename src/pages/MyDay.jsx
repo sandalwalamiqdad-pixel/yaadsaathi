@@ -3,6 +3,7 @@ import { CalendarIcon, RoutineIcon, TickIcon } from '../components/Icons.jsx'
 import ReadAloud from '../components/ReadAloud.jsx'
 import TitleBar from '../components/TitleBar.jsx'
 import { formatTime, getClockTime, getDayKey, sortByTime } from '../lib/dates.js'
+import { getNextRoutine } from '../lib/routines.js'
 import { getDoneTimes, loadData, saveData } from '../lib/storage.js'
 import { useNow } from '../lib/useNow.js'
 
@@ -13,6 +14,7 @@ export default function MyDay() {
   const routines = sortByTime(data.routines)
   // This is empty again as soon as the day changes.
   const doneTimes = getDoneTimes(data.done, getDayKey(now))
+  const nextId = getNextRoutine(data, now)?.id
 
   function markDone(id) {
     const clickedAt = new Date()
@@ -32,19 +34,20 @@ export default function MyDay() {
 
   return (
     <>
-      <TitleBar theme="day" icon={<CalendarIcon />} title="My Day" />
       <ReadAloud text={getDayText(routines, doneTimes)} />
+      <TitleBar theme="day" icon={<CalendarIcon />} title="My Day" />
 
       {routines.length === 0 && (
         <p className="card">Nothing is planned for today. Enjoy your day.</p>
       )}
 
-      <ul className="list">
+      <ul className="timeline">
         {routines.map((routine) => (
-          <RoutineCard
+          <RoutineItem
             key={routine.id}
             routine={routine}
             doneTime={doneTimes[routine.id]}
+            isNext={routine.id === nextId}
             onDone={() => markDone(routine.id)}
             onUndo={() => undo(routine.id)}
           />
@@ -63,30 +66,30 @@ function getDayText(routines, doneTimes) {
   return `This is your day. ${lines.join(' ')}`
 }
 
-function RoutineCard({ routine, doneTime, onDone, onUndo }) {
-  return (
-    <li className={doneTime ? 'card routine routine-done' : 'card routine'}>
-      <span className="routine-icon">
-        <RoutineIcon name={routine.icon} />
-      </span>
-      <div className="routine-text">
-        <h2>{formatTime(routine.time)}</h2>
-        <p>{routine.title}</p>
-      </div>
+// Done routines are slim and green. The next one is large, with a solid button.
+function RoutineItem({ routine, doneTime, isNext, onDone, onUndo }) {
+  const look = doneTime ? 'routine-done' : isNext ? 'routine-next' : ''
 
-      {/* The same button changes from "I did this" to "Undo", so keyboard focus stays on it. */}
-      <div className="routine-action">
-        <p className="routine-status" role="status">
-          {doneTime && (
-            <>
-              <TickIcon />
-              Done at {formatTime(doneTime)}
-            </>
+  return (
+    <li className={`routine ${look}`}>
+      <span className="routine-icon">
+        {doneTime ? <TickIcon /> : <RoutineIcon name={routine.icon} />}
+      </span>
+      <div className="routine-card">
+        <div className="routine-text">
+          {!doneTime && (
+            <p className="routine-time">{isNext && 'Next: '}{formatTime(routine.time)}</p>
           )}
-        </p>
+          <h2>{routine.title}</h2>
+          <p className="routine-status" role="status">
+            {doneTime && `Done at ${formatTime(doneTime)}`}
+          </p>
+        </div>
+
+        {/* The same button changes from "I did this" to "Undo", so keyboard focus stays on it. */}
         <button
           type="button"
-          className={doneTime ? 'button button-outline' : 'button'}
+          className={isNext ? 'button' : 'button button-outline'}
           aria-label={`${doneTime ? 'Undo' : 'I did this'}: ${routine.title}`}
           onClick={doneTime ? onUndo : onDone}
         >
