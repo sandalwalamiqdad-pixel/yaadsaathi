@@ -15,7 +15,9 @@ export default function Today() {
 
   const weekday = getWeekday(now, t('locale'))
   const date = getLongDate(now, t('locale'))
-  const partOfDay = t(`partOfDay_${getPartOfDay(now)}`)
+  // The text and the window in the picture both use this, so they always match.
+  const part = getPartOfDay(now)
+  const partOfDay = t(`partOfDay_${part}`)
 
   // The same words as on the Next card.
   const cardTexts = {
@@ -43,7 +45,7 @@ export default function Today() {
           <p className="hero-part">{partOfDay}</p>
         </div>
         <img
-          src="/images/home-together.svg"
+          src={`/images/home-together-${part}.svg`}
           alt={t('homeDrawing')}
           width="360"
           height="230"
