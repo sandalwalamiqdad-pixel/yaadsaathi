@@ -34,6 +34,8 @@ npx vitest run src/tests/answer.test.js -t "medicine"   # tests matching a name
 
 **Daily reset.** `done` is `{ date, times }`, where `times` maps routine id to `"HH:MM"`. Nothing is deleted at midnight: `getDoneTimes(done, today)` returns `{}` when the date is not today. Always read done routines through it. Today and My Day share `useDay()` for marking and undoing. `useNow()` keeps the clock fresh, so open pages change day by themselves. Routine times are saved as 24-hour `"HH:MM"` text and only formatted for display.
 
+**Now and next.** `getDayState()` in `src/lib/routines.js` decides what comes now or next, and which medicines are over 60 minutes late. Today, My Day and the question helper all use it. A late medicine must always say to ask the family. Medicines are found by picture or by the words in `src/lib/words.js`.
+
 **Caregiver page.** The four lists share one `ListEditor` and one `ItemForm`. What each list shows, its form fields and its error messages are described in `src/data/caregiverSections.js`; the checks are in `src/lib/validate.js`. To change a field, edit the config, not the components.
 
 **Question helper.** `src/lib/answer.js` is a plain function with no AI. The order matters: medicine words are checked first and always give the refusal. After that, any word that is not in the known-word lists (English, or Hindi through `HINDI_WORDS`), or in a matching person's name or relation, gives "I am not sure" with a call button. Adding a word to `SMALL_WORDS` or `HINDI_WORDS` makes the helper answer more questions, so add tests for questions that must still be refused.

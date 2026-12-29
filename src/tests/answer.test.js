@@ -13,8 +13,8 @@ function ask(question, data = demoData, now = tenAm) {
 }
 
 const hindiDemo = translateDemo(demoData, hi)
-function askInHindi(question, data = hindiDemo) {
-  return answerQuestion(question, data, tenAm, hi)
+function askInHindi(question, data = hindiDemo, now = tenAm) {
+  return answerQuestion(question, data, now, hi)
 }
 
 const ASHA = 'Asha is your daughter. Visits every Sunday.'
@@ -26,7 +26,6 @@ test.each([
   ['who is my daughter', ASHA],
   ['What do I do today?', PLAN],
   ["What is today's plan?", PLAN],
-  ['What is next?', 'Next is Evening walk at 5:00 pm.'],
   ['What day is it?', DATE],
   ['What is the date today?', DATE],
   ['Who should I call?', 'You can call Asha, your daughter.'],
@@ -58,14 +57,28 @@ test.each([
 })
 
 describe('what is next', () => {
-  it('skips a routine that is already done', () => {
-    const done = { date: '2026-12-29', times: { 'routine-3': '09:50' } }
-    expect(ask('What is next?', { ...demoData, done }).text).toBe('Nothing more is planned for today.')
+  const at = (hour, minute) => new Date(2026, 11, 29, hour, minute)
+  const doneIds = (...ids) => ({
+    ...demoData,
+    done: { date: '2026-12-29', times: Object.fromEntries(ids.map((id) => [id, '08:05'])) },
+  })
+  const LATE = 'Morning medicine: Please ask your family before taking this.'
+
+  test.each([
+    ['a routine that started', demoData, at(8, 10), 'Now: Breakfast at 8:00 am.'],
+    ['a medicine exactly 60 minutes late', demoData, at(10, 0), 'Now: Morning medicine at 9:00 am.'],
+    ['the next routine and a late medicine', demoData, at(10, 1), `Next is Evening walk at 5:00 pm. ${LATE}`],
+    ['the next routine', doneIds('routine-1', 'routine-2'), at(10, 1), 'Next is Evening walk at 5:00 pm.'],
+    ['routines that are left', doneIds('routine-2'), at(21, 0), en('answerLeft')],
+    ['a late medicine at night', demoData, at(21, 0), `${en('answerLeft')} ${LATE}`],
+    ['all done', doneIds('routine-1', 'routine-2', 'routine-3'), at(9, 0), 'Everything for today is done.'],
+    ['no routines', { ...demoData, routines: [] }, at(9, 0), 'Nothing is planned for today.'],
+  ])('tells about %s', (_, data, now, answer) => {
+    expect(ask('What is next?', data, now).text).toBe(answer)
   })
 
-  it('says when the day is finished', () => {
-    const night = new Date(2026, 11, 29, 21, 0)
-    expect(ask('What is next?', demoData, night).text).toBe('Nothing more is planned for today.')
+  it("adds the late medicine to today's plan too", () => {
+    expect(ask('What do I do today?', demoData, at(12, 0)).text).toBe(`${PLAN} ${LATE}`)
   })
 })
 
@@ -79,21 +92,27 @@ describe('Hindi questions', () => {
   const HINDI_ASHA = 'ये आशा हैं। आपसे रिश्ता: बेटी। हर रविवार मिलने आती हैं।'
   const HINDI_DATE = 'आज मंगलवार, 29 दिसंबर 2026 है।'
   const HINDI_PLAN = 'आज के काम: नाश्ता, सुबह 8:00 बजे; सुबह की दवा, सुबह 9:00 बजे; शाम की सैर, शाम 5:00 बजे।'
-  const HINDI_NEXT = 'इसके बाद: शाम की सैर, शाम 5:00 बजे।'
+  const HINDI_NOW = 'अभी: सुबह की दवा, सुबह 9:00 बजे।'
 
   test.each([
     [hi('exampleWho', { name: 'आशा' }), HINDI_ASHA],
     [hi('exampleToday'), HINDI_PLAN],
     ['मेरी बेटी कौन है', HINDI_ASHA],
     ['आज क्या करना है?', HINDI_PLAN],
-    ['अब मुझे क्या करना है?', HINDI_NEXT],
-    ['आगे क्या है?', HINDI_NEXT],
+    ['अब मुझे क्या करना है?', HINDI_NOW],
+    ['आगे क्या है?', HINDI_NOW],
     ['आज कौन सा दिन है?', HINDI_DATE],
     ['आज कौन-सी तारीख़ है?', HINDI_DATE],
     ['मुझे किसे फ़ोन करना चाहिए?', 'आशा (बेटी) को फ़ोन कीजिए।'],
     ['What do I do today?', HINDI_PLAN],
   ])('answers "%s"', (question, answer) => {
     expect(askInHindi(question).text).toBe(answer)
+  })
+
+  it('asks to check with the family about a late medicine', () => {
+    expect(askInHindi('आगे क्या है?', hindiDemo, new Date(2026, 11, 29, 12, 0)).text).toBe(
+      'इसके बाद: शाम की सैर, शाम 5:00 बजे। सुबह की दवा: कृपया इसे लेने से पहले अपने परिवार से पूछें।',
+    )
   })
 
   it('understands different ways of typing the same letters', () => {

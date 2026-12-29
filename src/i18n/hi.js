@@ -38,18 +38,25 @@ export const hi = {
   mainChoices: 'मुख्य विकल्प',
   iNeedHelp: 'मुझे मदद चाहिए',
   readToday: 'आज {weekday}, {date} है। {partOfDay}।',
+  readNow: 'अभी: {title}, {time}।',
   readNext: 'इसके बाद: {title}, {time}।',
+  now: 'अभी',
   next: 'इसके बाद',
   done: 'हो गया',
   atTime: '{time}',
   doneAt: '{time} हो गया',
   iDidThis: 'मैंने यह कर लिया',
   undo: 'वापस लें',
-  nothingMore: 'आज के लिए और कुछ तय नहीं है।',
+  allDone: 'आज के सभी काम हो गए हैं।',
+  stillOnList: 'आपकी सूची में अभी कुछ काम बाकी हैं।',
+  seeMyDay: 'मेरा दिन देखें',
+  askFamilyFirst: 'कृपया इसे लेने से पहले अपने परिवार से पूछें।',
+  askBeforeTaking: '{title}: कृपया इसे लेने से पहले अपने परिवार से पूछें।',
 
   // My Day
   nothingEnjoy: 'आज के लिए कुछ तय नहीं है। आपका दिन अच्छा रहे।',
   thisIsYourDay: 'यह आपका दिन है।',
+  nowTime: 'अभी: {time}',
   nextTime: 'इसके बाद: {time}',
 
   // My Family and the question helper
@@ -71,7 +78,9 @@ export const hi = {
   answerRoutine: '{title}, {time}',
   answerPlan: 'आज के काम: {routines}।',
   answerNoPlan: 'आज के लिए कुछ तय नहीं है।',
+  answerNow: 'अभी: {routine}।',
   answerNext: 'इसके बाद: {routine}।',
+  answerLeft: 'आपकी सूची में अभी कुछ काम बाकी हैं। उन्हें "मेरा दिन" में देख सकते हैं।',
   listGap: '; ', // between two routines
   fullStop: '।',
 

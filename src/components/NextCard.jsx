@@ -1,23 +1,42 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useLanguage } from '../i18n/LanguageContext.js'
 import { formatTime } from '../lib/dates.js'
+import { getMinutesSince } from '../lib/routines.js'
 import { RoutineIcon, TickIcon } from './Icons.jsx'
 
-// The next routine on the Today page. After "I did this" the same routine stays
-// here with "Undo", so a second tap can never mark another routine by mistake.
+// How long a routine stays on the card with "Undo" after "I did this".
+const UNDO_MINUTES = 5
+
+// What to do now or next, on the Today page. After "I did this" the same routine
+// stays here with "Undo" for a few minutes, so a second tap can never mark
+// another routine by mistake.
 export default function NextCard({ day }) {
   const { t } = useLanguage()
-  const { routines, doneTimes, next, markDone, undo } = day
+  const { now, routines, doneTimes, kind, lateMedicines, markDone, undo } = day
   const [tappedId, setTappedId] = useState(null)
 
-  const tapped = routines.find((routine) => routine.id === tappedId && doneTimes[routine.id])
-  const routine = tapped || next
+  const tapped = routines.find(({ id }) =>
+    id === tappedId && doneTimes[id] && getMinutesSince(doneTimes[id], now) < UNDO_MINUTES)
+  const routine = tapped || day.routine
+
+  const askFamily = lateMedicines.map(({ id, title }) => (
+    <p key={id} className="ask-family">{t('askBeforeTaking', { title })}</p>
+  ))
 
   if (!routine) {
     return (
       <section className="card next-card">
-        <h2>{t('next')}</h2>
-        <p>{t('nothingMore')}</p>
+        <h2>{kind === 'allDone' ? t('done') : t('today')}</h2>
+        {kind === 'empty' && <p>{t('nothingEnjoy')}</p>}
+        {kind === 'allDone' && <p>{t('allDone')}</p>}
+        {kind === 'left' && (
+          <>
+            <p>{t('stillOnList')}</p>
+            <Link to="/day" className="button">{t('seeMyDay')}</Link>
+          </>
+        )}
+        {askFamily}
       </section>
     )
   }
@@ -37,7 +56,7 @@ export default function NextCard({ day }) {
     <section className={doneTime ? 'card next-card next-card-done' : 'card next-card'}>
       <span className="card-icon">{doneTime ? <TickIcon /> : <RoutineIcon name={routine.icon} />}</span>
       <div>
-        <h2>{doneTime ? t('done') : t('next')}</h2>
+        <h2>{doneTime ? t('done') : t(kind)}</h2>
         <p className="next-title">{routine.title}</p>
         <p role="status">
           {doneTime ? t('doneAt', { time: formatTime(doneTime, t) }) : t('atTime', { time: formatTime(routine.time, t) })}
@@ -51,6 +70,7 @@ export default function NextCard({ day }) {
       >
         {doneTime ? t('undo') : t('iDidThis')}
       </button>
+      {askFamily}
     </section>
   )
 }

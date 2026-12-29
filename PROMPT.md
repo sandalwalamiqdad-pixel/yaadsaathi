@@ -52,7 +52,7 @@ All colours, corners and shadows are in `:root` in `src/index.css`.
 
 | Path | Page | What it does |
 |---|---|---|
-| `/` | Today | Hero with "Today is", weekday, date and part of day from the device clock, updating by itself, and a family drawing. A "Next" card with the next routine, "I did this" and "Undo". Four cards: My Day, My Family, Music and a red "I need help". |
+| `/` | Today | Hero with "Today is", weekday, date and part of day from the device clock, updating by itself, and a family drawing. A card with "I did this" and "Undo": a routine that started in the last 60 minutes is "Now", otherwise the next one today is "Next". If only earlier routines are left: "Some things are still on your list" and "See My Day". A medicine more than 60 minutes late shows "Please ask your family before taking this", here and on My Day. Four cards: My Day, My Family, Music and a red "I need help". |
 | `/day` | My Day | Routine sorted by time. "I did this" changes the card to green with a tick, "Done at 9:05 am" (the real time) and "Undo". Everything resets on a new day. |
 | `/family` | My Family | Cards with portrait or first letter, name, relation and a kind note. Also holds the question helper (Phase 3). |
 | `/music` | Music | Large "Play ..." buttons that open the saved link in a new tab. If a song has no link, say "Ask your family to add this song". |

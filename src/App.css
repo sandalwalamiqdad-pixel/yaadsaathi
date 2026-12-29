@@ -294,6 +294,7 @@
 .next-card > h2, .next-card > p { grid-column: 1 / -1; }
 .next-title { font-size: 26px; font-weight: 700; line-height: 1.2; }
 .next-card .button { grid-column: 1 / -1; font-size: 23px; }
+.ask-family { font-weight: 600; }
 
 .next-card-done,
 .routine-done { border-color: #A3D3B4; background: var(--success-bg); }

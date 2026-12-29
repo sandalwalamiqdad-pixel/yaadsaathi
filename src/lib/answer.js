@@ -2,14 +2,8 @@
 // There is no AI here. It looks for known words, and if any word in the
 // question is unknown it says "I am not sure" instead of guessing.
 import { formatTime, getLongDate, getWeekday, sortByTime } from './dates.js'
-import { getNextRoutine } from './routines.js'
-
-const MEDICINE_WORDS =
-  /^(medic|medec|tablet|capsule|syrup|injection|insulin|drug|prescription|painkiller|antibiotic|dawai|pills?$|dos(e|es|age)$|mg$)/
-
-// Hindi medicine words, as they look after "simplify" below.
-const HINDI_MEDICINE_WORDS =
-  /^(दवा|गोली|गोलि|टैबलेट|टेबलेट|कैप्सूल|सिरप|इंजेक्शन|इन्जेक्शन|इंसुलिन|इन्सुलिन|खुराक|डोज|नुस्ख|औषध|मेडिसिन|मेडिसन|एंटीबायोटिक|पेनकिलर|मिलीग्राम|एमजी$)/
+import { getDayState } from './routines.js'
+import { getWords, hasMedicineWord, simplify } from './words.js'
 
 const CALL_WORDS = ['call', 'phone', 'ring', 'contact']
 const DATE_WORDS = ['date', 'weekday', 'month', 'year']
@@ -35,22 +29,6 @@ const HINDI_WORDS = {
   फोन: 'phone', कॉल: 'call', तारीख: 'date', कार्यक्रम: 'plan',
 }
 
-// Some Hindi letters can be typed in more than one way, like फ़ोन and फोन, or
-// करूँ and करूं. This makes them the same. The codes are the dot below a letter
-// (nukta), two invisible joining characters, and the two signs for a nasal sound.
-function simplify(text) {
-  return text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/\u093C|\u200C|\u200D/g, '')
-    .replace(/\u0901/g, '\u0902')
-}
-
-// "Who is Asha?" becomes ['who', 'is', 'asha']. This also works for Hindi letters.
-function getWords(text) {
-  return simplify(text).match(/[\p{L}\p{M}\p{N}]+/gu) || []
-}
-
 // "आज कौन सा दिन है" becomes ['today', 'which', 'day', 'is'].
 // Words that are not in the list stay as they are.
 function getQuestionWords(text) {
@@ -67,7 +45,7 @@ export function answerQuestion(question, data, now, t) {
   const notSure = { text: t('answerNotSure'), contact: mainContact }
 
   // Medicine comes first, so no other answer can be given by mistake.
-  if (words.some((word) => MEDICINE_WORDS.test(word) || HINDI_MEDICINE_WORDS.test(word))) {
+  if (hasMedicineWord(words)) {
     return { text: t('answerMedicine') }
   }
 
@@ -84,10 +62,10 @@ export function answerQuestion(question, data, now, t) {
   if (has('who', 'whos')) return notSure
 
   const isDateQuestion = has(...DATE_WORDS) || /(what|which) day/.test(words.join(' '))
-  if (has(...PLAN_WORDS)) return { text: describeToday(data.routines, t) }
+  if (has(...PLAN_WORDS)) return { text: describeToday(data, now, t) }
   if (isDateQuestion) return { text: describeDate(now, t) }
   if (has('next') || (has('do') && has('now'))) return { text: describeNext(data, now, t) }
-  if (has('do') && has('today', 'day')) return { text: describeToday(data.routines, t) }
+  if (has('do') && has('today', 'day')) return { text: describeToday(data, now, t) }
   if (has('today', 'day')) return { text: describeDate(now, t) }
   return notSure
 }
@@ -125,13 +103,27 @@ function describeRoutine({ title, time }, t) {
   return t('answerRoutine', { title, time: formatTime(time, t) })
 }
 
-function describeToday(routines, t) {
-  if (routines.length === 0) return t('answerNoPlan')
-  const list = sortByTime(routines).map((routine) => describeRoutine(routine, t))
-  return t('answerPlan', { routines: list.join(t('listGap')) })
+// Never tells the person to take a late medicine: they are asked to check first.
+function addLateMedicines(text, { lateMedicines }, t) {
+  return [text, ...lateMedicines.map(({ title }) => t('askBeforeTaking', { title }))].join(' ')
 }
 
+function describeToday(data, now, t) {
+  if (data.routines.length === 0) return t('answerNoPlan')
+  const list = sortByTime(data.routines).map((routine) => describeRoutine(routine, t))
+  const plan = t('answerPlan', { routines: list.join(t('listGap')) })
+  return addLateMedicines(plan, getDayState(data, now), t)
+}
+
+// Follows the same rules as the card on the Today page.
 function describeNext(data, now, t) {
-  const next = getNextRoutine(data, now)
-  return next ? t('answerNext', { routine: describeRoutine(next, t) }) : t('nothingMore')
+  const state = getDayState(data, now)
+  const answers = {
+    empty: () => t('answerNoPlan'),
+    allDone: () => t('allDone'),
+    now: () => t('answerNow', { routine: describeRoutine(state.routine, t) }),
+    next: () => t('answerNext', { routine: describeRoutine(state.routine, t) }),
+    left: () => t('answerLeft'),
+  }
+  return addLateMedicines(answers[state.kind](), state, t)
 }

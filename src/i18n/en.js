@@ -37,18 +37,25 @@ export const en = {
   mainChoices: 'Main choices',
   iNeedHelp: 'I need help',
   readToday: 'Today is {weekday}, {date}. {partOfDay}.',
+  readNow: 'Now: {title}, {time}.',
   readNext: 'Next: {title}, {time}.',
+  now: 'Now',
   next: 'Next',
   done: 'Done',
   atTime: 'At {time}',
   doneAt: 'Done at {time}',
   iDidThis: 'I did this',
   undo: 'Undo',
-  nothingMore: 'Nothing more is planned for today.',
+  allDone: 'Everything for today is done.',
+  stillOnList: 'Some things are still on your list.',
+  seeMyDay: 'See My Day',
+  askFamilyFirst: 'Please ask your family before taking this.',
+  askBeforeTaking: '{title}: Please ask your family before taking this.',
 
   // My Day
   nothingEnjoy: 'Nothing is planned for today. Enjoy your day.',
   thisIsYourDay: 'This is your day.',
+  nowTime: 'Now: {time}',
   nextTime: 'Next: {time}',
 
   // My Family and the question helper
@@ -70,7 +77,9 @@ export const en = {
   answerRoutine: '{title} at {time}',
   answerPlan: "Today's plan: {routines}.",
   answerNoPlan: 'Nothing is planned for today.',
+  answerNow: 'Now: {routine}.',
   answerNext: 'Next is {routine}.',
+  answerLeft: 'Some things are still on your list. You can see them in My Day.',
   listGap: ', ', // between two routines
   fullStop: '.',
 

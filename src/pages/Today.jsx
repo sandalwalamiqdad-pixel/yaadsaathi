@@ -10,16 +10,26 @@ import { usePageTitle } from '../lib/usePageTitle.js'
 export default function Today() {
   const { t } = useLanguage()
   const day = useDay()
-  const { now, next } = day
+  const { now, kind, routine, lateMedicines } = day
   usePageTitle(t('today'))
 
   const weekday = getWeekday(now, t('locale'))
   const date = getLongDate(now, t('locale'))
   const partOfDay = t(`partOfDay_${getPartOfDay(now)}`)
 
-  const nextText = next
-    ? t('readNext', { title: next.title, time: formatTime(next.time, t) })
-    : t('nothingMore')
+  // The same words as on the Next card.
+  const cardTexts = {
+    empty: () => t('nothingEnjoy'),
+    allDone: () => t('allDone'),
+    now: () => t('readNow', { title: routine.title, time: formatTime(routine.time, t) }),
+    next: () => t('readNext', { title: routine.title, time: formatTime(routine.time, t) }),
+    left: () => t('stillOnList'),
+  }
+  const readText = [
+    t('readToday', { weekday, date, partOfDay }),
+    cardTexts[kind](),
+    ...lateMedicines.map(({ title }) => t('askBeforeTaking', { title })),
+  ].join(' ')
 
   return (
     <>
@@ -61,7 +71,7 @@ export default function Today() {
         </Link>
       </nav>
 
-      <ReadAloud text={`${t('readToday', { weekday, date, partOfDay })} ${nextText}`} />
+      <ReadAloud text={readText} />
     </>
   )
 }

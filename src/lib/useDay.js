@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { translateDemo } from '../i18n/demoText.js'
 import { useLanguage } from '../i18n/LanguageContext.js'
 import { getClockTime, getDayKey, sortByTime } from './dates.js'
-import { getNextRoutine } from './routines.js'
+import { getDayState } from './routines.js'
 import { getDoneTimes, loadData, saveData } from './storage.js'
 import { useNow } from './useNow.js'
 
@@ -36,7 +36,7 @@ export function useDay() {
     now,
     routines: sortByTime(shown.routines),
     doneTimes,
-    next: getNextRoutine(shown, now),
+    ...getDayState(shown, now), // kind, routine and lateMedicines
     markDone,
     undo,
   }
