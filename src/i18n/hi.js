@@ -164,6 +164,17 @@ export const hi = {
   linkNotCopied: 'कॉपी नहीं हो पाया। लिंक को दबाकर रखें और कॉपी करें।',
   connectMessage: 'कृपया यह निजी YaadSaathi लिंक उस फ़ोन पर एक बार खोलें जिसे जोड़ना है। इसे किसी और को न भेजें। {link}',
 
+  // Opening the private link on the other phone
+  joinTitle: 'यह फ़ोन जोड़ें',
+  joinOpening: 'लिंक खुल रहा है। कृपया थोड़ा रुकें।',
+  joinQuestion: 'इस फ़ोन में पहले से दूसरी जानकारी है। क्या उसकी जगह लिंक वाली जानकारी रखनी है?',
+  replace: 'बदलें',
+  joinNoInternet: 'कृपया इंटरनेट देखें और फिर कोशिश करें।',
+  tryAgain: 'फिर कोशिश करें',
+  joinWrongLink: 'यह लिंक काम नहीं कर रहा है। कृपया अपने परिवार से नया लिंक माँगें।',
+  joinNoCode: 'कृपया अपने परिवार का भेजा हुआ लिंक फिर से खोलें।',
+  joinNotSaved: 'यह ब्राउज़र लिंक याद नहीं रख सकता। कृपया लिंक को दूसरे ब्राउज़र में खोलें।',
+
   // The lists on the caregiver page
   routines: 'रोज़ के काम',
   addRoutine: 'काम जोड़ें',

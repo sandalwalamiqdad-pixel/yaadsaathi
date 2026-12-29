@@ -4,6 +4,7 @@ import Layout from './components/Layout.jsx'
 import LanguageProvider from './i18n/LanguageProvider.jsx'
 import Caregiver from './pages/Caregiver.jsx'
 import Help from './pages/Help.jsx'
+import Join from './pages/Join.jsx'
 import LostCard from './pages/LostCard.jsx'
 import Music from './pages/Music.jsx'
 import MyDay from './pages/MyDay.jsx'
@@ -26,6 +27,7 @@ export default function App() {
             <Route path="/lost" element={<LostCard />} />
             <Route path="/caregiver" element={<Caregiver />} />
             <Route path="/support" element={<Support />} />
+            <Route path="/join" element={<Join />} />
             <Route path="*" element={<NotFound />} />
           </Route>
         </Routes>

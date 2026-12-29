@@ -25,6 +25,20 @@ export async function connectPhones() {
   return { ok: true }
 }
 
+// Reads the family behind a private link. Nothing changes on this phone yet.
+export async function openLink(code) {
+  const day = getDayKey(new Date())
+  return { ...(await cloud.getFamily(code, day)), day }
+}
+
+// Connects this phone to a family from openLink. Returns false if this browser
+// cannot remember the code.
+export function joinFamily(code, family) {
+  if (!startConnection(code)) return false
+  saveFamily(family)
+  return true
+}
+
 let running = null
 let isAskedAgain = false
 
@@ -90,15 +104,17 @@ async function sendDone(code, item) {
 }
 
 async function readFamily({ code, changeCount }) {
-  const day = getDayKey(new Date())
-  const result = await cloud.getFamily(code, day)
-  if (mustStop(result, code) || !result.ok) return
+  const family = await openLink(code)
+  if (mustStop(family, code) || !family.ok) return
 
   // Never replace something that was changed on this phone meanwhile.
   const now = loadConnection()
   if (now?.code !== code || now.changeCount !== changeCount) return
+  saveFamily(family)
+}
 
-  const { data, done } = result.value
+// Online, "done" has full times. On the phone it is { date, times: { id: "HH:MM" } }.
+function saveFamily({ value: { data, done }, day }) {
   const times = Object.fromEntries(
     Object.entries(done).map(([id, doneAt]) => [id, getClockTime(new Date(doneAt))]),
   )

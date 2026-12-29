@@ -144,6 +144,20 @@ export function saveOnlineData(onlineData, done) {
   if (write(STORAGE_KEY, newData)) window.dispatchEvent(new Event(NEW_DATA_EVENT))
 }
 
+// True if opening a private link would replace something a family typed here.
+export function hasOtherData(onlineData) {
+  if (loadConnection()) return true
+  const here = getSharedData()
+  const isSame = (data) => SHARED_PARTS.every((part) => sortedText(here[part]) === sortedText(data?.[part]))
+  return !isSame(demoData) && !isSame(onlineData)
+}
+
+// The database may change the order inside each item, so sort it before comparing.
+function sortedText(value) {
+  return JSON.stringify(value, (key, part) =>
+    part instanceof Object && !Array.isArray(part) ? Object.fromEntries(Object.entries(part).sort()) : part)
+}
+
 // The words each item must have. Broken parts are left out, so that they can
 // never stop a page from opening.
 const NEEDED_WORDS = {

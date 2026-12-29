@@ -163,6 +163,17 @@ export const en = {
   linkNotCopied: 'Could not copy. Press and hold the link to copy it.',
   connectMessage: 'Please open this private YaadSaathi link once on the phone you want to connect. Do not share it with others. {link}',
 
+  // Opening the private link on the other phone
+  joinTitle: 'Connect this phone',
+  joinOpening: 'Opening the link. Please wait a moment.',
+  joinQuestion: 'This phone already has other information. Replace it with the information from the link?',
+  replace: 'Replace',
+  joinNoInternet: 'Please check the internet and try again.',
+  tryAgain: 'Try again',
+  joinWrongLink: 'This link does not work. Please ask your family for a new one.',
+  joinNoCode: 'Please open the link from your family again.',
+  joinNotSaved: 'This browser cannot remember the link. Please open the link in another browser.',
+
   // The lists on the caregiver page
   routines: 'Routines',
   addRoutine: 'Add routine',

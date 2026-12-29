@@ -42,7 +42,7 @@ Online, "done" is a list of full times. `sync.js` turns it into our own shape, `
 
 **I did this:** one storage function marks or undoes one routine -> save on the phone -> screen changes at once -> `set_done` with the phone's local date and the time of the tap -> if it fails, add to the waiting list.
 
-**Refresh:** when the page opens, becomes visible or comes back online, and every 30 seconds on the caregiver page while visible. Send the waiting list first, then read. Never replace unsent local changes with older online data. Pages that are open show the new data without being reopened.
+**Refresh:** when the page opens, becomes visible or comes back online, and every 25 seconds on the caregiver page while visible (R4 allows 30, and sending takes a moment). Send the waiting list first, then read. Never replace unsent local changes with older online data. Pages that are open show the new data without being reopened.
 
 **Language:** the switch changes only that phone and sends nothing. The language goes along with the next caregiver save. A phone uses the online language only when it joins.
 
@@ -75,7 +75,7 @@ The name form on the caregiver page is rebuilt when the saved name changes, so a
 | Choice | Why |
 |---|---|
 | Secret link, no login | He may forget a password, and login does not fit the time left |
-| Check every 30 seconds, no live connection | Simpler, and enough for this need |
+| Check every 25 seconds, no live connection | Simpler, and enough for this need |
 | Browser copy first | The website works even if Supabase is paused |
 
 - [x] **Design approved**

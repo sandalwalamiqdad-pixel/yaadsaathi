@@ -2,10 +2,10 @@ import { useEffect } from 'react'
 import { WAITING_EVENT } from './storage.js'
 import { sync } from './sync.js'
 
-const CHECK_MILLISECONDS = 30_000
+const CHECK_MILLISECONDS = 25_000
 
 // Decides when to sync: a page opens, something was changed, the page is seen
-// again, or the internet is back. The caregiver page also checks every 30 seconds.
+// again, or the internet is back. The caregiver page also checks every 25 seconds, so a tap shows within 30.
 export function useSync(pathname) {
   useEffect(() => {
     const syncIfVisible = () => {
