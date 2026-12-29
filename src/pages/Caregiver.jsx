@@ -14,6 +14,7 @@ import { translateDemo } from '../i18n/demoText.js'
 import { useLanguage } from '../i18n/LanguageContext.js'
 import { sortByTime } from '../lib/dates.js'
 import { loadData, resetData, saveData } from '../lib/storage.js'
+import { useConnection } from '../lib/useConnection.js'
 import { useSavedData } from '../lib/useSavedData.js'
 
 export default function Caregiver() {
@@ -21,6 +22,7 @@ export default function Caregiver() {
   const [data, setData] = useSavedData()
   // Changing this number rebuilds the forms, so a reset also clears open ones.
   const [resetCount, setResetCount] = useState(0)
+  const isConnected = Boolean(useConnection())
 
   const shown = translateDemo(data, t)
 
@@ -72,7 +74,14 @@ export default function Caregiver() {
         </section>
       </div>
 
-      <ResetDemo key={language} onReset={reset} />
+      {/* A reset would replace the data on the other phone too. */}
+      {isConnected ? (
+        <Section title={t('startAgain')} detail={t('resetDetail')}>
+          <p>{t('resetDisconnectFirst')}</p>
+        </Section>
+      ) : (
+        <ResetDemo key={language} onReset={reset} />
+      )}
     </>
   )
 }

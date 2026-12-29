@@ -25,6 +25,16 @@ export async function connectPhones() {
   return { ok: true }
 }
 
+// Deletes everything online. The data on this phone stays.
+export async function deleteOnlineData() {
+  const { code } = loadConnection()
+  const result = await cloud.deleteFamily(code)
+  // "Wrong link" means that it was already deleted, for example by another phone.
+  const isDeleted = result.ok || result.reason === WRONG_LINK
+  if (isDeleted && loadConnection()?.code === code) stopConnection()
+  return isDeleted
+}
+
 // Reads the family behind a private link. Nothing changes on this phone yet.
 export async function openLink(code) {
   const day = getDayKey(new Date())
@@ -56,7 +66,10 @@ async function syncUntilDone() {
   try {
     do {
       isAskedAgain = false
-      await syncOnce()
+      const start = loadConnection()
+      const isOnline = await syncOnce(start)
+      const now = loadConnection()
+      if (now && now.code === start?.code && now.isOnline !== isOnline) updateConnection({ isOnline })
     } while (isAskedAgain)
   } finally {
     // This must be in the same step as the last check of "isAskedAgain".
@@ -65,20 +78,20 @@ async function syncUntilDone() {
   }
 }
 
-async function syncOnce() {
-  const start = loadConnection()
+// Returns true if it worked.
+async function syncOnce(start) {
   // Refused data waits until the caregiver changes something again.
-  if (!start || start.family?.isRefused) return
+  if (!start || start.family?.isRefused) return false
 
   // Caregiver changes go first, so a new routine exists before it is marked as done.
-  if (start.family && !(await sendFamily(start))) return
+  if (start.family && !(await sendFamily(start))) return false
   for (const item of start.done) {
-    if (!(await sendDone(start.code, item))) return
+    if (!(await sendDone(start.code, item))) return false
   }
-  await readFamily(start)
+  return readFamily(start)
 }
 
-// The two "send" functions return true if the sync can go on.
+// These three functions return true if the sync can go on.
 async function sendFamily({ code, family }) {
   const result = await cloud.saveFamily(code, getSharedData())
   if (mustStop(result, code)) return false
@@ -105,12 +118,13 @@ async function sendDone(code, item) {
 
 async function readFamily({ code, changeCount }) {
   const family = await openLink(code)
-  if (mustStop(family, code) || !family.ok) return
+  if (mustStop(family, code) || !family.ok) return false
 
   // Never replace something that was changed on this phone meanwhile.
   const now = loadConnection()
-  if (now?.code !== code || now.changeCount !== changeCount) return
+  if (now?.code !== code || now.changeCount !== changeCount) return true
   saveFamily(family)
+  return true
 }
 
 // Online, "done" has full times. On the phone it is { date, times: { id: "HH:MM" } }.

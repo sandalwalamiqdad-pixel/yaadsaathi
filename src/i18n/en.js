@@ -146,7 +146,9 @@ export const en = {
 
   // Connect phones
   connectPhones: 'Connect phones',
-  connectDetail: 'See the day from another phone',
+  statusOnline: 'Saved online',
+  statusOnPhone: 'Saved on this phone',
+  statusNotConnected: 'Not connected',
   connectWhat: 'Connect two phones to set up the day and see what is done from either phone.',
   connectOnline: 'Names, routines, songs, contacts and what is done will be saved online. Nothing is sent before you agree.',
   connectFakeOnly: 'This is a prototype without a login. Please use only made-up names and numbers.',
@@ -162,6 +164,17 @@ export const en = {
   linkCopied: 'Link copied.',
   linkNotCopied: 'Could not copy. Press and hold the link to copy it.',
   connectMessage: 'Please open this private YaadSaathi link once on the phone you want to connect. Do not share it with others. {link}',
+
+  disconnect: 'Disconnect this phone',
+  disconnectQuestion: 'Disconnect this phone? The information stays here, but changes are no longer shared. The online copy is not deleted.',
+  disconnectYes: 'Disconnect',
+  disconnected: 'This phone is disconnected.',
+  deleteOnline: 'Delete online data',
+  deleteOnlineQuestion: 'Delete everything that is saved online? The private link will stop working. Each phone keeps its own copy.',
+  deletingOnline: 'Deleting...',
+  onlineDeleted: 'The online data is deleted.',
+  deleteOnlineFailed: 'Could not delete the online data. Please check the internet and try again.',
+  resetDisconnectFirst: 'This would also change the other phone. Please disconnect this phone first, under "Connect phones".',
 
   // Opening the private link on the other phone
   joinTitle: 'Connect this phone',

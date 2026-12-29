@@ -13,6 +13,8 @@ const SHARED_PARTS = ['personName', 'routines', 'family', 'songs', 'contacts']
 // their data again when new data came from another phone.
 export const WAITING_EVENT = 'yaadsaathi-waiting'
 export const NEW_DATA_EVENT = 'yaadsaathi-new-data'
+// The connection started, ended or changed, so the caregiver page shows the new status.
+export const CONNECTION_EVENT = 'yaadsaathi-connection-changed'
 
 export function loadData() {
   try {
@@ -74,6 +76,7 @@ export function saveDone(done, routineId, isDone, clickedAt) {
 // changeCount  goes up with every change on this phone
 // family       null, or { change, isRefused } when caregiver changes wait to be sent
 // done         "I did this" and "Undo" taps that wait to be sent
+// isOnline     true if the last sync worked
 
 export function loadConnection() {
   try {
@@ -84,20 +87,29 @@ export function loadConnection() {
 }
 
 export function startConnection(code) {
-  return write(CONNECTION_KEY, { code, changeCount: 0, family: null, done: [] })
+  return writeConnection({ code, changeCount: 0, family: null, done: [], isOnline: true })
 }
 
 // Forgets the code and the waiting list. The family's data stays on this phone.
 export function stopConnection() {
   try {
     localStorage.removeItem(CONNECTION_KEY)
+    window.dispatchEvent(new Event(CONNECTION_EVENT))
   } catch {
     // Storage is blocked, so there was no connection.
   }
 }
 
+// Does nothing if the phone was disconnected meanwhile.
 export function updateConnection(changes) {
-  return write(CONNECTION_KEY, { ...loadConnection(), ...changes })
+  const connection = loadConnection()
+  if (connection) writeConnection({ ...connection, ...changes })
+}
+
+function writeConnection(connection) {
+  const isSaved = write(CONNECTION_KEY, connection)
+  if (isSaved) window.dispatchEvent(new Event(CONNECTION_EVENT))
+  return isSaved
 }
 
 // "getChanges" receives the number of this change and the connection.

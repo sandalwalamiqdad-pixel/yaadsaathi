@@ -8,7 +8,7 @@ Do them in order. Tick a task only after its check passes.
 - [x] **T3 Waiting list and refresh** in `storage.js` and `sync.js`. (R4, R5, R6) *Check: tests for offline, retry, undo, not replacing unsent changes, sending order, and rejected data.*
 - [x] **T4 Connect phones** on the caregiver page: agree, link, Copy, WhatsApp, warning, and its text in both languages. (R1, R2) *Check: nothing is sent before agreeing; what is already done today is kept.*
 - [x] **T5 `/join` page** and its text in both languages. (R3) *Check: the code leaves the address bar; a wrong link shows the kind message; no internet offers "Try again".*
-- [ ] **T6 Status, disconnect and delete**, and hide "Reset demo" while connected, with text in both languages. (R7, R8) *Check: patient pages show no status or error.*
+- [x] **T6 Status, disconnect and delete**, and hide "Reset demo" while connected, with text in both languages. (R7, R8) *Check: patient pages show no status or error.*
 - [ ] **T7 English and Hindi check** - correct old text that says data stays on one device, update `docs/hindi-review.md`. (R10) *Check: both files have the same keys.*
 - [ ] **T8 README** - setup steps, how it works, no-login limitation, the two keys in Vercel, and old text that says data stays on one device.
 

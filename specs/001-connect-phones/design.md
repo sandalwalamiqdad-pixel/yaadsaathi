@@ -46,6 +46,12 @@ Online, "done" is a list of full times. `sync.js` turns it into our own shape, `
 
 **Language:** the switch changes only that phone and sends nothing. The language goes along with the next caregiver save. A phone uses the online language only when it joins.
 
+**Status:** "Saved online" means the last sync worked and nothing is waiting. It is the small text on the "Connect phones" card, only on the caregiver page.
+
+**Disconnect:** ask -> forget the code and the waiting list on this phone. The online data and other phones stay as they are.
+
+**Delete online data:** ask -> `delete_family` -> forget the code. Without internet nothing is deleted and the caregiver is told to try again. Other phones notice at their next sync, keep their own data and show "Not connected".
+
 **Reset demo:** hidden while connected, with a note to disconnect first.
 
 ## Waiting list rules
