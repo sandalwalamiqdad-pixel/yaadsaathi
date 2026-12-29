@@ -10,7 +10,7 @@ Do them in order. Tick a task only after its check passes.
 - [x] **T5 `/join` page** and its text in both languages. (R3) *Check: the code leaves the address bar; a wrong link shows the kind message; no internet offers "Try again".*
 - [x] **T6 Status, disconnect and delete**, and hide "Reset demo" while connected, with text in both languages. (R7, R8) *Check: patient pages show no status or error.*
 - [x] **T7 English and Hindi check** - correct old text that says data stays on one device, update `docs/hindi-review.md`. (R10) *Check: both files have the same keys.*
-- [ ] **T8 README** - setup steps, how it works, no-login limitation, the two keys in Vercel, and old text that says data stays on one device.
+- [x] **T8 README** - setup steps, how it works, no-login limitation, the two keys in Vercel, and old text that says data stays on one device.
 
 ## Validate
 - [ ] `npm run lint`, `npm run build` and all tests pass
