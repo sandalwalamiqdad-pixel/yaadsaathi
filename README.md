@@ -1,77 +1,115 @@
-# YaadSaathi
+<div align="center">
+
+<img src="docs/readme/banner.svg" alt="YaadSaathi, your calm memory companion. An older man sits with his daughter as petals float past." width="100%">
 
 **A calm memory companion for people with early-stage Alzheimer's in India, and for the family who care for them.**
 
-*Yaad* means memory and *Saathi* means companion. Our symbol is the forget-me-not, a flower linked with dementia and remembering.
+[![Live now](https://img.shields.io/badge/LIVE%20NOW-1F63B0?style=for-the-badge&logo=vercel&logoColor=white)](https://yaadsaathi.vercel.app)
+<!-- VIDEO: when the video is ready, add its button here -->
 
-**Live site:** https://yaadsaathi.vercel.app/
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-1C7A4B)](LICENSE)
+![Tests: 326 passing](https://img.shields.io/badge/tests-326%20passing-1C7A4B)
+![Languages: English and Hindi](https://img.shields.io/badge/languages-English%20%7C%20Hindi-B5500B)
+![Login: not needed](https://img.shields.io/badge/login-not%20needed-6A45B0)
+[![Last commit](https://img.shields.io/github/last-commit/sandalwalamiqdad-pixel/yaadsaathi?color=A3336B)](https://github.com/sandalwalamiqdad-pixel/yaadsaathi/commits/main)
 
-> YaadSaathi is a student prototype. It does not diagnose or treat any illness.
+</div>
 
-## Who it is for
+## 📌 Overview
 
-- **A person with early-stage Alzheimer's**, who may want to check what day it is, what comes next, or who someone is.
-- **A family caregiver**, who sets up the routine, family, songs and contacts.
+*Yaad* means memory and *Saathi* means companion. YaadSaathi helps a person with early-stage Alzheimer's see what day it is, what comes next and who their family is, on one calm website. The family sets it up, and the person never has to log in or type.
 
-## How it helps
+> [!NOTE]
+> YaadSaathi is a student prototype, made for the IRYS Prove & Build hackathon. It does not diagnose or treat any illness. Please use only made-up details.
 
-| Everyday problem | What YaadSaathi does |
-|---|---|
-| "What day is it?" | **Today** shows the weekday, date and part of day in large text. |
-| "What should I do now?" | **Today** and **My Day** show the next routine, with "I did this" and "Undo". |
-| "Did I already do it?" | Finished routines turn green and show the real time they were done. |
-| "Who is this person?" | **My Family** shows a picture, name, relation and a kind note. |
-| "I have a question." | The **question helper** answers from saved family data. If it is not sure, it says so and offers a call button. |
-| "Reading is tiring." | **Read aloud** speaks the page, only when it is tapped. |
-| "I want something familiar." | **Music** opens songs chosen by the family. |
-| "I need help" or "I am lost." | **Help** has large call buttons, and the **Lost card** can be shown, printed or shared on WhatsApp. |
-| "How is the day going?" (caregiver) | **For caregivers** shows how many routines are done today. With **Connect phones**, it also shows what was tapped on the other phone. |
-| "They need a reminder." (caregiver) | Routines can be added to the phone calendar, or sent as a kind WhatsApp message. |
+<div align="center"><img src="docs/readme/tour.gif" alt="A tour of the app: the day, I did this, who is Asha, Hindi, and the AI draft" width="100%"></div>
 
-## Screenshots
+## 🌟 Key Features
 
-| Today | My Day | My Family |
-|---|---|---|
-| ![Today page with the date, a family drawing and the next routine](docs/screenshots/today.png) | ![My Day page with one finished routine and the next one](docs/screenshots/my-day.png) | ![My Family page with the question helper answering who Asha is](docs/screenshots/my-family.png) |
+- 🌞 **Know the Day:** the day, date and part of day in large words
+- ✅ **"I Did This":** one big button, which turns green and shows the time
+- 👨‍👩‍👧 **My Family:** a picture, name, relation and a kind note for each person
+- 💬 **Question Helper:** answers "Who is Asha?" from what the family saved, and never answers medicine questions
+- ✨ **Easy Setup with AI:** one message becomes a draft of the routine and family
+- 📱 **Connect Phones:** a caregiver can see on their own phone what is done
+- ⏰ **Reminders:** through the phone's calendar or a kind WhatsApp message
+- 🆘 **Help and Lost Card:** large call buttons, and a card that asks for help in English and Hindi
+- 🔊 **Read Aloud:** speaks the page when it is tapped
+- 🎵 **Music:** opens songs that the family chose
+- 🌏 **English and Hindi:** change with one tap
 
-| Help | Lost card | For caregivers |
-|---|---|---|
-| ![Help page with call buttons and helplines](docs/screenshots/help.png) | ![Lost card asking for help, with a demo phone number](docs/screenshots/lost-card.png) | ![Caregiver page with today's summary and sections to edit](docs/screenshots/caregiver.png) |
+## ✨ Using Google Gemini, Safely
 
-All names and phone numbers for people in the demo are fake.
+Caregivers often have little time to set up an app. With YaadSaathi, they write or speak one message in English, Hindi or Hinglish, and Google Gemini prepares the setup for them to check.
 
-## Designed for memory problems
+<div align="center"><img src="docs/readme/ai-flow.svg" alt="The family writes one message, Gemini makes a draft with unclear details left empty, and the family fills them in and saves" width="100%"></div>
 
-- At most five main choices, always in the same place
-- Large text, clear contrast, and a word with every icon
-- No quizzes, scores, pop-ups, autoplay or decorative animation
-- Kind words: the app never says "wrong", "failed" or "you forgot"
-- English and Hindi, with a switch at the bottom of every page
-- Works with a keyboard and has labels for screen readers
+### 🧠 AI Writes, a Person Decides
 
-## How the question helper works
+Nothing from the AI is saved until the caregiver checks it and taps **Add selected**. The person with Alzheimer's never sees the AI.
 
-There is no AI in it. It is one plain function, `src/lib/answer.js`:
+### 🔍 Made Not to Guess
 
-1. Questions with medicine words always get "Please ask your family or your doctor."
-2. It answers only if it knows every word in the question, using saved family data.
-3. Otherwise it says "I am not sure. Let us ask your family."
+If the time or relation is not clear, it stays empty with "Please check". "My sister Asha" may be the patient's daughter, so the caregiver fills that in.
 
-It understands simple questions in English and Hindi, with the same rules for both.
+### 💊 Careful With Medicine
 
-We chose this because a wrong guess could confuse or harm someone.
+Medicine names and doses are removed from every draft. The app only says "Morning medicine".
 
-## How easy setup with AI works
+### 🔐 Private Key, Clear Consent
 
-It is optional and only on the caregiver page.
+The AI key stays on the server. Nothing is sent to Google before the caregiver reads what is shared and agrees.
 
-1. The caregiver reads what is sent to Google and agrees. Nothing is sent before that.
-2. They write or speak one message in English, Hindi or Hinglish. `api/easy-setup.js` on Vercel sends it to Google's Gemini and checks every field of the reply.
-3. They correct the draft and tick what to keep. Only **Add selected** saves it. Unclear details stay empty with "Please check".
+## 🖼️ Snippets
 
-To set it up, add `GEMINI_API_KEY` in Vercel under **Settings > Environment Variables** and deploy again. Never give it a `VITE_` name. `GEMINI_MODEL` is optional. The AI does not run with `npm run dev`.
+![Home page with the day, the date and what to do now](docs/screenshots/wide-today.png)
+*Home: the day, and what to do now*
 
-## How connecting phones works
+![My Day with breakfast done and morning medicine next](docs/screenshots/wide-my-day.png)
+*My Day: what is done, and what comes next*
+
+![My Family with the question helper answering who Asha is](docs/screenshots/wide-my-family.png)
+*My Family: who everyone is, with the question helper*
+
+![Caregiver page with today's progress and easy setup with AI](docs/screenshots/wide-caregiver.png)
+*For caregivers: today's progress, and Easy setup with AI*
+
+| Music | Lost card | AI draft |
+|:---:|:---:|:---:|
+| ![Music page with four songs](docs/screenshots/music.png) | ![Lost card asking for help in English and Hindi](docs/screenshots/lost-card.png) | ![A sample AI draft with empty details to check](docs/screenshots/easy-setup.png) |
+
+*All names and phone numbers are fake. The AI pictures show a sample draft.*
+
+## 🛠️ Tech Stack
+
+### Frontend
+| ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB) | ![React Router](https://img.shields.io/badge/React%20Router-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white) | ![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white) | ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black) | ![CSS](https://img.shields.io/badge/CSS-1572B6?style=for-the-badge&logo=css&logoColor=white) |
+|:---:|:---:|:---:|:---:|:---:|
+
+### Backend and Database
+| ![Supabase](https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white) | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white) | ![Vercel Functions](https://img.shields.io/badge/Vercel%20Functions-000000?style=for-the-badge&logo=vercel&logoColor=white) |
+|:---:|:---:|:---:|
+
+### API Used
+| ![Google Gemini](https://img.shields.io/badge/Google%20Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white) |
+|:---:|
+
+### Testing
+| ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white) | ![Testing Library](https://img.shields.io/badge/Testing%20Library-E33332?style=for-the-badge&logo=testinglibrary&logoColor=white) | ![Oxlint](https://img.shields.io/badge/Oxlint-2A6DB8?style=for-the-badge) |
+|:---:|:---:|:---:|
+
+### Tools and Deployment
+| ![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white) | ![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white) | ![Claude](https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=claude&logoColor=white) |
+|:---:|:---:|:---:|
+
+**Built with the help of AI coding tools, including Claude.** I chose the problem and the features, reviewed the plans and tested the site. The plans are in [specs](specs), and the photos are listed in [photo credits](docs/photo-credits.md).
+
+## 🏗️ Architecture of YaadSaathi
+
+![Architecture: the frontend saves on the phone first, uses Supabase only if phones are connected, and calls Google Gemini through a Vercel function only after the caregiver agrees](docs/readme/architecture.svg)
+
+<details>
+<summary><b>How connecting phones works</b></summary>
 
 It is optional. Without it, everything works on one phone.
 
@@ -92,7 +130,24 @@ Pages -> storage.js -> localStorage   (always saved on the phone first)
 
 The plan is in [specs/001-connect-phones](specs/001-connect-phones): what we build, how, and the checks for each step.
 
-## Run it on your computer
+</details>
+
+<details>
+<summary><b>How the question helper works, without AI</b></summary>
+
+There is no AI in it. It is one plain function, `src/lib/answer.js`:
+
+1. Questions with medicine words always get "Please ask your family or your doctor."
+2. It answers only if it knows every word in the question, using saved family data.
+3. Otherwise it says "I am not sure. Let us ask your family."
+
+It understands simple questions in English and Hindi, with the same rules for both.
+
+We chose this because a wrong guess could confuse or harm someone.
+
+</details>
+
+## 🚀 Getting Started
 
 You need [Node.js](https://nodejs.org) (this was built with version 26).
 
@@ -105,7 +160,10 @@ npm run dev
 
 Then open the link it shows, usually http://localhost:5173.
 
-## Set up connecting phones (optional)
+The main site works without any keys. These two parts are optional.
+
+<details>
+<summary><strong>Set up connecting phones (Supabase)</strong></summary>
 
 1. Make a free project at [supabase.com](https://supabase.com).
 2. Open **SQL Editor > New query**, paste all of [supabase/schema.sql](supabase/schema.sql) and press **Run**.
@@ -114,21 +172,28 @@ Then open the link it shows, usually http://localhost:5173.
 
 `.env.local` is ignored by git. For a website on Vercel, add the same two names, `VITE_SUPABASE_URL` and `VITE_SUPABASE_KEY`, under **Settings > Environment Variables**, then deploy again.
 
-## Test it
+</details>
 
-```
-npm test
-npm run lint
-npm run build
-```
+<details>
+<summary><strong>Set up easy setup with AI (Gemini)</strong></summary>
 
-The tests cover dates, saving, the daily reset, the question helper, links, phone reminders, both languages, connecting phones (offline, retry, wrong link and delete) and the main page steps. They use a pretend database, never the real one.
+1. Get a key from [Google AI Studio](https://aistudio.google.com/apikey).
+2. In Vercel, open **Settings > Environment Variables**, add it as `GEMINI_API_KEY` and deploy again.
 
-## Built with
+Never give the key a `VITE_` name, because that would make it public. `GEMINI_MODEL` is optional. The AI does not run with `npm run dev`.
 
-React, React Router, Vite and plain CSS. Connecting phones uses Supabase (PostgreSQL). Tests use Vitest and React Testing Library. The drawings and icons are original SVG files.
+</details>
 
-## Privacy and safety
+**Run the checks:** `npm test`, `npm run lint` and `npm run build`. The tests use a pretend database and a pretend AI reply, never the real ones.
+
+## 💙 Designed for Memory Problems
+
+- At most five main choices, always in the same place
+- Large text, clear contrast, and a word with every icon
+- No quizzes, scores, pop-ups or autoplay in the app, and almost no movement: only a soft fade to green after "I did this"
+- Kind words: the app never says "wrong", "failed" or "you forgot"
+
+## 🔒 Privacy and Safety
 
 - Data stays in the browser on that device, unless the caregiver agrees to connect phones.
 - After connecting, names, routines, songs, contacts and what is done are also saved online in Supabase, until someone taps **Delete online data**.
@@ -139,7 +204,8 @@ React, React Router, Vite and plain CSS. Connecting phones uses Supabase (Postgr
 - The app gives no medicine names, doses or medical advice.
 - The demo phone number never dials. **112 and the helplines are real numbers.**
 
-## Known limits
+<details>
+<summary><b>Known limits</b></summary>
 
 - Only English and Hindi. A Hindi speaker still has to check the Hindi text ([list](docs/hindi-review.md)).
 - Words typed by the family are not translated.
@@ -153,17 +219,27 @@ React, React Router, Vite and plain CSS. Connecting phones uses Supabase (Postgr
 - Clearing the browser's data deletes everything that was added on that phone, and disconnects it.
 - It has not been tested in a medical study.
 
-## Next steps
+</details>
 
-- More Indian languages
-- Login, so that sharing between phones does not depend on a private link
-- Voice notes from family
+## 🌱 How We Plan to Reach Families
 
-## Feedback from real people
+This is a plan. It has not happened yet.
+
+1. **First:** ask 5 to 10 families we know to try it, using made-up details.
+2. **Next:** show it to caregiver groups and senior centres, and learn what they need.
+3. **Later:** ask memory clinics and dementia organisations for advice before any wider use.
+
+**How we will know it helps:** can a person find what to do next, and a family member's name, without being told how?
+
+**Coming next:** a full Hindi check, more Indian languages, a login for families, and voice notes.
+
+## 💬 Feedback From Real People
 
 <!-- Add only real feedback here: who tried it (no private details), what they said, and what you changed. -->
 _To be added after people have tried it._
 
-## Licence
+## 📄 Licence
 
 [MIT](LICENSE)
+
+<div align="center"><img src="docs/readme/footer.svg" alt="Made with care for families in India" width="100%"></div>
