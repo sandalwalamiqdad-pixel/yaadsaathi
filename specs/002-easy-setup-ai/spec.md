@@ -24,7 +24,7 @@ Only the caregiver. The person with Alzheimer's never sees this feature.
 | R5 | The draft has routines (time, task) and family (name, relation, short note): at most 10 of each. |
 | R6 | Every field can be edited. Every row starts unticked. Nothing is saved before "Add selected". |
 | R7 | Existing routines and family are never changed or removed. New ones are only added. |
-| R8 | Missing or unclear details stay empty with "Please check". They are never guessed: "at 8" without morning or evening has no time. |
+| R8 | Missing or unclear details stay empty with "Please check". They are never guessed: "at 8" without morning or evening has no time. A relation is only the relation to the patient: "meri behen Asha" has no relation. |
 | R9 | Medicine names, doses and health details are left out. A medicine is only "Morning medicine", "Evening medicine" and so on. No medical advice. |
 | R10 | If the AI fails, is too slow or the limit is reached, the text stays and the page says "Please add it by hand". |
 | R11 | The secret key stays on the server. The message and the reply are never logged. |

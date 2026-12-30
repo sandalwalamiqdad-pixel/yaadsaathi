@@ -1,6 +1,6 @@
 // "Easy setup with AI". This runs on Vercel, not in the browser, so the secret
 // key stays here. It never logs anything, because messages are private.
-import { cleanDraft, KINDS, MAX_MESSAGE, PARTS } from '../src/lib/draft.js'
+import { checkRelations, cleanDraft, KINDS, MAX_MESSAGE, PARTS } from '../src/lib/draft.js'
 
 const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/interactions'
 const DEFAULT_MODEL = 'gemini-3.5-flash-lite'
@@ -26,8 +26,12 @@ Rules:
 - For any medicine use kind "medicine" and task "". Never write a medicine name, dose or amount.
 - Leave out illnesses, symptoms, test results and every other health detail.
 - Never give advice.
-- "family" is only people the message names or describes as family. "relation" is their relation to the person being cared for, like "Daughter". If that is unclear, use "".
-- "note" is one short, kind fact from the message, or "".
+- "family" is only people the message names or describes as family. Do not list the patient, who is the person being cared for.
+- "relation" is what this person is to the patient, never what they are to the writer. "Asha is his daughter" or "Asha unki beti hai" gives "Daughter".
+- "my sister", "meri behen" or "mera bhai" is a relation to the writer. Then "relation_to" is "writer" and "relation" is "". Never work out the relation to the patient from it.
+- "relation_to" is "patient" only if the message clearly says the relation to the patient, "writer" if it is to the writer, or else "unknown".
+- "relation_words" is the exact words from the message that give the relation, with the word that says whose relation it is, like "his daughter", "unki beti" or "Papa ki beti". Copy them without any change. If there are none, use "".
+- "note" is one short, kind fact from the message, or "". Do not write any relation in it.
 - Leave out phone numbers and addresses.
 - At most 10 routines and 10 family members. If there are none, use empty lists.`
 
@@ -46,7 +50,13 @@ const SCHEMA = {
       part: { type: 'string', enum: [...PARTS, 'unknown'] },
       task: text,
     }),
-    family: listOf({ name: text, relation: text, note: text }),
+    family: listOf({
+      name: text,
+      relation_words: text,
+      relation_to: { type: 'string', enum: ['patient', 'writer', 'unknown'] },
+      relation: text,
+      note: text,
+    }),
   },
   required: ['routines', 'family'],
 }
@@ -75,7 +85,7 @@ export default async function handler(request, response) {
   try {
     const reply = await askGemini(key, message, body.language === 'hi' ? 'Hindi' : 'English')
     if (reply.error) return problem(reply.error === 'too_many' ? 429 : 502, reply.error)
-    return response.status(200).json(cleanDraft(reply.draft))
+    return response.status(200).json(cleanDraft(checkRelations(reply.draft, message)))
   } catch (error) {
     // Only a short code goes out, never the details of the error.
     return error?.name === 'TimeoutError' ? problem(504, 'too_slow') : problem(502, 'ai_failed')

@@ -41,7 +41,7 @@ Errors send back only a short code, like `google_503`, never Google's error text
 **Limit of the limit:** the count is kept in the function's memory. Vercel can run several copies or restart them, so it is only basic protection. The `Origin` check can also be faked outside a browser. A stronger rule can be added later in Vercel's Firewall; the free plan allows one rate limit rule.
 
 ## Checking the reply
-The AI is asked for: `routines: [{ kind, time, part, task }]` and `family: [{ name, relation, note }]`. `kind` is food, medicine, walk or other. `part` is the part of the day, so "morning medicine" without a clock time still gets the right words. The page language is sent too, so the draft is in that language.
+The AI is asked for: `routines: [{ kind, time, part, task }]` and `family: [{ name, relation_words, relation_to, relation, note }]`. `kind` is food, medicine, walk or other. `part` is the part of the day, so "morning medicine" without a clock time still gets the right words. The page language is sent too, so the draft is in that language.
 
 | Part | Check |
 |---|---|
@@ -50,6 +50,7 @@ The AI is asked for: `routines: [{ kind, time, part, task }]` and `family: [{ na
 | `time` | Must be `HH:MM` from 00:00 to 23:59, or it becomes empty |
 | Medicine | If `kind` is medicine, or `hasMedicineWord()` finds a medicine word, our code throws away the AI's words. It writes "Morning / Afternoon / Evening / Night medicine", or only "Medicine" if neither the time nor the part of the day is known |
 | Name, relation, note | Emptied if it has a medicine word |
+| Relation | Must be to the patient, not to the writer ("meri behen"). The AI copies the exact words it used. Our code keeps the relation only if those words are in the message, have a word like "his", "unki" or "Papa ki", and no word like "my" or "meri". Otherwise it is empty |
 | Empty rows | Removed |
 
 The server checks the reply and the browser checks it again with the same file, `src/lib/draft.js`.
@@ -67,7 +68,7 @@ A closed `Section` card above the Routines list, after "Connect phones", with th
 - Rows are added to the newest saved lists from `loadData()`, not to the translated lists on the page. So existing items stay exactly as they are.
 - `kind` chooses the picture that a routine already needs (clock, food, medicine, walk). Family starts with "First letter of the name". Both can be changed later with Edit.
 - If phones are connected, added rows are shared like any other caregiver change.
-- Added rows leave the draft, so they cannot be added twice.
+- Added rows leave the draft, so they cannot be added twice. If rows remain, the page says so and offers "Close". If none remain, the empty message box comes back.
 - The browser stops waiting after 25 seconds. The text stays in the box after every error.
 
 **Mic:** the browser's own speech recognition, in Hindi or English like the page. Some browsers, such as Chrome, send the sound to their own online service, so a short note beside the button says this.

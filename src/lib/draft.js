@@ -70,6 +70,31 @@ export function cleanDraft(reply) {
   }
 }
 
+// "my", "meri" and so on: the relation is to the writer, not to the patient.
+const WRITER_WORDS = /^(my|mine|our|ours|mer[aie]|h[au]mar[aie]|(मे|हमा)र(ा|ी|े))$/
+// "his", "unki", "Papa ki", "Papa's" and so on. ("Papa's" is read as "papa" and "s".)
+const PATIENT_WORDS = /^(his|her|their|of|s|k[aie]|(un|us|in|is)k[aie]|(उन|उस|इन|इस)?(का|की|के))$/
+
+// The AI must copy the words that give the relation. It is kept only if they are
+// really in the message, point to the patient, and do not say "my". Otherwise it
+// becomes empty, so the caregiver sees "Please check".
+function isPatientRelation({ relation_to: relationTo, relation_words: relationWords }, message) {
+  if (relationTo !== 'patient' || typeof relationWords !== 'string') return false
+  const words = getWords(relationWords)
+  return (
+    ` ${getWords(message).join(' ')} `.includes(` ${words.join(' ')} `) &&
+    words.some((word) => PATIENT_WORDS.test(word)) &&
+    !words.some((word) => WRITER_WORDS.test(word))
+  )
+}
+
+// Used on the server, because only the server has the message and the full reply.
+export function checkRelations(reply, message) {
+  const family = getObjects(reply?.family).map((person) =>
+    isPatientRelation(person, message) ? person : { ...person, relation: '' })
+  return { ...reply, family }
+}
+
 function getPart({ time, part }) {
   if (!time) return part
   const hour = Number(time.slice(0, 2))
