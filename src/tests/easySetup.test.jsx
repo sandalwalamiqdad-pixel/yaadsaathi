@@ -114,11 +114,51 @@ test('saves only the ticked rows, only after "Add selected", and keeps the old o
 
   // The added rows are gone from the draft, the others are still there.
   expect(screen.getAllByRole('checkbox')).toHaveLength(2)
-  expect(screen.getByText('Saved.')).toBeTruthy()
+  expect(screen.getByText('Saved. You can add the rest or close this.')).toBeTruthy()
+  expect(screen.queryByText(/Nothing is saved yet/)).toBe(null)
 
   openPage('/day')
   expect(screen.getByText('Walk in the park')).toBeTruthy()
   expect(screen.queryByText('Lunch')).toBe(null)
+})
+
+test('after adding every row, the empty message box comes back', async () => {
+  await openDraft()
+  expect(screen.getByText(/Nothing is saved yet/)).toBeTruthy()
+  for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
+  fireEvent.change(row('Add routine 2').getByLabelText('Time'), { target: { value: '18:00' } })
+  fireEvent.change(row('Add family member 1').getByLabelText('Relation'), { target: { value: 'Sister' } })
+  click('Add selected')
+
+  expect(screen.getByLabelText('Your message').value).toBe('')
+  expect(screen.queryByRole('heading', { name: 'Check the draft' })).toBe(null)
+  expect(screen.getByText('Saved.')).toBeTruthy()
+  expect(loadData().routines).toHaveLength(demoData.routines.length + 3)
+})
+
+test('"Close" after adding some rows gives an empty box, and the next draft starts fresh', async () => {
+  await openDraft()
+  tick('Add routine 1')
+  click('Add selected')
+  // Changing a row that is left must not bring back "Nothing is saved yet."
+  tick('Add routine 3')
+  expect(screen.queryByText(/Nothing is saved yet/)).toBe(null)
+  click('Close')
+  expect(screen.getByLabelText('Your message').value).toBe('')
+  expect(loadData().routines).toHaveLength(demoData.routines.length + 1)
+
+  fireEvent.change(screen.getByLabelText('Your message'), { target: { value: MESSAGE } })
+  click('Make a draft')
+  expect(await screen.findByText(/Nothing is saved yet/)).toBeTruthy()
+  expect(screen.getByRole('button', { name: 'Back to my message' })).toBeTruthy()
+})
+
+test('the Relation box has its own hint in the draft, not in the Family list', async () => {
+  const hint = 'Their relation to the person, for example: Daughter'
+  await openDraft()
+  expect(row('Add family member 1').getByText(hint)).toBeTruthy()
+  click('Add family member')
+  expect(screen.getAllByText(hint)).toHaveLength(1)
 })
 
 test('asks to tick something first', async () => {

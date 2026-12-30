@@ -16,6 +16,8 @@ export default function EasySetup({ onAdd }) {
   const [isWaiting, setIsWaiting] = useState(false)
   // null, or the rows of the draft
   const [rows, setRows] = useState(null)
+  // True when some rows of this draft were already added
+  const [hasAdded, setHasAdded] = useState(false)
   const [message, setMessage] = useState('')
   const [errorKey, setErrorKey] = useState('')
   const headingRef = useRef(null)
@@ -41,18 +43,22 @@ export default function EasySetup({ onAdd }) {
   // The button that was used is gone now, so keyboard focus goes to the heading.
   function closeDraft() {
     setRows(null)
+    setHasAdded(false)
     headingRef.current.focus()
   }
 
   function add(ticked) {
     const now = Date.now()
-    setMessage(onAdd({ routines: getItems(ticked, 'routines', now), family: getItems(ticked, 'family', now) }))
+    const result = onAdd({ routines: getItems(ticked, 'routines', now), family: getItems(ticked, 'family', now) })
     // Added rows leave the draft, so they cannot be added twice.
     const left = rows.filter((row) => !ticked.includes(row))
     if (left.length > 0) {
+      setMessage(result === t('saved') ? t('easySavedRest') : result)
+      setHasAdded(true)
       setRows(left)
       headingRef.current.focus()
     } else {
+      setMessage(result)
       setText('')
       closeDraft()
     }
@@ -64,6 +70,7 @@ export default function EasySetup({ onAdd }) {
       return (
         <Draft
           rows={rows}
+          hasAdded={hasAdded}
           onChange={(newRows) => {
             setMessage('')
             setRows(newRows)
@@ -71,6 +78,8 @@ export default function EasySetup({ onAdd }) {
           onAdd={add}
           onBack={() => {
             setMessage('')
+            // Some of this message was added already, so start again with an empty box.
+            if (hasAdded) setText('')
             closeDraft()
           }}
         />
@@ -154,7 +163,7 @@ function MessageForm({ text, setText, isWaiting, onSubmit }) {
   )
 }
 
-function Draft({ rows, onChange, onAdd, onBack }) {
+function Draft({ rows, hasAdded, onChange, onAdd, onBack }) {
   const { t } = useLanguage()
   const [errorKey, setErrorKey] = useState('')
   const formRef = useRef(null)
@@ -164,7 +173,10 @@ function Draft({ rows, onChange, onAdd, onBack }) {
 
   // The same boxes as in the lists below, but without the picture.
   const sections = getCaregiverSections(t)
-  const getFields = (row) => sections.find(({ key }) => key === row.list).fields.filter((field) => !field.options)
+  const getFields = (row) =>
+    sections.find(({ key }) => key === row.list).fields
+      .filter((field) => !field.options)
+      .map((field) => (field.name === 'relation' ? { ...field, hint: t('easyRelationHint') } : field))
   const isMissing = (row, field) => Boolean(field.required) && row.values[field.name].trim() === ''
 
   function changeRow(row, changes) {
@@ -190,7 +202,7 @@ function Draft({ rows, onChange, onAdd, onBack }) {
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate>
       <h3 ref={titleRef} tabIndex={-1}>{t('easyCheck')}</h3>
-      <p>{t('easyCheckText')}</p>
+      <p>{t('easyCheckText')} {!hasAdded && t('easyNothingSaved')}</p>
       {rows.map((row) => {
         const label = t(row.list === 'routines' ? 'easyTickRoutine' : 'easyTickPerson', { number: row.number })
         return (
@@ -219,7 +231,7 @@ function Draft({ rows, onChange, onAdd, onBack }) {
       <div role="alert">{errorKey && <p className="field-error">{t(errorKey)}</p>}</div>
       <div className="small-buttons">
         <button type="submit" className="button">{t('easyAdd')}</button>
-        <button type="button" className="button button-outline" onClick={onBack}>{t('easyBack')}</button>
+        <button type="button" className="button button-outline" onClick={onBack}>{t(hasAdded ? 'easyClose' : 'easyBack')}</button>
       </div>
     </form>
   )

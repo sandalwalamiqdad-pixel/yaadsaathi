@@ -173,6 +173,21 @@ test('even if the AI obeys a bad message, only safe values come out', async () =
   })
 })
 
+test('a relation to the writer is left out, a relation to the patient stays', async () => {
+  const person = (name, relation, relation_to, relation_words) => ({ name, relation, relation_to, relation_words, note: '' })
+  fetch.mockImplementation(async () => geminiReply(JSON.stringify({
+    routines: [],
+    family: [person('Asha', 'Sister', 'patient', 'meri behen'), person('Rohan', 'Grandson', 'patient', 'unka pota')],
+  })))
+  const { body } = await send({ body: { message: 'Papa ko meri behen Asha chai deti hai. Rohan unka pota hai.' } })
+  expect(body.family).toEqual([
+    { name: 'Asha', relation: '', note: '' },
+    { name: 'Rohan', relation: 'Grandson', note: '' },
+  ])
+  const sent = JSON.parse(fetch.mock.calls[0][1].body)
+  expect(sent.system_instruction).toContain('never what they are to the writer')
+})
+
 test('vercel.json sends pages to index.html, but not /api', () => {
   const [{ source, destination }] = JSON.parse(readFileSync('vercel.json', 'utf8')).rewrites
   const matches = (path) => new RegExp(`^${source}$`).test(path)

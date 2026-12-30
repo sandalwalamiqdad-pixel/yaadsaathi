@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { getTranslator } from '../i18n/translate.js'
-import { cleanDraft, getItems, getRows } from '../lib/draft.js'
+import { checkRelations, cleanDraft, getItems, getRows } from '../lib/draft.js'
 
 const t = getTranslator('en')
 const routine = (changes) => ({ kind: 'other', time: '08:00', part: '', task: 'Read', ...changes })
@@ -83,4 +83,45 @@ test('makes items like the ones on the caregiver page', () => {
   expect(getItems(rows, 'family', 5)).toEqual([
     { id: 'family-5-0', name: 'Asha', relation: 'Daughter', note: '', photo: '' },
   ])
+})
+
+// What is left of a relation after the check.
+const getRelation = (message, relation_words, relation = 'Daughter', relation_to = 'patient') =>
+  checkRelations({ family: [{ name: 'Asha', relation, relation_to, relation_words, note: '' }] }, message).family[0].relation
+
+test.each([
+  ['Asha is his daughter.', 'his daughter'],
+  ["Asha is Papa's daughter", "Papa's daughter"],
+  ['Asha is the daughter of Papa', 'daughter of Papa'],
+  ['Papa subah nashta karte hain. Asha unki beti hai.', 'unki beti'],
+  ['Asha Papa ki beti hai', 'Papa ki beti'],
+  ['Meri behen Asha unki beti hai', 'unki beti'],
+  ['आशा उनकी बेटी हैं।', 'उनकी बेटी'],
+  ['आशा पापा की बेटी हैं', 'पापा की बेटी'],
+])('keeps a relation to the patient (%s)', (message, words) => {
+  expect(getRelation(message, words)).toBe('Daughter')
+})
+
+test.each([
+  ['Papa ko meri behen Asha chai deti hai', 'meri behen'],
+  ['Papa ko meri behen Asha chai deti hai', 'behen'], // the AI left out "meri"
+  ['Papa ko meri behen Asha chai deti hai', 'unki behen'], // not in the message
+  ['Mera bhai Rohan aata hai', 'Mera bhai'],
+  ['Hamari behen Asha', 'Hamari behen'],
+  ['Humari behen Asha', 'Humari behen'],
+  ['Asha is my sister', 'my sister'],
+  ["Asha is my father's daughter", "my father's daughter"],
+  ['मेरी बहन आशा', 'मेरी बहन'],
+  ['मेरे भाई रोहन', 'मेरे भाई'],
+  ['हमारी बहन आशा', 'हमारी बहन'],
+  ['Asha, sister', 'sister'],
+  ['Asha comes', ''],
+  ['Asha comes', undefined],
+])('leaves out a relation that is not clearly to the patient (%s: %s)', (message, words) => {
+  expect(getRelation(message, words, 'Sister')).toBe('')
+})
+
+test.each(['writer', 'unknown', undefined])('leaves out a relation that the AI marks as "%s"', (relationTo) => {
+  // A default value would hide undefined, so it is sent as null.
+  expect(getRelation('Asha is his daughter', 'his daughter', 'Daughter', relationTo ?? null)).toBe('')
 })
