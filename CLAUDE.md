@@ -42,6 +42,8 @@ npx vitest run src/tests/answer.test.js -t "medicine"   # tests matching a name
 
 **Question helper.** `src/lib/answer.js` is a plain function with no AI. The order matters: medicine words are checked first and always give the refusal. After that, any word that is not in the known-word lists (English, or Hindi through `HINDI_WORDS`), or in a matching person's name or relation, gives "I am not sure" with a call button. Adding a word to `SMALL_WORDS` or `HINDI_WORDS` makes the helper answer more questions, so add tests for questions that must still be refused.
 
+**Easy setup with AI.** Only on the caregiver page: `EasySetup.jsx` -> `src/lib/easySetup.js` -> `api/easy-setup.js` (a Vercel function, the only place that reads `GEMINI_API_KEY`) -> Gemini. `src/lib/draft.js` checks the reply on the server and again in the browser. The AI's words for a medicine are always thrown away and replaced by "Morning medicine" or similar. Nothing is saved before "Add selected", and rows are added to `loadData()`, not to the translated lists. Never log the message or the reply. `vercel.json` must keep `/api/` out of the rewrite. See `specs/002-easy-setup-ai/`.
+
 **Phone reminders.** `src/lib/reminders.js` makes the Google Calendar link, the `.ics` file and the WhatsApp message. Calendar times have no time zone on purpose, so they follow the phone's own clock. A Google Calendar link cannot set an alert, so the setup guide asks the caregiver to check it. The app itself never sends notifications, and an "always-on mode" is deliberately not wanted.
 
 **Contacts.** `contacts[0]` is the main contact, used by Help, the lost card and the question helper. The demo number `00000 00000` must never dial; `CallButton` shows a message instead.

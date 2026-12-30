@@ -12,7 +12,7 @@ const helps = [
 ]
 
 // These must stay true. If saving or connecting changes, change them too.
-const dataFacts = ['aboutDataPhone', 'aboutDataOnline', 'aboutDataLink', 'aboutDataPrototype']
+const dataFacts = ['aboutDataPhone', 'aboutDataOnline', 'aboutDataAI', 'aboutDataLink', 'aboutDataPrototype']
 
 export default function About() {
   const { t } = useLanguage()

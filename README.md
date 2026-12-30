@@ -61,6 +61,16 @@ It understands simple questions in English and Hindi, with the same rules for bo
 
 We chose this because a wrong guess could confuse or harm someone.
 
+## How easy setup with AI works
+
+It is optional and only on the caregiver page.
+
+1. The caregiver reads what is sent to Google and agrees. Nothing is sent before that.
+2. They write or speak one message in English, Hindi or Hinglish. `api/easy-setup.js` on Vercel sends it to Google's Gemini and checks every field of the reply.
+3. They correct the draft and tick what to keep. Only **Add selected** saves it. Unclear details stay empty with "Please check".
+
+To set it up, add `GEMINI_API_KEY` in Vercel under **Settings > Environment Variables** and deploy again. Never give it a `VITE_` name. `GEMINI_MODEL` is optional. The AI does not run with `npm run dev`.
+
 ## How connecting phones works
 
 It is optional. Without it, everything works on one phone.
@@ -123,6 +133,7 @@ React, React Router, Vite and plain CSS. Connecting phones uses Supabase (Postgr
 - Data stays in the browser on that device, unless the caregiver agrees to connect phones.
 - After connecting, names, routines, songs, contacts and what is done are also saved online in Supabase, until someone taps **Delete online data**.
 - **The private link works like a key.** Anyone who has it can see and change that family's data. Sharing it on WhatsApp also leaves it in that chat, and the browser's own history may remember it.
+- If the caregiver agrees to use **Easy setup with AI**, the message is sent to Google's AI service. On the free plan, Google may use it to improve its products and people may read it. YaadSaathi does not save or log it. If they use the mic, the browser may send the sound to its own online service.
 - Sharing on WhatsApp, adding to Google Calendar, opening a song or calling happens only when someone taps. Those services then receive what is shared.
 - There is **no login**, so anyone using the device can see and change the data. Please use only made-up names and numbers, and do not enter real personal or health details.
 - The app gives no medicine names, doses or medical advice.
@@ -137,6 +148,7 @@ React, React Router, Vite and plain CSS. Connecting phones uses Supabase (Postgr
 - Without a login, a lost or shared link cannot be changed. The caregiver has to delete the online data and connect again.
 - If every connected phone is disconnected and the link is lost, the online data can be deleted only in Supabase.
 - YaadSaathi does not send alerts by itself. Alerts come from the phone's calendar, and changing a routine does not change a calendar reminder.
+- AI can misunderstand a message, so the caregiver has to check the draft. The limit on AI requests is only basic protection.
 - Read aloud depends on the voices in the browser. In Hindi the button is hidden if there is no Hindi voice.
 - Clearing the browser's data deletes everything that was added on that phone, and disconnects it.
 - It has not been tested in a medical study.
