@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import ConfirmBox from '../components/ConfirmBox.jsx'
 import ConnectPhones from '../components/ConnectPhones.jsx'
+import EasySetup from '../components/EasySetup.jsx'
 import ItemForm from '../components/ItemForm.jsx'
 import LanguageSwitch from '../components/LanguageSwitch.jsx'
 import ListEditor from '../components/ListEditor.jsx'
@@ -33,6 +34,16 @@ export default function Caregiver() {
     return isSaved ? doneMessage : t('notSaved')
   }
 
+  // Adds the ticked rows of the AI draft. It starts from the saved lists, not from
+  // the translated ones, so everything that is already there stays as it is.
+  function addFromDraft({ routines, family }) {
+    const saved = loadData()
+    const changes = {}
+    if (routines.length > 0) changes.routines = [...saved.routines, ...routines]
+    if (family.length > 0) changes.family = [...saved.family, ...family]
+    return change(changes, t('saved'))
+  }
+
   function reset() {
     const isSaved = resetData()
     setData(loadData())
@@ -52,6 +63,8 @@ export default function Caregiver() {
       </Section>
 
       <ConnectPhones />
+
+      <EasySetup onAdd={addFromDraft} />
 
       {/* A language change also rebuilds the forms, so no old words stay on the page. */}
       <div className="caregiver-sections" key={`${language}-${resetCount}`}>

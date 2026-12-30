@@ -64,7 +64,7 @@ export default function ItemForm({ title, fields, item, onSave, onCancel }) {
   )
 }
 
-function Field({ field, id, value, error, onChange }) {
+export function Field({ field, id, value, error, onChange }) {
   const inputProps = {
     id,
     name: field.name,

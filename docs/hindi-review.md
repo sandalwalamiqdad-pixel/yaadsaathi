@@ -217,150 +217,188 @@ To correct a sentence, change it in `src/i18n/hi.js`.
 | 147 | Could not delete the online data. Please check the internet and try again. | ऑनलाइन जानकारी नहीं हट पाई। कृपया इंटरनेट देखें और फिर कोशिश करें। | |
 | 148 | This would also change the other phone. Please disconnect this phone first, under "Connect phones". | इससे दूसरे फ़ोन की जानकारी भी बदल जाएगी। कृपया पहले "फ़ोन जोड़ें" में जाकर इस फ़ोन को अलग करें। | |
 
+## Easy setup with AI
+
+| No. | English | Hindi | Correct? |
+|---|---|---|---|
+| 149 | Easy setup with AI | AI से आसान शुरुआत | |
+| 150 | Write one message, get a draft | एक संदेश लिखें, ड्राफ़्ट पाएँ | |
+| 151 | Write about the day and the family in your own words. AI makes a draft. You check it and choose what to add. | दिन के काम और परिवार के बारे में अपने शब्दों में लिखें। AI एक ड्राफ़्ट बनाएगा। आप उसे जाँचें और चुनें कि क्या जोड़ना है। | |
+| 152 | Your text is sent to Google's AI service. Google may use it to improve its products, and people at Google may read it. It is sent only after you agree and tap "Make a draft". | आपका लिखा हुआ Google की AI सेवा को भेजा जाता है। Google इसका उपयोग अपने प्रोडक्ट बेहतर बनाने के लिए कर सकता है और Google के लोग इसे पढ़ सकते हैं। यह तभी भेजा जाता है, जब आप सहमत हों और "ड्राफ़्ट बनाएँ" दबाएँ। | |
+| 153 | Please use only made-up details. Do not write real names, medicine names or health details. | कृपया सिर्फ़ बनावटी जानकारी लिखें। असली नाम, दवा का नाम या सेहत की जानकारी न लिखें। | |
+| 154 | I agree, continue | मैं सहमत हूँ, आगे बढ़ें | |
+| 155 | Your message | आपका संदेश | |
+| 156 | Example: Breakfast at 8 in the morning. Walk at 5 in the evening. Asha is his daughter. | उदाहरण: सुबह 8 बजे नाश्ता। शाम 5 बजे सैर। आशा उनकी बेटी हैं। | |
+| 157 | {count} of {max} characters | {max} में से {count} अक्षर | |
+| 158 | Speak | बोलकर लिखें | |
+| 159 | Stop | रोकें | |
+| 160 | If you speak, your browser may send the sound to its own online service. | बोलने पर आपका ब्राउज़र आवाज़ को अपनी ऑनलाइन सेवा पर भेज सकता है। | |
+| 161 | Could not hear you. Please try again or type. | आवाज़ सुनाई नहीं दी। कृपया फिर कोशिश करें या टाइप करें। | |
+| 162 | Make a draft | ड्राफ़्ट बनाएँ | |
+| 163 | Making the draft... | ड्राफ़्ट बन रहा है... | |
+| 164 | Please write a message first. | कृपया पहले संदेश लिखें। | |
+| 165 | The AI could not help now. Your text is still here. Please add it by hand. | AI अभी मदद नहीं कर पाया। आपका लिखा हुआ यहीं है। कृपया इसे खुद जोड़ें। | |
+| 166 | No routines or family were found in the message. Please add it by hand. | संदेश में कोई काम या परिवार का सदस्य नहीं मिला। कृपया इसे खुद जोड़ें। | |
+| 167 | Check the draft | ड्राफ़्ट जाँचें | |
+| 168 | AI can make mistakes. Correct what you need and tick what to keep. Nothing is saved yet. | AI से गलती हो सकती है। जो ज़रूरी हो उसे ठीक करें और जो रखना है उस पर निशान लगाएँ। अभी कुछ सेव नहीं हुआ है। | |
+| 169 | Add routine {number} | काम {number} जोड़ें | |
+| 170 | Add family member {number} | सदस्य {number} जोड़ें | |
+| 171 | Please check | कृपया जाँचें | |
+| 172 | Please tick what you want to add. | कृपया जो जोड़ना है उस पर निशान लगाएँ। | |
+| 173 | Please fill in the empty boxes of the ticked items. | जिन पर निशान है, कृपया उनके खाली बॉक्स भरें। | |
+| 174 | Add selected | चुने हुए जोड़ें | |
+| 175 | Back to my message | मेरे संदेश पर वापस | |
+| 176 | Morning medicine | सुबह की दवा | |
+| 177 | Afternoon medicine | दोपहर की दवा | |
+| 178 | Evening medicine | शाम की दवा | |
+| 179 | Night medicine | रात की दवा | |
+| 180 | Medicine | दवा | |
+
 ## Opening the private link on the other phone
 
 | No. | English | Hindi | Correct? |
 |---|---|---|---|
-| 149 | Connect this phone | यह फ़ोन जोड़ें | |
-| 150 | Opening the link. Please wait a moment. | लिंक खुल रहा है। कृपया थोड़ा रुकें। | |
-| 151 | This phone already has other information. Replace it with the information from the link? | इस फ़ोन में पहले से दूसरी जानकारी है। क्या उसकी जगह लिंक वाली जानकारी रखनी है? | |
-| 152 | Replace | बदलें | |
-| 153 | Please check the internet and try again. | कृपया इंटरनेट देखें और फिर कोशिश करें। | |
-| 154 | Try again | फिर कोशिश करें | |
-| 155 | This link does not work. Please ask your family for a new one. | यह लिंक काम नहीं कर रहा है। कृपया अपने परिवार से नया लिंक माँगें। | |
-| 156 | Please open the link from your family again. | कृपया अपने परिवार का भेजा हुआ लिंक फिर से खोलें। | |
-| 157 | This browser cannot remember the link. Please open the link in another browser. | यह ब्राउज़र लिंक याद नहीं रख सकता। कृपया लिंक को दूसरे ब्राउज़र में खोलें। | |
+| 181 | Connect this phone | यह फ़ोन जोड़ें | |
+| 182 | Opening the link. Please wait a moment. | लिंक खुल रहा है। कृपया थोड़ा रुकें। | |
+| 183 | This phone already has other information. Replace it with the information from the link? | इस फ़ोन में पहले से दूसरी जानकारी है। क्या उसकी जगह लिंक वाली जानकारी रखनी है? | |
+| 184 | Replace | बदलें | |
+| 185 | Please check the internet and try again. | कृपया इंटरनेट देखें और फिर कोशिश करें। | |
+| 186 | Try again | फिर कोशिश करें | |
+| 187 | This link does not work. Please ask your family for a new one. | यह लिंक काम नहीं कर रहा है। कृपया अपने परिवार से नया लिंक माँगें। | |
+| 188 | Please open the link from your family again. | कृपया अपने परिवार का भेजा हुआ लिंक फिर से खोलें। | |
+| 189 | This browser cannot remember the link. Please open the link in another browser. | यह ब्राउज़र लिंक याद नहीं रख सकता। कृपया लिंक को दूसरे ब्राउज़र में खोलें। | |
 
 ## The lists on the caregiver page
 
 | No. | English | Hindi | Correct? |
 |---|---|---|---|
-| 158 | Routines | रोज़ के काम | |
-| 159 | Add routine | काम जोड़ें | |
-| 160 | No routines yet. | अभी कोई काम नहीं जोड़ा गया है। | |
-| 161 | Changing a routine here does not change its calendar reminder. | यहाँ काम बदलने से कैलेंडर का रिमाइंडर नहीं बदलता। | |
-| 162 | What to do | क्या करना है | |
-| 163 | Please write what to do. | कृपया लिखें कि क्या करना है। | |
-| 164 | Do not add medicine names or doses. | दवा का नाम या मात्रा न लिखें। | |
-| 165 | Time | समय | |
-| 166 | Please choose a time. | कृपया समय चुनें। | |
-| 167 | Picture | चित्र | |
-| 168 | Clock | घड़ी | |
-| 169 | Food | खाना | |
-| 170 | Medicine | दवा | |
-| 171 | Walk | सैर | |
-| 172 | First letter | नाम का पहला अक्षर | |
-| 173 | Drawing of a woman | महिला का चित्र | |
-| 174 | Drawing of a boy | लड़के का चित्र | |
-| 175 | Family | परिवार | |
-| 176 | Add family member | परिवार का सदस्य जोड़ें | |
-| 177 | No family members yet. | अभी परिवार का कोई सदस्य नहीं जोड़ा गया है। | |
-| 178 | Name | नाम | |
-| 179 | Please write a name. | कृपया नाम लिखें। | |
-| 180 | Relation | रिश्ता | |
-| 181 | Please write the relation, like Daughter. | कृपया रिश्ता लिखें, जैसे बेटी। | |
-| 182 | Kind note (optional) | प्यार भरी बात (ज़रूरी नहीं) | |
-| 183 | Example: Visits every Sunday | उदाहरण: हर रविवार मिलने आती हैं | |
-| 184 | Songs | गाने | |
-| 185 | Add song | गाना जोड़ें | |
-| 186 | No songs yet. | अभी कोई गाना नहीं जोड़ा गया है। | |
-| 187 | Song link added | गाने का लिंक जुड़ा है | |
-| 188 | No link yet | अभी लिंक नहीं है | |
-| 189 | Song name | गाने का नाम | |
-| 190 | Please write the song name. | कृपया गाने का नाम लिखें। | |
-| 191 | Song link (optional) | गाने का लिंक (ज़रूरी नहीं) | |
-| 192 | Copy it from YouTube or another music website. | इसे YouTube या संगीत की किसी और वेबसाइट से कॉपी करें। | |
-| 193 | Please use a full web link that starts with https:// | कृपया पूरा वेब लिंक लिखें, जो https:// से शुरू हो। | |
-| 194 | Contacts | संपर्क | |
-| 195 | Add contact | संपर्क जोड़ें | |
-| 196 | No contacts yet. Add one so the Call button works. | अभी कोई संपर्क नहीं है। फ़ोन वाले बटन के लिए एक संपर्क जोड़ें। | |
-| 197 | The first contact is the one on the Call button. | फ़ोन वाले बटन पर पहला संपर्क दिखता है। | |
-| 198 | Phone number | फ़ोन नंबर | |
-| 199 | Please write a phone number. | कृपया फ़ोन नंबर लिखें। | |
-| 200 | Please write a phone number using digits, like 00000 00000. | कृपया फ़ोन नंबर अंकों में लिखें, जैसे 00000 00000। | |
+| 190 | Routines | रोज़ के काम | |
+| 191 | Add routine | काम जोड़ें | |
+| 192 | No routines yet. | अभी कोई काम नहीं जोड़ा गया है। | |
+| 193 | Changing a routine here does not change its calendar reminder. | यहाँ काम बदलने से कैलेंडर का रिमाइंडर नहीं बदलता। | |
+| 194 | What to do | क्या करना है | |
+| 195 | Please write what to do. | कृपया लिखें कि क्या करना है। | |
+| 196 | Do not add medicine names or doses. | दवा का नाम या मात्रा न लिखें। | |
+| 197 | Time | समय | |
+| 198 | Please choose a time. | कृपया समय चुनें। | |
+| 199 | Picture | चित्र | |
+| 200 | Clock | घड़ी | |
+| 201 | Food | खाना | |
+| 202 | Medicine | दवा | |
+| 203 | Walk | सैर | |
+| 204 | First letter | नाम का पहला अक्षर | |
+| 205 | Drawing of a woman | महिला का चित्र | |
+| 206 | Drawing of a boy | लड़के का चित्र | |
+| 207 | Family | परिवार | |
+| 208 | Add family member | परिवार का सदस्य जोड़ें | |
+| 209 | No family members yet. | अभी परिवार का कोई सदस्य नहीं जोड़ा गया है। | |
+| 210 | Name | नाम | |
+| 211 | Please write a name. | कृपया नाम लिखें। | |
+| 212 | Relation | रिश्ता | |
+| 213 | Please write the relation, like Daughter. | कृपया रिश्ता लिखें, जैसे बेटी। | |
+| 214 | Kind note (optional) | प्यार भरी बात (ज़रूरी नहीं) | |
+| 215 | Example: Visits every Sunday | उदाहरण: हर रविवार मिलने आती हैं | |
+| 216 | Songs | गाने | |
+| 217 | Add song | गाना जोड़ें | |
+| 218 | No songs yet. | अभी कोई गाना नहीं जोड़ा गया है। | |
+| 219 | Song link added | गाने का लिंक जुड़ा है | |
+| 220 | No link yet | अभी लिंक नहीं है | |
+| 221 | Song name | गाने का नाम | |
+| 222 | Please write the song name. | कृपया गाने का नाम लिखें। | |
+| 223 | Song link (optional) | गाने का लिंक (ज़रूरी नहीं) | |
+| 224 | Copy it from YouTube or another music website. | इसे YouTube या संगीत की किसी और वेबसाइट से कॉपी करें। | |
+| 225 | Please use a full web link that starts with https:// | कृपया पूरा वेब लिंक लिखें, जो https:// से शुरू हो। | |
+| 226 | Contacts | संपर्क | |
+| 227 | Add contact | संपर्क जोड़ें | |
+| 228 | No contacts yet. Add one so the Call button works. | अभी कोई संपर्क नहीं है। फ़ोन वाले बटन के लिए एक संपर्क जोड़ें। | |
+| 229 | The first contact is the one on the Call button. | फ़ोन वाले बटन पर पहला संपर्क दिखता है। | |
+| 230 | Phone number | फ़ोन नंबर | |
+| 231 | Please write a phone number. | कृपया फ़ोन नंबर लिखें। | |
+| 232 | Please write a phone number using digits, like 00000 00000. | कृपया फ़ोन नंबर अंकों में लिखें, जैसे 00000 00000। | |
 
 ## Phone reminders
 
 | No. | English | Hindi | Correct? |
 |---|---|---|---|
-| 201 | Phone reminders | फ़ोन रिमाइंडर | |
-| 202 | Calendar and WhatsApp | कैलेंडर और WhatsApp | |
-| 203 | How to set up | कैसे लगाएँ | |
-| 204 | Open this page on the person's phone. | यह पेज उस व्यक्ति के फ़ोन पर खोलें, जिन्हें रिमाइंडर चाहिए। | |
-| 205 | Tap "Add to phone calendar" for each routine, then save it in the calendar. | हर काम के लिए "फ़ोन कैलेंडर में जोड़ें" दबाएँ, फिर उसे कैलेंडर में सेव करें। | |
-| 206 | In the calendar, check that the time is right and the alert is on. Make sure the sound is loud enough. | कैलेंडर में देख लें कि समय सही है और अलर्ट चालू है। आवाज़ इतनी रखें कि ठीक से सुनाई दे। | |
-| 207 | In the browser menu, choose "Add to Home screen" so YaadSaathi is easy to open. | ब्राउज़र के मेन्यू में "होम स्क्रीन पर जोड़ें" चुनें, ताकि YaadSaathi आसानी से खुले। | |
-| 208 | Changing or deleting a routine here does not change the calendar reminder. Please change it in the calendar too. | यहाँ काम बदलने या हटाने से कैलेंडर का रिमाइंडर नहीं बदलता। कृपया कैलेंडर में भी बदलें। | |
-| 209 | Add a routine first, then set its reminder here. | पहले कोई काम जोड़ें, फिर यहाँ उसका रिमाइंडर लगाएँ। | |
-| 210 | "Calendar file" is for other calendars, like the one on an iPhone. This page knows what was marked as done here and on connected phones. | "कैलेंडर फ़ाइल" दूसरे कैलेंडर के लिए है, जैसे iPhone का कैलेंडर। यह पेज वही काम पूरे दिखाता है जो यहाँ या जुड़े हुए फ़ोन पर पूरे किए गए हैं। | |
-| 211 | Add to phone calendar | फ़ोन कैलेंडर में जोड़ें | |
-| 212 | Calendar file (.ics) | कैलेंडर फ़ाइल (.ics) | |
-| 213 | Send reminder on WhatsApp | WhatsApp पर रिमाइंडर भेजें | |
-| 214 | A gentle reminder from YaadSaathi. Open your day: {link} | YaadSaathi की ओर से एक प्यार भरा रिमाइंडर। अपना दिन देखें: {link} | |
-| 215 | Hello {name}. This is a gentle reminder for today: {title}, {time}. You can see your day here: {link} With love from your family. | नमस्ते {name}। आज के लिए एक प्यार भरा रिमाइंडर: {title}, {time}। अपना दिन यहाँ देखें: {link} आपके परिवार की ओर से ढेर सारा प्यार। | |
+| 233 | Phone reminders | फ़ोन रिमाइंडर | |
+| 234 | Calendar and WhatsApp | कैलेंडर और WhatsApp | |
+| 235 | How to set up | कैसे लगाएँ | |
+| 236 | Open this page on the person's phone. | यह पेज उस व्यक्ति के फ़ोन पर खोलें, जिन्हें रिमाइंडर चाहिए। | |
+| 237 | Tap "Add to phone calendar" for each routine, then save it in the calendar. | हर काम के लिए "फ़ोन कैलेंडर में जोड़ें" दबाएँ, फिर उसे कैलेंडर में सेव करें। | |
+| 238 | In the calendar, check that the time is right and the alert is on. Make sure the sound is loud enough. | कैलेंडर में देख लें कि समय सही है और अलर्ट चालू है। आवाज़ इतनी रखें कि ठीक से सुनाई दे। | |
+| 239 | In the browser menu, choose "Add to Home screen" so YaadSaathi is easy to open. | ब्राउज़र के मेन्यू में "होम स्क्रीन पर जोड़ें" चुनें, ताकि YaadSaathi आसानी से खुले। | |
+| 240 | Changing or deleting a routine here does not change the calendar reminder. Please change it in the calendar too. | यहाँ काम बदलने या हटाने से कैलेंडर का रिमाइंडर नहीं बदलता। कृपया कैलेंडर में भी बदलें। | |
+| 241 | Add a routine first, then set its reminder here. | पहले कोई काम जोड़ें, फिर यहाँ उसका रिमाइंडर लगाएँ। | |
+| 242 | "Calendar file" is for other calendars, like the one on an iPhone. This page knows what was marked as done here and on connected phones. | "कैलेंडर फ़ाइल" दूसरे कैलेंडर के लिए है, जैसे iPhone का कैलेंडर। यह पेज वही काम पूरे दिखाता है जो यहाँ या जुड़े हुए फ़ोन पर पूरे किए गए हैं। | |
+| 243 | Add to phone calendar | फ़ोन कैलेंडर में जोड़ें | |
+| 244 | Calendar file (.ics) | कैलेंडर फ़ाइल (.ics) | |
+| 245 | Send reminder on WhatsApp | WhatsApp पर रिमाइंडर भेजें | |
+| 246 | A gentle reminder from YaadSaathi. Open your day: {link} | YaadSaathi की ओर से एक प्यार भरा रिमाइंडर। अपना दिन देखें: {link} | |
+| 247 | Hello {name}. This is a gentle reminder for today: {title}, {time}. You can see your day here: {link} With love from your family. | नमस्ते {name}। आज के लिए एक प्यार भरा रिमाइंडर: {title}, {time}। अपना दिन यहाँ देखें: {link} आपके परिवार की ओर से ढेर सारा प्यार। | |
 
 ## Caregiver support
 
 | No. | English | Hindi | Correct? |
 |---|---|---|---|
-| 216 | Caregiver support | देखभाल करने वालों के लिए सहारा | |
-| 217 | You are doing important work. These small things may help. | आपका काम बहुत ज़रूरी है। ये छोटी बातें मदद कर सकती हैं। | |
+| 248 | Caregiver support | देखभाल करने वालों के लिए सहारा | |
+| 249 | You are doing important work. These small things may help. | आपका काम बहुत ज़रूरी है। ये छोटी बातें मदद कर सकती हैं। | |
 | 217a | Two people holding hands (describes the photo for screen readers) | एक-दूसरे का हाथ थामे दो लोग | |
-| 218 | Speak calmly | शांति से बात करें | |
-| 219 | Use short sentences and share one idea at a time. Give them time to answer. | छोटे वाक्य बोलें और एक बार में एक ही बात कहें। जवाब देने के लिए समय दें। | |
-| 220 | Offer simple choices | आसान विकल्प दें | |
-| 221 | "Tea or milk?" is easier to answer than "What would you like?" | "आपको क्या चाहिए?" से आसान सवाल है "चाय या दूध?" | |
-| 222 | Do not quiz or argue | परीक्षा न लें, बहस न करें | |
-| 223 | Try not to ask "Do you remember?" If they are upset, listen first, then gently talk about something pleasant. | "आपको याद है?" पूछने से बचें। अगर वे परेशान हों, तो पहले उनकी बात सुनें, फिर प्यार से किसी अच्छी बात पर चर्चा करें। | |
-| 224 | Keep a routine | रोज़ का एक नियम रखें | |
-| 225 | Meals, walks and rest at the same time each day can make the day feel familiar. | हर दिन एक ही समय पर खाना, सैर और आराम करने से दिन जाना-पहचाना लग सकता है। | |
-| 226 | Rest and ask for help | आराम करें और मदद माँगें | |
-| 227 | Caring for someone is hard work. Share tasks with family and friends, and take breaks. You matter too. | किसी की देखभाल करना मेहनत का काम है। परिवार और दोस्तों के साथ काम बाँटें और बीच-बीच में आराम करें। आपका ध्यान रखना भी ज़रूरी है। | |
-| 228 | For questions about health or medicine, please ask a doctor. | सेहत या दवा से जुड़े सवालों के लिए कृपया डॉक्टर से पूछें। | |
+| 250 | Speak calmly | शांति से बात करें | |
+| 251 | Use short sentences and share one idea at a time. Give them time to answer. | छोटे वाक्य बोलें और एक बार में एक ही बात कहें। जवाब देने के लिए समय दें। | |
+| 252 | Offer simple choices | आसान विकल्प दें | |
+| 253 | "Tea or milk?" is easier to answer than "What would you like?" | "आपको क्या चाहिए?" से आसान सवाल है "चाय या दूध?" | |
+| 254 | Do not quiz or argue | परीक्षा न लें, बहस न करें | |
+| 255 | Try not to ask "Do you remember?" If they are upset, listen first, then gently talk about something pleasant. | "आपको याद है?" पूछने से बचें। अगर वे परेशान हों, तो पहले उनकी बात सुनें, फिर प्यार से किसी अच्छी बात पर चर्चा करें। | |
+| 256 | Keep a routine | रोज़ का एक नियम रखें | |
+| 257 | Meals, walks and rest at the same time each day can make the day feel familiar. | हर दिन एक ही समय पर खाना, सैर और आराम करने से दिन जाना-पहचाना लग सकता है। | |
+| 258 | Rest and ask for help | आराम करें और मदद माँगें | |
+| 259 | Caring for someone is hard work. Share tasks with family and friends, and take breaks. You matter too. | किसी की देखभाल करना मेहनत का काम है। परिवार और दोस्तों के साथ काम बाँटें और बीच-बीच में आराम करें। आपका ध्यान रखना भी ज़रूरी है। | |
+| 260 | For questions about health or medicine, please ask a doctor. | सेहत या दवा से जुड़े सवालों के लिए कृपया डॉक्टर से पूछें। | |
 
 ## About page
 
 | No. | English | Hindi | Correct? |
 |---|---|---|---|
-| 243 | About YaadSaathi | YaadSaathi के बारे में | |
-| 244 | YaadSaathi means memory companion. It helps people with early-stage Alzheimer's follow their day, and supports the family who care for them. | YaadSaathi यानी यादों का साथी। यह शुरुआती अल्ज़ाइमर वाले लोगों को दिन के काम समझने में मदद करता है और उनकी देखभाल करने वाले परिवार का साथ देता है। | |
-| 245 | Two glasses of chai with rusk (describes the photo for screen readers) | रस्क के साथ दो गिलास चाय | |
-| 246 | Why we made it | हमने इसे क्यों बनाया | |
-| 247 | In India, most people with memory problems are cared for at home by their family, often with little support. We wanted to make something simple that makes the day a little easier for both of them. | भारत में याददाश्त की परेशानी वाले ज़्यादातर लोगों की देखभाल घर पर परिवार ही करता है, और अक्सर उन्हें कम सहारा मिलता है। हम कुछ ऐसा आसान बनाना चाहते थे, जिससे दोनों का दिन थोड़ा आसान हो जाए। | |
-| 248 | How it helps | यह कैसे मदद करता है | |
-| 249 | Know the day | आज का दिन जानें | |
-| 250 | Follow your routine | अपने रोज़ के काम करें | |
-| 251 | Know your family | अपने परिवार को जानें | |
-| 252 | Get help | मदद पाएँ | |
-| 253 | Your information | आपकी जानकारी | |
-| 254 | It is saved on your phone. | यह आपके फ़ोन पर सेव होती है। | |
-| 255 | YaadSaathi saves it online only if you choose "Connect phones". | YaadSaathi इसे ऑनलाइन तभी सेव करता है, जब आप "फ़ोन जोड़ें" चुनें। | |
-| 256 | Anyone with your private link can see and change it. | जिनके पास आपका निजी लिंक है, वे इसे देख और बदल सकते हैं। | |
-| 257 | This is a prototype without a login. Please use made-up details. | यह एक नमूना है और इसमें लॉगिन नहीं है। कृपया बनावटी जानकारी लिखें। | |
-| 258 | What YaadSaathi cannot do | YaadSaathi क्या नहीं कर सकता | |
-| 259 | It does not diagnose, treat or slow any illness, or improve memory. It does not replace a doctor or a caregiver. In an emergency, call 112. | यह किसी बीमारी की जाँच या इलाज नहीं करता, उसे धीमा नहीं करता और याददाश्त बेहतर नहीं करता। यह डॉक्टर या देखभाल करने वाले व्यक्ति की जगह नहीं ले सकता। आपातकाल में 112 पर फ़ोन करें। | |
-| 260 | Who made it | इसे किसने बनाया | |
-| 261 | Made by Miqdad, a first-year B.Tech student, for the IRYS Prove & Build hackathon. | इसे मिक़दाद (बी.टेक, प्रथम वर्ष) ने IRYS Prove & Build हैकाथॉन के लिए बनाया है। | |
-| 262 | Go to Home | होम पर जाएँ | |
+| 261 | About YaadSaathi | YaadSaathi के बारे में | |
+| 262 | YaadSaathi means memory companion. It helps people with early-stage Alzheimer's follow their day, and supports the family who care for them. | YaadSaathi यानी यादों का साथी। यह शुरुआती अल्ज़ाइमर वाले लोगों को दिन के काम समझने में मदद करता है और उनकी देखभाल करने वाले परिवार का साथ देता है। | |
+| 263 | Two glasses of chai with rusk (describes the photo for screen readers) | रस्क के साथ दो गिलास चाय | |
+| 264 | Why we made it | हमने इसे क्यों बनाया | |
+| 265 | In India, most people with memory problems are cared for at home by their family, often with little support. We wanted to make something simple that makes the day a little easier for both of them. | भारत में याददाश्त की परेशानी वाले ज़्यादातर लोगों की देखभाल घर पर परिवार ही करता है, और अक्सर उन्हें कम सहारा मिलता है। हम कुछ ऐसा आसान बनाना चाहते थे, जिससे दोनों का दिन थोड़ा आसान हो जाए। | |
+| 266 | How it helps | यह कैसे मदद करता है | |
+| 267 | Know the day | आज का दिन जानें | |
+| 268 | Follow your routine | अपने रोज़ के काम करें | |
+| 269 | Know your family | अपने परिवार को जानें | |
+| 270 | Get help | मदद पाएँ | |
+| 271 | Your information | आपकी जानकारी | |
+| 272 | It is saved on your phone. | यह आपके फ़ोन पर सेव होती है। | |
+| 273 | YaadSaathi saves it online only if you choose "Connect phones". | YaadSaathi इसे ऑनलाइन तभी सेव करता है, जब आप "फ़ोन जोड़ें" चुनें। | |
+| 274 | If you agree to use "Easy setup with AI", your message is sent to Google's AI service. | अगर आप "AI से आसान शुरुआत" के लिए सहमत हों, तो आपका संदेश Google की AI सेवा को भेजा जाता है। | |
+| 275 | Anyone with your private link can see and change it. | जिनके पास आपका निजी लिंक है, वे इसे देख और बदल सकते हैं। | |
+| 276 | This is a prototype without a login. Please use made-up details. | यह एक नमूना है और इसमें लॉगिन नहीं है। कृपया बनावटी जानकारी लिखें। | |
+| 277 | What YaadSaathi cannot do | YaadSaathi क्या नहीं कर सकता | |
+| 278 | It does not diagnose, treat or slow any illness, or improve memory. It does not replace a doctor or a caregiver. In an emergency, call 112. | यह किसी बीमारी की जाँच या इलाज नहीं करता, उसे धीमा नहीं करता और याददाश्त बेहतर नहीं करता। यह डॉक्टर या देखभाल करने वाले व्यक्ति की जगह नहीं ले सकता। आपातकाल में 112 पर फ़ोन करें। | |
+| 279 | Who made it | इसे किसने बनाया | |
+| 280 | Made by Miqdad, a first-year B.Tech student, for the IRYS Prove & Build hackathon. | इसे मिक़दाद (बी.टेक, प्रथम वर्ष) ने IRYS Prove & Build हैकाथॉन के लिए बनाया है। | |
+| 281 | Go to Home | होम पर जाएँ | |
 
 ## The words in src/data/demoData.js. See src/i18n/demoText.js
 
 | No. | English | Hindi | Correct? |
 |---|---|---|---|
-| 229 | Demo Grandpa | डेमो दादाजी | |
-| 230 | Breakfast | नाश्ता | |
-| 231 | Morning medicine | सुबह की दवा | |
-| 232 | Evening walk | शाम की सैर | |
-| 233 | Asha | आशा | |
-| 234 | Daughter | बेटी | |
-| 235 | Visits every Sunday | हर रविवार मिलने आती हैं | |
-| 236 | Rohan | रोहन | |
-| 237 | Grandson | पोता | |
-| 238 | Loves playing cricket with you | आपके साथ क्रिकेट खेलना बहुत पसंद है | |
-| 239 | Morning bhajan | सुबह का भजन | |
-| 240 | Old film songs | पुराने फ़िल्मी गाने | |
-| 241 | Soft flute music | बाँसुरी की मधुर धुन | |
-| 242 | Family wedding songs | परिवार की शादी के गाने | |
+| 282 | Demo Grandpa | डेमो दादाजी | |
+| 283 | Breakfast | नाश्ता | |
+| 284 | Morning medicine | सुबह की दवा | |
+| 285 | Evening walk | शाम की सैर | |
+| 286 | Asha | आशा | |
+| 287 | Daughter | बेटी | |
+| 288 | Visits every Sunday | हर रविवार मिलने आती हैं | |
+| 289 | Rohan | रोहन | |
+| 290 | Grandson | पोता | |
+| 291 | Loves playing cricket with you | आपके साथ क्रिकेट खेलना बहुत पसंद है | |
+| 292 | Morning bhajan | सुबह का भजन | |
+| 293 | Old film songs | पुराने फ़िल्मी गाने | |
+| 294 | Soft flute music | बाँसुरी की मधुर धुन | |
+| 295 | Family wedding songs | परिवार की शादी के गाने | |
 
 ## Hindi words the question helper understands
 
