@@ -65,7 +65,7 @@ test('gives a clean draft and sends the message only as data', async () => {
   expect(url).not.toContain(KEY)
   expect(options.body).not.toContain(KEY)
   expect(options.headers['x-goog-api-key']).toBe(KEY)
-  expect(sent.model).toBe('gemini-3.8-flash')
+  expect(sent.model).toBe('gemini-3.5-flash-lite')
   expect(sent.store).toBe(false)
   expect(JSON.parse(sent.input)).toEqual({ caregiver_message: MESSAGE })
   expect(sent.system_instruction).not.toContain(MESSAGE)
@@ -136,6 +136,22 @@ test.each([
   expect(Object.keys(result.body)).toEqual(['error'])
   expect(JSON.stringify(result)).not.toContain(KEY)
   expect(JSON.stringify(result)).not.toContain(MESSAGE)
+})
+
+test('tries once more when Google is busy, but not when it refuses', async () => {
+  fetch.mockImplementationOnce(async () => ({ ok: false, status: 503 }))
+  expect((await send()).status).toBe(200)
+  expect(fetch).toHaveBeenCalledTimes(2)
+
+  fetch.mockClear()
+  fetch.mockImplementation(async () => ({ ok: false, status: 503 }))
+  expect((await send()).body).toEqual({ error: 'google_503' })
+  expect(fetch).toHaveBeenCalledTimes(2)
+
+  fetch.mockClear()
+  fetch.mockImplementation(async () => ({ ok: false, status: 400 }))
+  expect((await send()).body).toEqual({ error: 'google_400' })
+  expect(fetch).toHaveBeenCalledTimes(1)
 })
 
 test('stops waiting for the AI after 15 seconds', async () => {

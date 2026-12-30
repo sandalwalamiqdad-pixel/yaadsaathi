@@ -13,10 +13,10 @@ The AI can only suggest text. It cannot save anything.
 ## AI service (Google's official docs, read on 30 December 2026)
 | Choice | Reason |
 |---|---|
-| Model `gemini-3.8-flash`, can be changed with `GEMINI_MODEL` | Stable, "Free of charge" on the free tier, supports structured (JSON) output, no shutdown date announced |
+| Model `gemini-3.5-flash-lite`, can be changed with `GEMINI_MODEL` | Stable, "Free of charge" on the free tier, supports structured (JSON) output, no shutdown date announced. Google describes it as low-latency and good for simple data extraction. Changed on 30 December: with `gemini-3.8-flash` all 4 live tries failed or took over 15 seconds |
 | Interactions API, `POST https://generativelanguage.googleapis.com/v1beta/interactions` | Google's current API. The older `generateContent` is now called legacy |
 | `store: false` | Otherwise Google keeps each request for 1 day on the free tier. This does not stop Google from using free-tier text to improve its products |
-| `thinking_level: "low"` | The lowest level this model allows, so it is faster |
+| `thinking_level: "low"` | Little thinking, so it is fast. It also works if `GEMINI_MODEL` is `gemini-3.8-flash`, which does not allow "minimal" |
 | No extra library | `fetch` is enough |
 
 The key goes in the `x-goog-api-key` header, never in the address.
@@ -27,10 +27,10 @@ Google does not list the free limits for this model on its limits page. They are
 2. The message must be text of 1 to 600 characters.
 3. At most 5 requests in 10 minutes from one internet address.
 4. Send fixed rules as the system instruction, and the message separately as data. The AI has no tools.
-5. Stop waiting after 15 seconds. The function itself may run for 20 seconds at most.
+5. If Google is busy (a 5xx answer), try once more. Stop waiting after 15 seconds in all. The function itself may run for 20 seconds at most.
 6. Check the reply (below) and send back only the clean draft.
 
-Errors send back only a short code, never Google's error text. There is no `console` line in the function.
+Errors send back only a short code, like `google_503`, never Google's error text. There is no `console` line in the function.
 
 | Code | When |
 |---|---|
