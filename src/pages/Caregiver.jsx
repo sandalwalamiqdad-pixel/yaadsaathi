@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import ConfirmBox from '../components/ConfirmBox.jsx'
 import ConnectPhones from '../components/ConnectPhones.jsx'
 import EasySetup from '../components/EasySetup.jsx'
+import { GlobeIcon, PersonIcon, StartAgainIcon } from '../components/Icons.jsx'
 import ItemForm from '../components/ItemForm.jsx'
 import LanguageSwitch from '../components/LanguageSwitch.jsx'
 import ListEditor from '../components/ListEditor.jsx'
@@ -58,13 +59,13 @@ export default function Caregiver() {
 
       <TodaySummary routines={shown.routines} done={data.done} />
 
-      <Section title={t('language')} detail={language === 'hi' ? 'हिन्दी' : 'English'}>
+      <EasySetup onAdd={addFromDraft} />
+
+      <Section title={t('language')} detail={language === 'hi' ? 'हिन्दी' : 'English'} icon={<GlobeIcon />}>
         <LanguageSwitch />
       </Section>
 
       <ConnectPhones />
-
-      <EasySetup onAdd={addFromDraft} />
 
       {/* A language change also rebuilds the forms, so no old words stay on the page. */}
       <div className="caregiver-sections" key={`${language}-${resetCount}`}>
@@ -89,7 +90,7 @@ export default function Caregiver() {
 
       {/* A reset would replace the data on the other phone too. */}
       {isConnected ? (
-        <Section title={t('startAgain')} detail={t('resetDetail')}>
+        <Section title={t('startAgain')} detail={t('resetDetail')} icon={<StartAgainIcon />}>
           <p>{t('resetDisconnectFirst')}</p>
         </Section>
       ) : (
@@ -109,7 +110,7 @@ function PersonName({ data, onChange }) {
   ]
 
   return (
-    <Section title={t('personName')} detail={data.personName}>
+    <Section title={t('personName')} detail={data.personName} icon={<PersonIcon />}>
       <p className="save-message" role="status">{message}</p>
       <ItemForm
         key={data.personName === ownName ? 'own' : data.personName}
@@ -136,7 +137,7 @@ function ResetDemo({ onReset }) {
   }
 
   return (
-    <Section title={t('startAgain')} detail={t('resetDetail')} headingRef={headingRef}>
+    <Section title={t('startAgain')} detail={t('resetDetail')} icon={<StartAgainIcon />} headingRef={headingRef}>
       <p className="save-message" role="status">{message}</p>
       {isAsking ? (
         <ConfirmBox

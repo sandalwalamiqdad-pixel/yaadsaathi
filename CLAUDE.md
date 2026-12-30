@@ -52,7 +52,7 @@ npx vitest run src/tests/answer.test.js -t "medicine"   # tests matching a name
 
 ## Rules that are easy to break
 
-- Patient pages: at most 5 main choices, no pop-ups, quizzes, autoplay or decorative animation. Never write "wrong", "failed" or "you forgot". "Not done yet" appears only on the caregiver page.
+- Patient pages: at most 5 main choices, no pop-ups, quizzes, autoplay or decorative animation. The one exception is the 0.3 second fade after "I did this" (`.just-done`), which is off with `prefers-reduced-motion`. Never write "wrong", "failed" or "you forgot". "Not done yet" appears only on the caregiver page.
 - Text is never smaller than 20px (16px for menu words), buttons are at least 48px tall, text contrast is at least 4.5:1, and nothing scrolls sideways at 320, 390, 768 and 1366px.
 - Red (`--emergency`) is only for help and emergency, not for form errors or Delete.
 - Every icon has a word beside it. Use the artwork in `public/images/`; do not redraw it.

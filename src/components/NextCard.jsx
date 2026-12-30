@@ -15,6 +15,8 @@ export default function NextCard({ day }) {
   const { t } = useLanguage()
   const { now, routines, doneTimes, kind, lateMedicines, markDone, undo } = day
   const [tappedId, setTappedId] = useState(null)
+  // True from the tap until the short fade ends, so nothing fades when the page opens.
+  const [isJustDone, setIsJustDone] = useState(false)
 
   const tapped = routines.find(({ id }) =>
     id === tappedId && doneTimes[id] && getMinutesSince(doneTimes[id], now) < UNDO_MINUTES)
@@ -44,6 +46,7 @@ export default function NextCard({ day }) {
   const doneTime = doneTimes[routine.id]
 
   function handleClick() {
+    setIsJustDone(!doneTime)
     if (doneTime) {
       undo(routine.id)
     } else {
@@ -53,7 +56,10 @@ export default function NextCard({ day }) {
   }
 
   return (
-    <section className={doneTime ? 'card next-card next-card-done' : 'card next-card'}>
+    <section
+      className={`card next-card${doneTime ? ' next-card-done' : ''}${doneTime && isJustDone ? ' just-done' : ''}`}
+      onAnimationEnd={() => setIsJustDone(false)}
+    >
       <span className="card-icon">{doneTime ? <TickIcon /> : <RoutineIcon name={routine.icon} />}</span>
       <div>
         <h2>{doneTime ? t('done') : t(kind)}</h2>

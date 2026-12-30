@@ -6,6 +6,7 @@ import { stopConnection } from '../lib/storage.js'
 import { connectPhones, deleteOnlineData, NOT_SAVED } from '../lib/sync.js'
 import { useConnection } from '../lib/useConnection.js'
 import ConfirmBox from './ConfirmBox.jsx'
+import { PhonesIcon } from './Icons.jsx'
 import Section from './Section.jsx'
 
 // First explains what is saved online. Only after the caregiver agrees, it
@@ -106,7 +107,7 @@ export default function ConnectPhones() {
   }
 
   return (
-    <Section title={t('connectPhones')} detail={t(getStatusKey(connection))} headingRef={headingRef}>
+    <Section title={t('connectPhones')} detail={t(getStatusKey(connection))} icon={<PhonesIcon />} headingRef={headingRef}>
       <p className="save-message" role="status">{messageKey && t(messageKey)}</p>
       {connection ? renderConnected() : <Explanation isConnecting={step === 'connecting'} onAgree={agree} />}
       <div role="alert">{errorKey && <p className="field-error">{t(errorKey)}</p>}</div>

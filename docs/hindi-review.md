@@ -222,7 +222,7 @@ To correct a sentence, change it in `src/i18n/hi.js`.
 | No. | English | Hindi | Correct? |
 |---|---|---|---|
 | 149 | Easy setup with AI | AI से आसान शुरुआत | |
-| 150 | Write one message, get a draft | एक संदेश लिखें, ड्राफ़्ट पाएँ | |
+| 150 | Write one message. AI makes a draft. You check it. | एक संदेश लिखें। AI ड्राफ़्ट बनाएगा। आप उसे जाँचें। | |
 | 151 | Write about the day and the family in your own words. AI makes a draft. You check it and choose what to add. | दिन के काम और परिवार के बारे में अपने शब्दों में लिखें। AI एक ड्राफ़्ट बनाएगा। आप उसे जाँचें और चुनें कि क्या जोड़ना है। | |
 | 152 | Your text is sent to Google's AI service. Google may use it to improve its products, and people at Google may read it. It is sent only after you agree and tap "Make a draft". | आपका लिखा हुआ Google की AI सेवा को भेजा जाता है। Google इसका उपयोग अपने प्रोडक्ट बेहतर बनाने के लिए कर सकता है और Google के लोग इसे पढ़ सकते हैं। यह तभी भेजा जाता है, जब आप सहमत हों और "ड्राफ़्ट बनाएँ" दबाएँ। | |
 | 153 | Please use only made-up details. Do not write real names, medicine names or health details. | कृपया सिर्फ़ बनावटी जानकारी लिखें। असली नाम, दवा का नाम या सेहत की जानकारी न लिखें। | |

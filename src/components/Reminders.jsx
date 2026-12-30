@@ -3,6 +3,7 @@ import { formatTime, getDayKey, sortByTime } from '../lib/dates.js'
 import { getCalendarFileLink, getGoogleCalendarLink, getReminderLink } from '../lib/reminders.js'
 import { getDoneTimes } from '../lib/storage.js'
 import { useNow } from '../lib/useNow.js'
+import { BellIcon } from './Icons.jsx'
 import Section from './Section.jsx'
 
 // Phone reminders for each routine, with a short guide on how to set them up.
@@ -12,7 +13,7 @@ export default function Reminders({ routines, done, personName }) {
   const doneTimes = getDoneTimes(done, getDayKey(now))
 
   return (
-    <Section title={t('reminders')} detail={t('remindersDetail')}>
+    <Section title={t('reminders')} detail={t('remindersDetail')} icon={<BellIcon />}>
       <h3>{t('howToSetUp')}</h3>
       <ol className="steps">
         <li>{t('setUpStep1')}</li>
