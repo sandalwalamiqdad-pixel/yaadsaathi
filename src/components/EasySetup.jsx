@@ -4,6 +4,7 @@ import { useLanguage } from '../i18n/LanguageContext.js'
 import { getItems, getRows, MAX_MESSAGE } from '../lib/draft.js'
 import { getDraft } from '../lib/easySetup.js'
 import { useMic } from '../lib/useMic.js'
+import { PencilIcon } from './Icons.jsx'
 import { Field } from './ItemForm.jsx'
 import Section from './Section.jsx'
 
@@ -89,7 +90,7 @@ export default function EasySetup({ onAdd }) {
   }
 
   return (
-    <Section title={t('easySetup')} detail={t('easyDetail')} headingRef={headingRef}>
+    <Section title={t('easySetup')} detail={t('easyDetail')} icon={<PencilIcon />} look="easy" headingRef={headingRef}>
       <p className="save-message" role="status">{message}</p>
       {renderStep()}
       <div role="alert">{errorKey && !rows && <p className="field-error">{t(errorKey)}</p>}</div>

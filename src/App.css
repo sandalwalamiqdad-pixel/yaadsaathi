@@ -336,6 +336,16 @@
 /* Help is the only solid tile, so it is easy to find. */
 .tile-help { border-color: var(--emergency); color: #FFFFFF; background: var(--emergency); }
 
+/* After a tap on "I did this", the card turns green and the tick fades in, once.
+   This is the only animation. It is off when the device asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .just-done { animation: turn-green 0.3s ease-out; }
+  .just-done .card-icon { animation: fade-in 0.3s ease-out; }
+}
+
+@keyframes turn-green { from { border-color: #FFFFFF; background: var(--card); } }
+@keyframes fade-in { from { opacity: 0; } }
+
 /* My Day */
 .routine {
   display: grid;
@@ -436,6 +446,7 @@
   background: var(--music);
 }
 
+.song-name { flex: 1; min-width: 0; }
 .song-icon .icon { width: 28px; height: 28px; fill: currentColor; }
 
 /* Help: tall buttons with the icon on the left */
@@ -539,9 +550,10 @@
 }
 
 .section summary::-webkit-details-marker { display: none; }
-.section summary > div { min-width: 0; }
+.section summary > div { flex: 1; min-width: 0; }
+.section-icon { display: grid; flex: none; }
 .section summary .icon { width: 30px; height: 30px; color: var(--primary); }
-.section[open] summary .icon { transform: rotate(180deg); }
+.section[open] summary > .icon { transform: rotate(180deg); }
 .section-body { padding: 0 20px 20px; }
 .section-body > h3 { font-size: 22px; }
 
@@ -651,7 +663,10 @@
   text-align: left;
 }
 
-/* Easy setup with AI */
+/* Easy setup with AI. The boxes inside are white, so they show on the blue card. */
+.section-easy { border: 2px solid #B9D0EA; background: var(--primary-soft); }
+.section-easy .item-form { background: var(--card); }
+
 .field textarea {
   display: block;
   width: 100%;
@@ -723,8 +738,9 @@
   .tile { gap: 6px; min-height: 108px; padding: 10px 4px; font-size: 21px; }
   .tile .soft-icon { width: 54px; height: 54px; }
 
-  .song { min-height: 72px; padding: 10px 14px; font-size: 22px; }
+  .song { gap: 12px; min-height: 72px; padding: 10px 14px; font-size: 22px; }
   .song-icon { width: 48px; height: 48px; }
+  .song .soft-icon { width: 56px; height: 56px; border-radius: 18px; }
   .song-icon .icon { width: 22px; height: 22px; }
   .helplines a { min-height: 56px; padding: 8px 14px; }
   .question-row input { min-height: 48px; }
@@ -770,7 +786,7 @@
   .tile .soft-icon { width: 54px; height: 54px; }
   .routine-done { grid-template-columns: auto minmax(0, 1fr); }
   .routine.routine-done .button { grid-column: 2; }
-  .song { gap: 12px; padding: 12px; font-size: 20px; }
+  .song { gap: 8px; padding: 12px; font-size: 20px; }
   .member { gap: 12px; padding: 14px; }
   .portrait { width: 72px; height: 72px; }
 }

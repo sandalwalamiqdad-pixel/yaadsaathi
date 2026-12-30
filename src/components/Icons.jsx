@@ -99,6 +99,70 @@ export function StopIcon() {
   )
 }
 
+export function NoteIcon() {
+  return (
+    <Icon>
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+    </Icon>
+  )
+}
+
+export function BellIcon() {
+  return (
+    <Icon>
+      <path d="M5 17c1.5-2 2-4 2-7a5 5 0 0 1 10 0c0 3 .5 5 2 7zM10 21h4" />
+    </Icon>
+  )
+}
+
+export function GlobeIcon() {
+  return (
+    <Icon>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M2 12h20M12 2c5 5.5 5 14.5 0 20M12 2c-5 5.5-5 14.5 0 20" />
+    </Icon>
+  )
+}
+
+// Two phones side by side
+export function PhonesIcon() {
+  return (
+    <Icon>
+      <rect x="2" y="3" width="9" height="16" rx="2" />
+      <rect x="14" y="6" width="8" height="15" rx="2" />
+      <path d="M6 16h1M17.5 18h1" />
+    </Icon>
+  )
+}
+
+export function PersonIcon() {
+  return (
+    <Icon>
+      <circle cx="12" cy="7" r="4" />
+      <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+    </Icon>
+  )
+}
+
+export function StartAgainIcon() {
+  return (
+    <Icon>
+      <path d="M4 4v6h6M4.5 10a8.5 8.5 0 1 1-.5 5" />
+    </Icon>
+  )
+}
+
+// A pencil that writes a message
+export function PencilIcon() {
+  return (
+    <Icon>
+      <path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4M14 21h7" />
+    </Icon>
+  )
+}
+
 function FoodIcon() {
   return (
     <Icon>

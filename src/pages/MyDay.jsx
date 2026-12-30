@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { RoutineIcon, TickIcon } from '../components/Icons.jsx'
 import TitleBar from '../components/TitleBar.jsx'
 import { useLanguage } from '../i18n/LanguageContext.js'
@@ -49,11 +50,22 @@ function getDayText(routines, doneTimes, lateMedicines, t) {
 // solid button. A late medicine asks the person to check with their family.
 function RoutineItem({ routine, doneTime, isNext, isNow, isLateMedicine, onDone, onUndo }) {
   const { t } = useLanguage()
+  // True from the tap until the short fade ends, so nothing fades when the page opens.
+  const [isJustDone, setIsJustDone] = useState(false)
   const look = doneTime ? 'routine-done' : isNext ? 'routine-next' : ''
   const time = formatTime(routine.time, t)
 
+  function handleClick() {
+    setIsJustDone(!doneTime)
+    if (doneTime) onUndo()
+    else onDone()
+  }
+
   return (
-    <li className={`card routine ${look}`}>
+    <li
+      className={`card routine ${look}${doneTime && isJustDone ? ' just-done' : ''}`}
+      onAnimationEnd={() => setIsJustDone(false)}
+    >
       <span className="card-icon">
         {doneTime ? <TickIcon /> : <RoutineIcon name={routine.icon} />}
       </span>
@@ -73,7 +85,7 @@ function RoutineItem({ routine, doneTime, isNext, isNow, isLateMedicine, onDone,
         type="button"
         className={isNext ? 'button' : 'button button-outline'}
         aria-label={`${doneTime ? t('undo') : t('iDidThis')}: ${routine.title}`}
-        onClick={doneTime ? onUndo : onDone}
+        onClick={handleClick}
       >
         {doneTime ? t('undo') : t('iDidThis')}
       </button>

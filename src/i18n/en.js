@@ -178,7 +178,7 @@ export const en = {
 
   // Easy setup with AI
   easySetup: 'Easy setup with AI',
-  easyDetail: 'Write one message, get a draft',
+  easyDetail: 'Write one message. AI makes a draft. You check it.',
   easyWhat: 'Write about the day and the family in your own words. AI makes a draft. You check it and choose what to add.',
   easyGoogle: 'Your text is sent to Google\'s AI service. Google may use it to improve its products, and people at Google may read it. It is sent only after you agree and tap "Make a draft".',
   easyFakeOnly: 'Please use only made-up details. Do not write real names, medicine names or health details.',

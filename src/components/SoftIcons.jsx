@@ -94,3 +94,89 @@ export function HelpSoftIcon() {
     </SoftIcon>
   )
 }
+
+// The small drawings on the song cards
+export function DiyaSoftIcon() {
+  return (
+    <SoftIcon look="blue">
+      <path d="M37 4c5 6.5 7 10 7 13.500a7 7 0 0 1-14 0C30 14 32 10.5 37 4z" fill="url(#soft-gold)" />
+      <path d="M37 13c2 2.6 2.8 4 2.8 5.500a2.8 2.8 0 0 1-5.6 0c0-1.5.8-2.9 2.8-5.500z" fill="#FFFFFF" opacity="0.8" />
+      <path d="M3 26c9 2.5 24 2.5 33-1l8-2c1 11-8 20-20 20S4 36 3 26z" fill="url(#soft-blue)" />
+      <path d="M3 26c9-4 26-4.5 41-3-11 7-32 7.5-41 3z" fill="url(#soft-gold)" />
+      <path d="M9.5 33.500c1.3 2.5 3 4.2 5.5 5.5" strokeWidth="2" {...highlight} />
+    </SoftIcon>
+  )
+}
+
+export function RadioSoftIcon() {
+  return (
+    <SoftIcon look="blue">
+      <path d="M12 14 34 4" fill="none" stroke="url(#soft-gold)" strokeWidth="3" strokeLinecap="round" />
+      <rect x="4" y="13" width="40" height="30" rx="7" fill="url(#soft-blue)" />
+      <circle cx="16.5" cy="28" r="9" fill="url(#soft-white)" />
+      <path d="M11.5 25h10M10.5 28.500h12M12 32h9" fill="none" stroke="#1D5FA8" strokeWidth="1.8" strokeLinecap="round" />
+      <rect x="29" y="19" width="11" height="7" rx="2" fill="url(#soft-white)" />
+      <path d="M35.5 20.500v4" stroke="#1D5FA8" strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="34.5" cy="34" r="4.5" fill="url(#soft-gold)" />
+    </SoftIcon>
+  )
+}
+
+export function FluteSoftIcon() {
+  return (
+    <SoftIcon look="blue">
+      <g transform="rotate(-38 24 25)">
+        <rect x="-1" y="21" width="50" height="8.5" rx="4" fill="url(#soft-gold)" />
+        <path d="M4.5 21v8.500M43.5 21v8.5" stroke="#1D5FA8" strokeWidth="3" />
+        <g fill="#1B2A3A">
+          <circle cx="11.5" cy="25.2" r="2" />
+          <circle cx="21" cy="25.2" r="1.7" />
+          <circle cx="26.5" cy="25.2" r="1.7" />
+          <circle cx="32" cy="25.2" r="1.7" />
+          <circle cx="37.5" cy="25.2" r="1.7" />
+        </g>
+      </g>
+      <path d="M12 6.5 20 4.500v9M12 6.500V16" fill="none" stroke="#1D5FA8" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="9.8" cy="16" rx="3" ry="2.4" fill="#1D5FA8" />
+      <ellipse cx="17.8" cy="13.8" rx="3" ry="2.4" fill="#1D5FA8" />
+    </SoftIcon>
+  )
+}
+
+export function MarigoldSoftIcon() {
+  return (
+    <SoftIcon look="blue">
+      <path d="M24 26c-9-1-16 4-18 14 10 1 17-4 18-14zM24 26c9-1 16 4 18 14-10 1-17-4-18-14z" fill="#1F7A3F" />
+      <Marigold x={14} y={26} />
+      <Marigold x={34} y={26} />
+      <Marigold x={24} y={14} />
+    </SoftIcon>
+  )
+}
+
+// One flower: a ring of round petals, a lighter ring inside and a small centre
+function Marigold({ x, y }) {
+  const angles = [0, 45, 90, 135, 180, 225, 270, 315]
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <g fill="#EE9620">
+        {angles.map((angle) => <circle key={angle} cy="-7" r="3.8" transform={`rotate(${angle})`} />)}
+      </g>
+      <circle r="7.5" fill="#F5A524" />
+      <g fill="#FFD07A">
+        {angles.map((angle) => <circle key={angle} cy="-3.8" r="2" transform={`rotate(${angle + 22})`} />)}
+      </g>
+      <circle r="2.4" fill="#EE9620" />
+    </g>
+  )
+}
+
+export function NoteSoftIcon() {
+  return (
+    <SoftIcon look="blue">
+      <path d="M21 6c2 7 15 7 15 18-3-5-8-6.5-10-6.500V36h-5z" fill="url(#soft-blue)" />
+      <ellipse cx="18" cy="36.5" rx="8" ry="6" fill="url(#soft-blue)" />
+      <path d="M13 35.500c.6-1.8 2-2.8 4-3" strokeWidth="2" {...highlight} />
+    </SoftIcon>
+  )
+}

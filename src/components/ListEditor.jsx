@@ -1,8 +1,11 @@
 import { useRef, useState } from 'react'
 import { useLanguage } from '../i18n/LanguageContext.js'
 import ConfirmBox from './ConfirmBox.jsx'
+import { CalendarIcon, FamilyIcon, NoteIcon, PhoneIcon } from './Icons.jsx'
 import ItemForm from './ItemForm.jsx'
 import Section from './Section.jsx'
+
+const icons = { routines: <CalendarIcon />, family: <FamilyIcon />, songs: <NoteIcon />, contacts: <PhoneIcon /> }
 
 // Shows one list with Add, Edit and Delete. "onChange" receives the new list
 // and returns the message to show, for example "Saved."
@@ -96,7 +99,12 @@ export default function ListEditor({ section, items, onChange }) {
   }
 
   return (
-    <Section title={section.title} detail={t('countAdded', { count: items.length })} headingRef={headingRef}>
+    <Section
+      title={section.title}
+      detail={t('countAdded', { count: items.length })}
+      icon={icons[section.key]}
+      headingRef={headingRef}
+    >
       {section.note && <p className="small-text">{section.note}</p>}
       <p className="save-message" role="status">{message}</p>
 

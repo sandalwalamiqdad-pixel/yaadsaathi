@@ -57,7 +57,7 @@ The server checks the reply and the browser checks it again with the same file, 
 Code cannot recognise every medicine name or illness. The AI is also told to leave them out, and the caregiver checks every row before adding it.
 
 ## On the page: `src/components/EasySetup.jsx`
-A closed `Section` card above the Routines list, after "Connect phones", with the existing styles.
+A closed `Section` card just below today's summary, on a soft blue background.
 
 1. **Agree:** explanation and "I agree". Remembered only until the page is closed or left.
 2. **Write:** text box with a counter, mic button, "Make a draft".
