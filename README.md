@@ -5,7 +5,7 @@
 **A calm memory companion for people with early-stage Alzheimer's in India, and for the family who care for them.**
 
 [![Live now](https://img.shields.io/badge/LIVE%20NOW-1F63B0?style=for-the-badge&logo=vercel&logoColor=white)](https://yaadsaathi.vercel.app)
-<!-- VIDEO: when the video is ready, add its button here -->
+[![Watch the demo](https://img.shields.io/badge/WATCH%20THE%20DEMO-C4302B?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/JwPSYiU6B7Q)
 
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-1C7A4B)](LICENSE)
 ![Tests: 326 passing](https://img.shields.io/badge/tests-326%20passing-1C7A4B)
@@ -235,8 +235,10 @@ This is a plan. It has not happened yet.
 
 ## 💬 Feedback From Real People
 
-<!-- Add only real feedback here: who tried it (no private details), what they said, and what you changed. -->
-_To be added after people have tried it._
+3 to 4 people (family and friends) tried YaadSaathi.
+
+- **What one person told us:** the font size and font family were not clear.
+- **What we changed:** we now use the Laila font for all the text.
 
 ## 📄 Licence
 
